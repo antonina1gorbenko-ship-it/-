@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEO та веб-аналітика для дизайнера — Вебдизайн</title>
-<meta name="description" content="Лекція 12. SEO та веб-аналітика для дизайнера. Конспект готується.">
+<title>SEO та веб-аналітика для дизайнера</title>
+<meta name="description" content="Лекція 12 курсу «Вебдизайн»: SEO для дизайнера, сніпет, структура заголовків, Core Web Vitals (LCP, INP, CLS), Google Analytics 4, Microsoft Clarity, Search Console, UTM-мітки, воронки, A/B-тести, cookie-банери й захист персональних даних">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,25 +26,59 @@
     --test:#C2660A;
     --test-ink:#9C5108;
     --test-tint:#FBEBD8;
+    --fail:#C0392B;
+    --fail-tint:#FBE3E0;
+    --code-bg:#151822;
+    --code-ink:#DCE1F0;
     --shadow: 0 1px 2px rgba(20,22,35,.04), 0 8px 24px -12px rgba(20,22,35,.18);
     --radius: 14px;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --ink:#E7E8F0; --ink-soft:#C7CADA; --ink-muted:#9AA0B4;
-      --paper:#0B0D12; --surface:#151822; --surface-2:#1B1F2C; --line:#262B3A;
-      --accent:#7C93F5; --accent-ink:#AEBCFA; --accent-tint:#1B2340;
-      --task:#4CC5A5; --task-ink:#7CDABE; --task-tint:#123028;
-      --test:#E3A438; --test-ink:#F0C070; --test-tint:#332409;
+      --ink:#E7E8F0;
+      --ink-soft:#C7CADA;
+      --ink-muted:#9AA0B4;
+      --paper:#0B0D12;
+      --surface:#151822;
+      --surface-2:#1B1F2C;
+      --line:#262B3A;
+      --accent:#7C93F5;
+      --accent-ink:#AEBCFA;
+      --accent-tint:#1B2340;
+      --task:#4CC5A5;
+      --task-ink:#7CDABE;
+      --task-tint:#123028;
+      --test:#E3A438;
+      --test-ink:#F0C070;
+      --test-tint:#332409;
+      --fail:#E8746A;
+      --fail-tint:#3A1512;
+      --code-bg:#05060A;
+      --code-ink:#D6DBEC;
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
     }
   }
   :root[data-theme="dark"]{
-    --ink:#E7E8F0; --ink-soft:#C7CADA; --ink-muted:#9AA0B4;
-    --paper:#0B0D12; --surface:#151822; --surface-2:#1B1F2C; --line:#262B3A;
-    --accent:#7C93F5; --accent-ink:#AEBCFA; --accent-tint:#1B2340;
-    --task:#4CC5A5; --task-ink:#7CDABE; --task-tint:#123028;
-    --test:#E3A438; --test-ink:#F0C070; --test-tint:#332409;
+    --ink:#E7E8F0;
+    --ink-soft:#C7CADA;
+    --ink-muted:#9AA0B4;
+    --paper:#0B0D12;
+    --surface:#151822;
+    --surface-2:#1B1F2C;
+    --line:#262B3A;
+    --accent:#7C93F5;
+    --accent-ink:#AEBCFA;
+    --accent-tint:#1B2340;
+    --task:#4CC5A5;
+    --task-ink:#7CDABE;
+    --task-tint:#123028;
+    --test:#E3A438;
+    --test-ink:#F0C070;
+    --test-tint:#332409;
+    --fail:#E8746A;
+    --fail-tint:#3A1512;
+    --code-bg:#05060A;
+    --code-ink:#D6DBEC;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
   }
 
@@ -57,123 +91,703 @@
     line-height:1.62;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{font-family:'Unbounded',system-ui,sans-serif;text-wrap:balance;margin:0;}
+  h1,h2,h3{
+    font-family:'Unbounded',system-ui,sans-serif;
+    text-wrap:balance;
+    margin:0;
+  }
   .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
   a{color:var(--accent);}
+  img{max-width:100%;}
 
-  .chrome{max-width:820px;margin:28px auto 0;padding:0 24px;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- browser-chrome hero ---------- */
+  .chrome{max-width:1000px;margin:28px auto 0;padding:0 24px;}
   .browser{
     background:var(--surface);
     border:1px solid var(--line);
-    border-radius:16px;
+    border-radius:16px 16px 0 0;
     box-shadow:var(--shadow);
     overflow:hidden;
   }
   .browser-bar{
-    display:flex;align-items:center;gap:14px;
-    padding:12px 16px;
-    background:var(--surface-2);
-    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;padding:12px 16px;
+    background:var(--surface-2);border-bottom:1px solid var(--line);
   }
   .dots{display:flex;gap:7px;flex:none;}
-  .dots span{width:10px;height:10px;border-radius:50%;display:block;}
+  .dots span{width:10px;height:10px;border-radius:50%;display:block;background:var(--line);}
   .dots span:nth-child(1){background:#E5695A;}
   .dots span:nth-child(2){background:#E3B341;}
   .dots span:nth-child(3){background:#57B975;}
   .addr{
-    flex:1;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--ink-muted);
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:6px 12px;
+    flex:1;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 12px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
-  .hero{padding:56px 44px 48px;}
-  .crumb{
-    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
-    margin-bottom:18px;
-  }
-  .crumb a{color:var(--ink-muted);text-decoration:underline;text-underline-offset:2px;}
-  .crumb a:hover{color:var(--accent-ink);}
+  .hero{padding:56px 40px 48px;}
   .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--accent-ink);background:var(--accent-tint);
-    display:inline-block;padding:5px 11px;border-radius:99px;margin-bottom:20px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent-ink);background:var(--accent-tint);display:inline-block;padding:5px 11px;
+    border-radius:99px;margin-bottom:18px;
   }
-  .hero h1{font-size:clamp(26px,4.4vw,38px);line-height:1.14;font-weight:800;letter-spacing:-.01em;}
-  .hero .sub{
-    margin-top:14px;font-size:14.5px;
-    color:var(--ink-muted);font-family:'JetBrains Mono',monospace;
+  .hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.14;font-weight:800;}
+  .hero .theme{margin-top:14px;font-size:clamp(16px,2vw,19px);color:var(--ink-soft);font-weight:500;max-width:34em;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .meta-chip{
+    font-size:13px;color:var(--ink-muted);background:var(--surface-2);border:1px solid var(--line);
+    border-radius:99px;padding:6px 13px;display:flex;align-items:center;gap:6px;
   }
+  .meta-chip b{color:var(--ink-soft);font-weight:700;}
 
-  .status{
-    margin-top:32px;
-    display:flex;gap:14px;align-items:flex-start;
-    background:var(--surface-2);border:1px solid var(--line);
-    border-radius:var(--radius);padding:18px 20px;
+  /* ---------- sticky toc ---------- */
+  .toc-bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .toc-inner{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+  .toc-inner::-webkit-scrollbar{display:none;}
+  .toc-inner a{
+    flex:none;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
+    text-decoration:none;padding:13px 12px;border-bottom:2px solid transparent;white-space:nowrap;
   }
-  .status .dot{
-    flex:none;width:10px;height:10px;border-radius:50%;
-    background:var(--test);margin-top:6px;
-    box-shadow:0 0 0 4px var(--test-tint);
-  }
-  .status p{margin:0;color:var(--ink-soft);font-size:14.5px;}
-  .status p b{color:var(--ink);}
+  .toc-inner a:hover{color:var(--accent);border-bottom-color:var(--line);}
+  .toc-inner a.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .toc-progress{flex:none;margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-muted);padding:13px 0 13px 14px;white-space:nowrap;}
+  .toc-progress b{color:var(--accent);}
+  .progress-track{max-width:1000px;margin:0 auto;padding:0 24px;height:3px;}
+  .progress-track .fill{height:100%;width:0%;background:linear-gradient(90deg, var(--task), var(--accent));transition:width .3s ease;}
 
-  .actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;}
-  .btn{
-    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
-    text-decoration:none;padding:11px 18px;border-radius:10px;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn.primary{background:var(--accent);color:#fff;}
-  .btn.primary:hover{background:var(--accent-ink);}
-  .btn.ghost{background:var(--surface);color:var(--ink-soft);border:1.5px solid var(--line);}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink);}
+  /* ---------- content shell ---------- */
+  main{max-width:1000px;margin:0 auto;padding:0 24px 90px;}
 
-  footer{
-    max-width:820px;margin:0 auto;padding:40px 24px 60px;
-    color:var(--ink-muted);font-size:13px;font-family:'JetBrains Mono',monospace;
-  }
+  .lit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin:36px 0 0;box-shadow:var(--shadow);}
+  .lit h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);font-family:'JetBrains Mono',monospace;margin-bottom:14px;}
+  .lit ol{margin:0;padding-left:20px;color:var(--ink-soft);font-size:14.5px;}
+  .lit li{margin-bottom:8px;}
+  .lit li:last-child{margin-bottom:0;}
 
+  section.topic{margin-top:64px;padding-top:8px;}
+  .topic-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .topic-num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--accent);background:var(--accent-tint);border-radius:8px;padding:4px 10px;flex:none;}
+  .topic h2{font-size:clamp(21px,2.6vw,27px);font-weight:700;}
+  .topic p{color:var(--ink-soft);font-size:16px;margin:0 0 16px;}
+  .topic p b, .topic li b{color:var(--ink);font-weight:700;}
+  .topic ul{margin:0 0 18px;padding-left:22px;color:var(--ink-soft);font-size:15.5px;}
+  .topic ul li{margin-bottom:9px;}
+  .callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:0 0 18px;font-size:14.5px;color:var(--ink-soft);}
+  .callout b{color:var(--accent-ink);}
+
+  /* ---------- figure / infographics ---------- */
+  figure.diagram{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 16px;margin:26px 0 30px;box-shadow:var(--shadow);}
+  figure.diagram svg{display:block;width:100%;height:auto;}
+  figure.diagram figcaption{margin-top:14px;font-size:13px;color:var(--ink-muted);text-align:center;}
+  .svg-ink{fill:var(--ink);}
+  .svg-muted{fill:var(--ink-muted);}
+  .svg-line{stroke:var(--line);}
+  .zone-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.02em;}
+
+  /* ---------- task / test boxes ---------- */
+  .box{border-radius:var(--radius);padding:24px 26px 20px;margin:24px 0 30px;box-shadow:var(--shadow);border:1px solid;}
+  .box.task{background:var(--task-tint);border-color:var(--task);}
+  .box.test{background:var(--test-tint);border-color:var(--test);}
+  .box-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .box.task .box-title{color:var(--task-ink);}
+  .box.test .box-title{color:var(--test-ink);}
+  .box-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;padding:3px 9px;border-radius:6px;color:#fff;}
+  .box.task .box-tag{background:var(--task);}
+  .box.test .box-tag{background:var(--test);}
+  .box ol{margin:0;padding-left:22px;}
+  .box ol li{margin-bottom:13px;font-size:15px;color:var(--ink-soft);line-height:1.6;}
+  .box ol li:last-child{margin-bottom:0;}
+  .box ol li b{color:var(--ink);}
+  .box ol li .kbd{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 6px;}
+  .box-close{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-style:italic;font-size:14px;color:var(--ink-muted);}
+  .box.task .box-close{color:var(--task-ink);}
+  .box.test .box-close{color:var(--test-ink);}
+  .test-q{font-weight:600;color:var(--ink);margin-bottom:12px;font-size:15px;}
+
+  /* ---------- interactivity: progress pill, checklist, quiz ---------- */
+  .box-progress{margin-left:auto;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--surface);color:var(--ink-muted);border:1px solid var(--line);white-space:nowrap;}
+  .box.done{box-shadow:var(--shadow), 0 0 0 3px color-mix(in srgb, var(--task) 30%, transparent);}
+  .box.test.done{box-shadow:var(--shadow), 0 0 0 3px color-mix(in srgb, var(--test) 30%, transparent);}
+  .box.done .box-progress{background:var(--task);color:#fff;border-color:var(--task);}
+  .box-check{display:none;font-size:13px;}
+  .box.done .box-check{display:inline;}
+
+  .box ol{list-style:none;counter-reset:step;}
+  .box ol li{position:relative;padding-left:0;}
+  .step{display:flex;gap:12px;align-items:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .step .num{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);
+    color:var(--ink-muted);font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background .15s,border-color .15s,color .15s;
+  }
+  .chk{position:absolute;opacity:0;width:1px;height:1px;}
+  .chk:checked ~ .num, .step:has(.chk:checked) .num, .step.checked .num{background:var(--task);border-color:var(--task);color:#fff;}
+  .step:has(.chk:checked) .step-text, .step.checked .step-text{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--line);text-decoration-thickness:1.5px;}
+  .chk:focus-visible ~ .num{outline:2px solid var(--accent);outline-offset:2px;}
+  .step-text{flex:1;}
+
+  .box.test .test-q-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;}
+  .test-opt{
+    display:flex;width:100%;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink-soft);
+    padding:9px 12px;margin:0 0 6px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);
+    font-family:inherit;text-align:left;cursor:pointer;transition:border-color .15s, background .15s;
+  }
+  .test-opt:hover:not(:disabled){border-color:var(--test);}
+  .test-opt::before{content:"";width:15px;height:15px;border:1.5px solid var(--test);border-radius:50%;flex:none;margin-top:2px;}
+  .test-opt:disabled{cursor:default;}
+  .test-opt.is-correct{border-color:var(--task);background:var(--task-tint);color:var(--task-ink);font-weight:700;}
+  .test-opt.is-correct::before{background:var(--task);border-color:var(--task);}
+  .test-opt.is-wrong{border-color:var(--fail);background:color-mix(in srgb, var(--fail) 12%, var(--surface));}
+  .test-opt.is-wrong::before{background:var(--fail);border-color:var(--fail);}
+  .test-feedback{margin-top:10px;font-size:13.5px;font-weight:600;display:none;}
+  .test-feedback.show{display:block;}
+  .test-feedback.correct{color:var(--task-ink);}
+  .test-feedback.wrong{color:var(--fail);}
+
+  .reset-btn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;}
+  .reset-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  footer{max-width:1000px;margin:0 auto;padding:40px 24px 60px;border-top:1px solid var(--line);color:var(--ink-muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer .mono{color:var(--ink-muted);}
   @media (max-width:640px){
-    .hero{padding:40px 24px 36px;}
+    .hero{padding:40px 22px 34px;}
+    .box{padding:20px 18px 16px;}
+    .lit{padding:18px 20px;}
   }
+
+  /* ---------- доповнення для лекції 6: код, довгі посилання, пропуск до змісту ---------- */
+  .skip-link{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;z-index:50;font-weight:700;text-decoration:none;}
+  .skip-link:focus{left:12px;}
+  .topic code, .box code, .lit code, .hero code{
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere;
+  }
+  .topic b code{font-weight:700;}
+  .box.test .test-opt code{background:var(--surface-2);}
+  pre.codeblock{
+    background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 20px;margin:0 0 20px;
+    overflow-x:auto;font-size:13px;line-height:1.65;box-shadow:var(--shadow);tab-size:2;
+  }
+  pre.codeblock code{background:none;border:0;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal;}
+  .tk-tag{color:#8FA3FF;} .tk-str{color:#58D3B0;} .tk-attr{color:#F0B45A;} .tk-cm{color:#8A90A6;}
+  .test-opt > span{flex:1;min-width:0;overflow-wrap:anywhere;}
+  .box-title{flex-wrap:wrap;}
+  .step-text{min-width:0;overflow-wrap:anywhere;}
+  .lit li{overflow-wrap:anywhere;}
+  .lit a{word-break:break-all;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .tbl-wrap{overflow-x:auto;margin:6px 0 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);}
+  table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;}
+  table.cmp th, table.cmp td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  table.cmp thead th{background:var(--accent-tint);color:var(--accent-ink);font-weight:700;}
+  table.cmp tbody th{font-weight:700;color:var(--ink);background:var(--surface-2);}
+  table.cmp tr:last-child > *{border-bottom:0;}
+  table.cmp code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;}
+  .tk-sh{color:#E9ECF5;}
+  @media (prefers-reduced-motion: reduce){ .progress-track .fill{transition:none;} html{scroll-behavior:auto;} }
 </style>
 </head>
 <body>
-
-
-<div class="chrome">
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="chrome">
   <div class="browser">
     <div class="browser-bar">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <div class="addr">вебдизайн-курс.ua/lecture-12</div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="addr">вебдизайн-курс.ua/лекція-12/seo-ta-veb-analityka</div>
     </div>
     <div class="hero">
-      <div class="crumb"><a href="index.html">Вебдизайн</a> · Модуль V · Лекція 12</div>
-      <span class="eyebrow">Дисципліна · Лекція 12</span>
+      <span class="eyebrow">Лекція 12 · Тема 12</span>
       <h1>SEO та веб-аналітика для дизайнера</h1>
-      <p class="sub">Модуль V «Оптимізація, тестування та комунікація з розробниками»</p>
-
-      <div class="status">
-        <span class="dot"></span>
-        <p><b>Конспект цієї лекції готується.</b> Повний інтерактивний матеріал — з поясненнями, завданнями, інфографікою та самоперевіркою — з'явиться тут найближчим часом, за зразком Лекції 1.</p>
-      </div>
-
-      <div class="actions">
-        <a class="btn primary" href="lecture-01.html">Переглянути приклад: Лекція 1 →</a>
-        <a class="btn ghost" href="index.html">← До всіх лекцій курсу</a>
+      <p class="theme">Сайт, якого не знаходять, і сайт, про який нічого не відомо після запуску, — дві найдорожчі помилки дизайну. Розбираємо, що дизайнер закладає в макет для пошукових систем, як дизайнерські рішення впливають на швидкість і Core Web Vitals, які дані дають Google Analytics 4, Microsoft Clarity та Search Console і як перетворювати ці дані на чесні, перевірені дизайн-рішення.</p>
+      <div class="meta-row">
+        <span class="meta-chip">📚 <b>4</b> розділи</span>
+        <span class="meta-chip">🧩 <b>2</b> практичні завдання</span>
+        <span class="meta-chip">✅ <b>4</b> тести на розуміння</span>
+        <span class="meta-chip">🎓 Курс «Вебдизайн», коледж</span>
       </div>
     </div>
   </div>
-</div>
+</header>
 
-<footer>Вебдизайн · спеціальність 126 «Інформаційні системи і технології» / F6 «Інформаційні системи і технології»</footer>
+<nav class="toc-bar" aria-label="Зміст лекції">
+  <div class="toc-inner">
+    <a href="#seo" data-toc="seo">1. SEO</a>
+    <a href="#speed" data-toc="speed">2. Швидкість</a>
+    <a href="#analytics" data-toc="analytics">3. Аналітика</a>
+    <a href="#decisions" data-toc="decisions">4. Рішення</a>
+    <span class="toc-progress" id="tocProgress">прогрес: <b>0%</b></span>
+  </div>
+  <div class="progress-track"><div class="fill" id="progressFill"></div></div>
+</nav>
 
+<main id="main">
+
+  <section class="lit" id="literature" aria-labelledby="lit-h">
+    <h2 id="lit-h">Література до теми</h2>
+    <ol>
+      <li>Google Search Central. SEO Starter Guide. URL: <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener">developers.google.com/search/docs/fundamentals/seo-starter-guide</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Search Central. Influencing title links in Google Search. URL: <a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noopener">developers.google.com/search/docs/appearance/title-link</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Search Central. Control your snippets in search results. URL: <a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener">developers.google.com/search/docs/appearance/snippet</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Search Central. Local business structured data. URL: <a href="https://developers.google.com/search/docs/appearance/structured-data/local-business" target="_blank" rel="noopener">developers.google.com/search/docs/appearance/structured-data/local-business</a> (дата звернення: 20.11.2026).</li>
+      <li>web.dev. Web Vitals. URL: <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev/articles/vitals</a> (дата звернення: 20.11.2026).</li>
+      <li>web.dev. Optimize Largest Contentful Paint. URL: <a href="https://web.dev/articles/optimize-lcp" target="_blank" rel="noopener">web.dev/articles/optimize-lcp</a> (дата звернення: 20.11.2026).</li>
+      <li>web.dev. Optimize Cumulative Layout Shift. URL: <a href="https://web.dev/articles/optimize-cls" target="_blank" rel="noopener">web.dev/articles/optimize-cls</a> (дата звернення: 20.11.2026).</li>
+      <li>web.dev. Why lab and field data can be different. URL: <a href="https://web.dev/articles/lab-and-field-data-differences" target="_blank" rel="noopener">web.dev/articles/lab-and-field-data-differences</a> (дата звернення: 20.11.2026).</li>
+      <li>Google for Developers. About PageSpeed Insights. URL: <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener">developers.google.com/speed/docs/insights/v5/about</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Analytics Help. [GA4] Dimensions and metrics. URL: <a href="https://support.google.com/analytics/answer/12195621" target="_blank" rel="noopener">support.google.com/analytics/answer/12195621</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Analytics Help. [GA4] Enhanced measurement events. URL: <a href="https://support.google.com/analytics/answer/9216061" target="_blank" rel="noopener">support.google.com/analytics/answer/9216061</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Analytics Help. [GA4] Events and key events. URL: <a href="https://support.google.com/analytics/answer/13965727" target="_blank" rel="noopener">support.google.com/analytics/answer/13965727</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Analytics Help. [GA4] Data retention. URL: <a href="https://support.google.com/analytics/answer/7667196" target="_blank" rel="noopener">support.google.com/analytics/answer/7667196</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Analytics Help. [GA4] URL builders: Collect campaign data with custom URLs. URL: <a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener">support.google.com/analytics/answer/10917952</a> (дата звернення: 20.11.2026).</li>
+      <li>Microsoft Learn. Clarity: Semantic metrics. URL: <a href="https://learn.microsoft.com/en-us/clarity/semantic-metrics" target="_blank" rel="noopener">learn.microsoft.com/en-us/clarity/semantic-metrics</a> (дата звернення: 20.11.2026).</li>
+      <li>Microsoft Clarity Blog. Clarity Cookie Consent Update: What Site Owners Need to Know, 31.10.2025. URL: <a href="https://clarity.microsoft.com/blog/clarity-cookie-consent-update/" target="_blank" rel="noopener">clarity.microsoft.com/blog/clarity-cookie-consent-update</a> (дата звернення: 20.11.2026).</li>
+      <li>Google Analytics Help. [Sunset September 2023] Google Optimize. URL: <a href="https://support.google.com/analytics/answer/12979939" target="_blank" rel="noopener">support.google.com/analytics/answer/12979939</a> (дата звернення: 20.11.2026).</li>
+      <li>Neusesser T. A/B Testing 101. Nielsen Norman Group, 30.08.2024. URL: <a href="https://www.nngroup.com/articles/ab-testing/" target="_blank" rel="noopener">www.nngroup.com/articles/ab-testing</a> (дата звернення: 20.11.2026).</li>
+      <li>Banawa R. Statistical Significance Isn’t the Same as Practical Significance. Nielsen Norman Group, 06.03.2026. URL: <a href="https://www.nngroup.com/articles/practical-significance/" target="_blank" rel="noopener">www.nngroup.com/articles/practical-significance</a> (дата звернення: 20.11.2026).</li>
+      <li>EDPB. Report of the work undertaken by the Cookie Banner Taskforce, 17.01.2023. URL: <a href="https://www.edpb.europa.eu/system/files/2023-01/edpb_20230118_report_cookie_banner_taskforce_en.pdf" target="_blank" rel="noopener">www.edpb.europa.eu/system/files/2023-01/edpb_20230118_report_cookie_banner_taskforce_en.pdf</a> (дата звернення: 20.11.2026).</li>
+      <li>Закон України «Про захист персональних даних» від 01.06.2010 № 2297-VI. URL: <a href="https://zakon.rada.gov.ua/laws/show/2297-17" target="_blank" rel="noopener">zakon.rada.gov.ua/laws/show/2297-17</a> (дата звернення: 20.11.2026).</li>
+      <li>Європейська правда. Занедбана реформа: як у ЄС захищають персональні дані і чому Україна йде до цього так повільно, 23.10.2026. URL: <a href="https://www.eurointegration.com.ua/articles/2026/10/23/7248359/" target="_blank" rel="noopener">www.eurointegration.com.ua/articles/2026/10/23/7248359</a> (дата звернення: 20.11.2026).</li>
+    </ol>
+  </section>
+  <!-- ================= 01. SEO-основи для дизайнера ================= -->
+  <section class="topic" id="seo" aria-labelledby="seo-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">01</span>
+      <h2 id="seo-h">SEO-основи для дизайнера</h2>
+    </div>
+
+    <p><b>SEO</b> (search engine optimization, пошукова оптимізація) — робота, яка допомагає пошуковим системам знайти сторінки сайту, зрозуміти їх і показати людям за потрібними запитами. Частину SEO роблять розробники (технічні налаштування) і копірайтери (тексти), але фундамент закладає дизайнер: саме в макеті вирішують, чи буде заголовок текстом чи картинкою, як побудовано структуру сторінки, які підписи матимуть посилання й де розміщено контакти. Виправляти це після верстки дорожче, ніж передбачити в макеті (рис. 1).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 360" role="img" aria-label="Що закладає дизайнер у макет для SEO: сніпет (title і description), один H1 і логічні H2–H3, важливий текст HTML-текстом, alt і розміри зображень, зрозумілі адреси й описові посилання, контакти текстом і структуровані дані." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="420" height="330" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/><rect x="20" y="20" width="420" height="34" rx="14" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="36" y="42" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">kavaporuch.example/statti/yak-obraty-kavu</text><rect x="40" y="70" width="380" height="70" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="56" y="98" font-size="15" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">H1  Передзамовлення кави</text><text x="56" y="122" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">без черги у Львові — текстом, не картинкою</text><rect x="40" y="152" width="180" height="92" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="52" y="176" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">IMG  alt="Капучино…"</text><text x="52" y="200" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">розміри задано,</text><text x="52" y="220" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">файл kapuchyno.webp</text><rect x="232" y="152" width="188" height="92" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="244" y="176" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">H2  Наше меню</text><text x="244" y="200" font-size="12" font-weight="700" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">H3  Капучино</text><text x="244" y="222" font-size="12" font-weight="700" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">H3  Раф · Лате</text><rect x="40" y="256" width="380" height="76" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="56" y="280" font-size="12.5" font-weight="700" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Контакти текстом: адреса, телефон, години</text><text x="56" y="304" font-size="12.5" font-weight="700" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Посилання: «Читати статтю…», а не «тут»</text><circle cx="480" cy="38" r="13" fill="var(--accent)"/><text x="480" y="43" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">1</text><text x="504" y="43" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Сніпет</text><text x="504" y="64" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">title і description для кожного шаблону;</text><text x="504" y="81" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">заголовок сторінки = головний зміст</text><circle cx="480" cy="104" r="13" fill="var(--accent)"/><text x="480" y="109" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">2</text><text x="504" y="109" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Структура</text><text x="504" y="130" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">один H1, далі H2–H3 за змістом,</text><text x="504" y="147" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">а не за розміром шрифту</text><circle cx="480" cy="170" r="13" fill="var(--test)"/><text x="480" y="175" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">3</text><text x="504" y="175" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Текст і зображення</text><text x="504" y="196" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">важливий текст — HTML-текстом;</text><text x="504" y="213" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">alt, назви файлів, розміри картинок</text><circle cx="480" cy="236" r="13" fill="var(--test)"/><text x="480" y="241" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">4</text><text x="504" y="241" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Навігація й адреси</text><text x="504" y="262" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">зрозумілі URL, хлібні крихти,</text><text x="504" y="279" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">описові посилання</text><circle cx="480" cy="302" r="13" fill="var(--task)"/><text x="480" y="307" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">5</text><text x="504" y="307" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Дані для машин</text><text x="504" y="328" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">контакти текстом + структуровані</text><text x="504" y="345" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">дані (JSON-LD) у специфікації</text></svg>
+      <figcaption>Рис. 1. П’ять речей, які дизайнер закладає в макет для пошукових систем.</figcaption>
+    </figure>
+
+    <p><b>Сніпет</b> — блок сторінки в пошуковій видачі: заголовок, адреса й короткий опис. Заголовок найчастіше береться з тегу <code>&lt;title&gt;</code>, опис — з <code>&lt;meta name=&quot;description&quot;&gt;</code>. За довідкою Google, обмеження на кількість символів немає, але задовгий текст обрізається за шириною екрана. Title має бути описовим і унікальним для кожної сторінки (без «Головна» чи однакового тексту на всіх сторінках) і без повторення ключових слів; опис — пояснювати, що людина знайде на сторінці, а не перелічувати ключові слова. Google може замінити заголовок або опис власним фрагментом сторінки, якщо вважатиме його точнішим. Тому в специфікації макета дизайнер разом із копірайтером задає <b>шаблони title і description</b> для кожного типу сторінки, а також вигляд картки для соцмереж (Open Graph).</p>
+
+    <p><b>Структура заголовків.</b> Візуальна ієрархія макета має збігатися зі змістовою: один заголовок <code>h1</code> про головне на сторінці, далі <code>h2</code> для розділів і <code>h3</code> для підрозділів. Google зазначає, що порядок заголовків не впливає на ранжування, але логічна структура потрібна людям, які користуються читачами екрана, і допомагає зрозуміти сторінку. Головна пастка дизайн-систем — назвати стилі «H1», «H2» за розміром шрифту: тоді логотип стає <code>h1</code>, а заголовок картки — <code>h5</code>. Краще розділяти <b>вигляд</b> (стиль тексту, наприклад «Display L») і <b>роль</b> (рівень заголовка), а рівні позначати в специфікації.</p>
+
+    <p><b>Текст, а не картинка.</b> Пошуковик і читач екрана читають текст. Назва компанії, пропозиція, ціни, знижка, адреса й телефон, намальовані в банері, для них не існують. Кожному змістовному зображенню потрібен <b>alt</b> — короткий опис того, що на ньому і навіщо воно на сторінці; декоративні зображення отримують порожній <code>alt=&quot;&quot;</code>. Осмислені назви файлів (<code>kapuchyno.webp</code>, а не <code>IMG_2041.png</code>) і задані розміри зображень теж є частиною передачі макета.</p>
+
+    <p><b>Навігація й адреси.</b> Google радить включати в адресу слова, корисні людям, а не випадкові ідентифікатори; для українських сторінок використовують транслітерацію латиницею зі словами через дефіс (<code>/statti/yak-obraty-kavu-dlia-filtra</code>). Посилання мають описувати, куди ведуть: «Читати статтю про фільтр-каву», а не «тут» чи «детальніше», і бути справжніми посиланнями з адресою, а не елементами, що відкривають сторінку скриптом. Хлібні крихти (breadcrumbs) показують людині й пошуковику, де в структурі сайту вона перебуває.</p>
+
+    <p><b>Дані для машин.</b> Для локального бізнесу важливо, щоб назва, адреса, телефон і години роботи були на сторінці текстом. Розробник додасть до них <b>структуровані дані</b> у форматі JSON-LD: за довідкою Google, для LocalBusiness обов’язкові властивості <code>name</code> і <code>address</code>, а рекомендовані — телефон, адреса сайту, години роботи, діапазон цін, меню. Дизайнер передбачає ці дані в макеті, щоб структуровані дані описували те, що людина бачить на сторінці:</p>
+
+    <pre class="codeblock"><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Кава поруч",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "вул. Січових Стрільців, 12",
+    "addressLocality": "Львів",
+    "addressCountry": "UA"
+  },
+  "telephone": "+380320000000",
+  "openingHours": "Mo-Su 07:30-21:00"
+}
+&lt;/script&gt;</code></pre>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="SEO-чекліст передачі макета розробнику"><table class="cmp">
+      <thead><tr><th scope="col">Елемент</th><th scope="col">Що передбачити в макеті</th><th scope="col">Як перевірити після верстки</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Title і description</th><td>шаблони для кожного типу сторінки, унікальні формулювання</td><td>код сторінки (Ctrl + U), Lighthouse</td></tr>
+        <tr><th scope="row">Заголовки</th><td>один h1 за змістом, рівні h2–h3 у специфікації</td><td>перегляд коду, консоль DevTools</td></tr>
+        <tr><th scope="row">Тексти й зображення</th><td>важливе — текстом; alt, назви файлів, розміри картинок</td><td>Lighthouse: Image elements have [alt] attributes</td></tr>
+        <tr><th scope="row">Посилання й адреси</th><td>описові підписи; структура URL; хлібні крихти</td><td>Lighthouse: Links are crawlable; ручна перевірка</td></tr>
+        <tr><th scope="row">Контакти</th><td>адреса, телефон, години — текстом</td><td>Schema Markup Validator, Rich Results Test</td></tr>
+        <tr><th scope="row">Соцмережі</th><td>картинка Open Graph 1200 × 630</td><td>перегляд посилання в месенджері</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="box test" id="test-1">
+      <div class="box-title"><span class="box-tag">ТЕСТ 1</span> Title сторінки<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Усі сторінки сайту кав’ярні мають однаковий title «Головна». У чому найбільша проблема з погляду SEO?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button"><span>Title довший за 60 символів</span></button>
+        <button class="test-opt" type="button"><span>Title нечіткий і однаковий на всіх сторінках, тож не пояснює, що на кожній із них</span></button>
+        <button class="test-opt" type="button"><span>У title немає ключового слова «кава», повтореного кілька разів</span></button>
+        <button class="test-opt" type="button"><span>Title має бути англійською мовою</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ================= 02. Швидкість і Core Web Vitals ================= -->
+  <section class="topic" id="speed" aria-labelledby="speed-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">02</span>
+      <h2 id="speed-h">Швидкість і Core Web Vitals</h2>
+    </div>
+
+    <p>Швидкість — частина досвіду користувача, а отже і пошукової оптимізації. Google вимірює досвід трьома показниками <b>Core Web Vitals</b> (рис. 2). За web.dev, сторінка відповідає вимогам, якщо всі три показники в зеленій зоні для <b>75-го процентиля</b> відвідувань окремо для мобільних і комп’ютерів:</p>
+
+    <ul>
+      <li><b>LCP</b> (Largest Contentful Paint) — коли з’явився найбільший елемент першого екрана, найчастіше hero-зображення чи великий заголовок. Добре — до 2,5 с, погано — понад 4 с.</li>
+      <li><b>INP</b> (Interaction to Next Paint) — як швидко сторінка реагує на клік, торкання чи натискання клавіші. Добре — до 200 мс, погано — понад 500 мс.</li>
+      <li><b>CLS</b> (Cumulative Layout Shift) — наскільки «стрибає» макет під час завантаження. Добре — до 0,1, погано — понад 0,25.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 348" role="img" aria-label="Core Web Vitals. LCP — швидкість появи головного елемента: добре до 2,5 с, погано понад 4 с; псують великі hero-фото, фонові картинки в CSS, ліниве завантаження першого екрана. INP — реакція на дію: добре до 200 мс, погано понад 500 мс; псують важкі віджети й сторонні скрипти. CLS — стабільність: добре до 0,1, погано понад 0,25; псують картинки без розмірів, банери, що вставляються, зміна шрифту." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="276" height="316" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/><text x="38" y="56" font-size="26" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">LCP</text><text x="38" y="78" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Largest Contentful Paint</text><text x="38" y="100" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">швидкість появи головного</text><rect x="38" y="116" width="76" height="32" rx="7" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="76" y="137" font-size="12" font-weight="800" fill="var(--task)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">≤ 2,5 с</text><rect x="120" y="116" width="76" height="32" rx="7" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.4"/><text x="158" y="137" font-size="12" font-weight="800" fill="var(--test)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">≤ 4 с</text><rect x="202" y="116" width="76" height="32" rx="7" fill="var(--fail-tint)" stroke="var(--fail)" stroke-width="1.4"/><text x="240" y="137" font-size="12" font-weight="800" fill="var(--fail)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">&gt; 4 с</text><text x="38" y="166" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">добре · уваги · погано</text><text x="38" y="200" font-size="11" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ЩО ПСУЄ (ДИЗАЙН)</text><text x="38" y="224" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• великий hero-фото чи відео;</text><text x="38" y="246" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• фон-картинка в CSS;</text><text x="38" y="268" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• lazy для першого екрана</text><text x="38" y="316" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">75-й процентиль відвідувань</text><rect x="312" y="20" width="276" height="316" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/><text x="330" y="56" font-size="26" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">INP</text><text x="330" y="78" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Interaction to Next Paint</text><text x="330" y="100" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">швидкість реакції на дію</text><rect x="330" y="116" width="76" height="32" rx="7" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="368" y="137" font-size="12" font-weight="800" fill="var(--task)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">≤ 200 мс</text><rect x="412" y="116" width="76" height="32" rx="7" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.4"/><text x="450" y="137" font-size="12" font-weight="800" fill="var(--test)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">≤ 500 мс</text><rect x="494" y="116" width="76" height="32" rx="7" fill="var(--fail-tint)" stroke="var(--fail)" stroke-width="1.4"/><text x="532" y="137" font-size="12" font-weight="800" fill="var(--fail)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">&gt; 500 мс</text><text x="330" y="166" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">добре · уваги · погано</text><text x="330" y="200" font-size="11" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ЩО ПСУЄ (ДИЗАЙН)</text><text x="330" y="224" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• важкі віджети й слайдери;</text><text x="330" y="246" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• анімації на JavaScript;</text><text x="330" y="268" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• багато сторонніх скриптів</text><text x="330" y="316" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">75-й процентиль відвідувань</text><rect x="604" y="20" width="276" height="316" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/><text x="622" y="56" font-size="26" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">CLS</text><text x="622" y="78" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Cumulative Layout Shift</text><text x="622" y="100" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">стабільність макета</text><rect x="622" y="116" width="76" height="32" rx="7" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="660" y="137" font-size="12" font-weight="800" fill="var(--task)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">≤ 0,1</text><rect x="704" y="116" width="76" height="32" rx="7" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.4"/><text x="742" y="137" font-size="12" font-weight="800" fill="var(--test)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">≤ 0,25</text><rect x="786" y="116" width="76" height="32" rx="7" fill="var(--fail-tint)" stroke="var(--fail)" stroke-width="1.4"/><text x="824" y="137" font-size="12" font-weight="800" fill="var(--fail)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">&gt; 0,25</text><text x="622" y="166" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">добре · уваги · погано</text><text x="622" y="200" font-size="11" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ЩО ПСУЄ (ДИЗАЙН)</text><text x="622" y="224" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• картинки без розмірів;</text><text x="622" y="246" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• банери, що «вставляються»;</text><text x="622" y="268" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• підміна шрифту на льоту</text><text x="622" y="316" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">75-й процентиль відвідувань</text></svg>
+      <figcaption>Рис. 2. Core Web Vitals: межі й дизайнерські рішення, які їх погіршують.</figcaption>
+    </figure>
+
+    <p><b>Лабораторні й польові дані.</b> Lighthouse і лабораторна частина PageSpeed Insights симулюють одне завантаження на умовному телефоні й мережі — це зручно, щоб знаходити причини. Польові дані зібрано з реальних відвідувань у Chrome (звіт CrUX): PageSpeed Insights показує їх за попередні 28 днів. За web.dev, результати відрізняються, бо лабораторія навмисно фіксує пристрій, мережу й місце, а реальні люди мають дуже різні телефони, мережі й поведінку. Польові дані сайту також є у звіті Core Web Vitals у Google Search Console.</p>
+
+    <p><b>LCP і перший екран</b> (рис. 3). За web.dev, LCP складається з чотирьох частин: час до першого байта від сервера, затримка, поки браузер знайде головне зображення, час його завантаження й час на відмальовку. Дизайнер впливає насамперед на <b>вагу</b> головного зображення (чи потрібне величезне фото чи відео на першому екрані, у якому форматі й розмірі) і на <b>відмальовку</b> (кількість шрифтів і накреслень). Розробник має розмістити головне зображення в HTML (а не фоном у CSS), додати <code>fetchpriority=&quot;high&quot;</code> і ніколи не робити його «лінивим» (<code>loading=&quot;lazy&quot;</code>).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 276" role="img" aria-label="Чотири частини LCP за web.dev: час до першого байта близько 40 %, затримка завантаження ресурсу менше 10 %, тривалість завантаження близько 40 %, затримка відмальовки менше 10 %. Дизайнер вирішує, чи потрібне hero-фото, його розмір і формат, кількість шрифтів; розробник ставить картинку в HTML з fetchpriority="high" і без lazy, додає srcset, sizes, width, height." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="340.0" height="46" rx="8" fill="var(--ink-muted)"/><text x="190.0" y="69" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">TTFB ≈ 40 %</text><rect x="20" y="100" width="12" height="12" rx="3" fill="var(--ink-muted)"/><text x="38" y="111" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Time to First Byte</text><text x="38" y="129" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">сервер</text><rect x="364.0" y="40" width="82.0" height="46" rx="8" fill="var(--test)"/><text x="405.0" y="69" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">&lt; 10 %</text><rect x="238" y="100" width="12" height="12" rx="3" fill="var(--test)"/><text x="256" y="111" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Resource load delay</text><text x="256" y="129" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">браузер знайшов картинку</text><rect x="450.0" y="40" width="340.0" height="46" rx="8" fill="var(--accent)"/><text x="620.0" y="69" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">завантаження ≈ 40 %</text><rect x="456" y="100" width="12" height="12" rx="3" fill="var(--accent)"/><text x="474" y="111" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Resource load duration</text><text x="474" y="129" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">вага картинки</text><rect x="794.0" y="40" width="82.0" height="46" rx="8" fill="var(--task)"/><text x="835.0" y="69" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">&lt; 10 %</text><rect x="674" y="100" width="12" height="12" rx="3" fill="var(--task)"/><text x="692" y="111" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Element render delay</text><text x="692" y="129" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">шрифти, скрипти</text><text x="20" y="28" font-size="11.5" font-weight="800" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ЧАСТИНИ LCP ДЛЯ СТОРІНКИ З HERO-ЗОБРАЖЕННЯМ (ОРІЄНТИР WEB.DEV)</text><rect x="20" y="150" width="420" height="112" rx="12" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="36" y="176" font-size="14" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Дизайнер вирішує</text><text x="36" y="202" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• чи потрібне hero-фото взагалі;</text><text x="36" y="222" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• розмір і формат (WebP/AVIF);</text><text x="36" y="242" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• кількість шрифтів і накреслень</text><rect x="460" y="150" width="420" height="112" rx="12" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="476" y="176" font-size="14" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Розробник реалізує</text><text x="476" y="202" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">• &lt;img&gt; у HTML, а не фон у CSS;</text><text x="476" y="222" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">• fetchpriority="high", без lazy;</text><text x="476" y="242" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">• srcset, sizes, width, height</text></svg>
+      <figcaption>Рис. 3. Частини LCP і хто на що впливає.</figcaption>
+    </figure>
+
+    <p><b>CLS і стабільний макет.</b> web.dev називає основні причини зсувів: зображення без розмірів; реклама, вбудовані відео й iframe без зарезервованого місця; вміст, вставлений над тим, що людина вже читає; вебшрифти, які підміняють запасний шрифт іншого розміру. Дизайнерські відповіді прості: у макеті завжди задавати пропорції зображень і місце для банерів, для повідомлень і cookie-банера обирати положення, яке не зсуває вміст (накладка, а не вставка над текстом), для завантаження використовувати «скелетні» заглушки потрібного розміру, обмежувати кількість шрифтів. У коді це виглядає так:</p>
+
+    <pre class="codeblock"><code>&lt;!-- зображення з розмірами: браузер резервує місце заздалегідь --&gt;
+&lt;img src="img/kapuchyno.webp" alt="Капучино з молочною піною"
+     width="600" height="450" loading="lazy"&gt;
+
+/* місце для вбудованого відео, поки воно не завантажилося */
+.video { aspect-ratio: 16 / 9; }
+
+/* шрифт не «перестрибне»: якщо не встиг — лишається запасний */
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope.woff2") format("woff2");
+  font-display: optional;
+}</code></pre>
+
+    <p><b>INP і «важкі» елементи.</b> Повільна реакція найчастіше виникає через великі обсяги JavaScript: складні слайдери, віджети чатів, сторонні скрипти, анімації на JavaScript замість CSS. Дизайнер може запитати себе: чи потрібна тут карусель, чи справді сторінці потрібні п’ять сторонніх віджетів, чи не можна показати три картки замість анімованої стрічки. Корисно домовитися з командою про <b>бюджет продуктивності</b>: наприклад, не більше двох шрифтових родин і чотирьох накреслень, головне зображення першого екрана — до 200 КБ. Такі межі команда встановлює сама й перевіряє на кожному макеті.</p>
+
+    <div class="box test" id="test-2">
+      <div class="box-title"><span class="box-tag">ТЕСТ 2</span> Стрибаючий макет<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Під час завантаження статті зверху раптово з’являється банер з акцією, і текст, який людина почала читати, стрибає вниз. Який показник це погіршує і що змінити в макеті?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button"><span>LCP: зменшити банер</span></button>
+        <button class="test-opt" type="button"><span>INP: прибрати анімацію банера</span></button>
+        <button class="test-opt" type="button"><span>CLS: заздалегідь зарезервувати місце під банер або показувати його накладкою, що не зсуває вміст</span></button>
+        <button class="test-opt" type="button"><span>Жоден: на Core Web Vitals це не впливає</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="box task" id="task-1">
+      <div class="box-title"><span class="box-tag">ЗАВДАННЯ 1</span> Перевірка швидкості й SEO свого лендінгу<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <ol>
+        <li>Відкрийте свій опублікований лендінг (або будь-який сайт, наприклад сайт коледжу) у Chrome.</li>
+        <li>У Chrome на сайті pagespeed.web.dev вставте адресу й натисніть <b>Analyze</b> (аналізувати). Якщо для сайту є польові дані (блок про реальних користувачів), запишіть LCP, INP і CLS; якщо немає — поясніть чому (замало відвідувань).</li>
+        <li>Запишіть з лабораторної частини оцінки Performance і SEO та три найважливіші рекомендації. Визначте, який елемент першого екрана є елементом LCP.</li>
+        <li>Відкрийте сторінку, натисніть F12 (⋮ → Інші інструменти (More tools) → Інструменти розробника (Developer tools)) → вкладка <b>Lighthouse</b> → категорії Performance і SEO, пристрій Mobile → <b>Analyze page load</b>. Порівняйте результат із PageSpeed Insights.</li>
+        <li>За таблицею «SEO-чекліст передачі макета» перевірте сторінку вручну: title і description (Ctrl + U — код сторінки), один h1, тексти не в картинках, alt, описові посилання.</li>
+        <li>Сформулюйте 5 рекомендацій саме для дизайну (а не для сервера): що змінити в макеті, щоб покращити LCP, CLS, сніпет і структуру.</li>
+      </ol>
+      <div class="box-close">Надішліть у Classroom таблицю показників, знімки екрана звітів і 5 дизайн-рекомендацій з поясненням, на який показник впливає кожна.</div>
+    </div>
+
+  </section>
+  <!-- ================= 03. Веб-аналітика: метрики й інструменти ================= -->
+  <section class="topic" id="analytics" aria-labelledby="analytics-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">03</span>
+      <h2 id="analytics-h">Веб-аналітика: метрики й інструменти</h2>
+    </div>
+
+    <p>Після запуску дизайнер втрачає можливість спостерігати за користувачами напряму — і тут допомагає <b>веб-аналітика</b>. Інструменти діляться на дві групи (рис. 4): <b>кількісні</b> відповідають на питання «скільки, звідки, що зробили», <b>поведінкові та якісні</b> — «як саме» і «чому». Жодна група окремо не дає повної картини: числа показують проблему, записи сесій і розмови з користувачами пояснюють її.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 296" role="img" aria-label="Інструменти веб-аналітики: Google Analytics 4 — скільки відвідувачів і звідки, події, ключові події, воронки; Microsoft Clarity і Hotjar — як саме: теплові карти, записи сесій, rage і dead clicks; Google Search Console — як знаходять сайт у пошуку. Looker Studio збирає дані у звіт, UTM-мітки підписують джерела переходів." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="276" height="170" rx="14" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="36" y="46" font-size="11.5" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">СКІЛЬКИ І ЗВІДКИ</text><text x="36" y="72" font-size="15" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Google Analytics 4</text><text x="36" y="102" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• відвідувачі, сесії, джерела</text><text x="36" y="126" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• події та ключові події</text><text x="36" y="150" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• воронки (Explorations)</text><rect x="312" y="20" width="276" height="170" rx="14" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="328" y="46" font-size="11.5" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ЯК САМЕ</text><text x="328" y="72" font-size="15" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Microsoft Clarity · Hotjar</text><text x="328" y="102" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• теплові карти кліків, прокрутки</text><text x="328" y="126" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• записи сесій</text><text x="328" y="150" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• rage clicks, dead clicks</text><rect x="604" y="20" width="276" height="170" rx="14" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="620" y="46" font-size="11.5" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ЯК ЗНАХОДЯТЬ</text><text x="620" y="72" font-size="15" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Google Search Console</text><text x="620" y="102" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• запити, покази, кліки, CTR</text><text x="620" y="126" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• індексація сторінок</text><text x="620" y="150" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">• Core Web Vitals (польові)</text><rect x="20" y="206" width="860" height="54" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="36" y="230" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Looker Studio — збирає дані з кількох джерел у звіт-дашборд для замовника.</text><text x="36" y="250" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">UTM-мітки в посиланнях (utm_source, utm_medium, utm_campaign) підписують, звідки прийшов відвідувач.</text><text x="20" y="284" font-size="12.5" font-weight="700" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Кількісні дані показують ЩО відбувається, поведінкові й якісні — ЯК і ЧОМУ. Висновки роблять, поєднуючи їх.</text></svg>
+      <figcaption>Рис. 4. Інструменти веб-аналітики і на які питання вони відповідають.</figcaption>
+    </figure>
+
+    <p><b>Google Analytics 4</b> (GA4) — безкоштовний сервіс Google, у якому все вимірюється <b>подіями</b> (events): перегляд сторінки, прокручування, клік, надсилання форми. Частину подій GA4 збирає автоматично, ще частину вмикає <b>розширене вимірювання</b> (enhanced measurement). За довідкою Google, це:</p>
+
+    <ul>
+      <li><code>page_view</code> — перегляд сторінки (вимкнути не можна);</li>
+      <li><code>scroll</code> — людина вперше дійшла до низу сторінки (видно 90 % її висоти);</li>
+      <li><code>click</code> — перехід за посиланням на інший сайт;</li>
+      <li><code>view_search_results</code> — пошук по сайту (адреса містить параметр <code>q</code>, <code>s</code>, <code>search</code>, <code>query</code> або <code>keyword</code>);</li>
+      <li><code>video_start</code>, <code>video_progress</code>, <code>video_complete</code> — перегляд вбудованого відео YouTube;</li>
+      <li><code>file_download</code> — завантаження файлу (pdf, docx, zip тощо);</li>
+      <li><code>form_start</code>, <code>form_submit</code> — початок заповнення й надсилання форми.</li>
+    </ul>
+
+    <p>Події, найважливіші для бізнесу, позначають як <b>ключові події</b> (key events) — раніше їх називали конверсіями, тепер словом «конверсія» Google Analytics позначає дії для вимірювання рекламних кампаній. Для лендінгу ключовими подіями зазвичай роблять надсилання заявки, клік на телефон чи завантаження меню. Дані для досліджень (Explorations) і воронок у безкоштовній версії GA4 зберігаються 2 або 14 місяців — строк варто збільшити до 14 місяців одразу після створення ресурсу. Ключові метрики залученості GA4:</p>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Метрики залученості в Google Analytics 4"><table class="cmp">
+      <thead><tr><th scope="col">Метрика</th><th scope="col">Що означає (за довідкою Google)</th><th scope="col">Що підказує дизайнеру</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Сесія із залученням (engaged session)</th><td>триває понад 10 секунд, або має ключову подію, або 2 і більше переглядів сторінок</td><td>людина справді щось зробила на сайті</td></tr>
+        <tr><th scope="row">Коефіцієнт залученості (engagement rate)</th><td>частка сесій із залученням</td><td>чи «чіпляє» сторінка</td></tr>
+        <tr><th scope="row">Показник відмов (bounce rate)</th><td>частка сесій без залучення</td><td>перший екран не відповідає очікуванням або джерелу трафіку</td></tr>
+        <tr><th scope="row">Ключові події (key events)</th><td>події, позначені як важливі для бізнесу</td><td>чи виконує дизайн свою мету</td></tr>
+        <tr><th scope="row">Джерело / канал (source / medium)</th><td>звідки прийшов відвідувач</td><td>для кого насправді працює сторінка</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><b>Microsoft Clarity</b> — безкоштовний сервіс поведінкової аналітики: <b>теплові карти</b> (куди клікають і докуди прокручують), <b>записи сесій</b> і автоматичні сигнали проблем. За документацією Clarity: <b>rage clicks</b> — людина багато разів швидко клікає в одному місці; <b>dead clicks</b> — клік не дав жодної реакції (вигляд не змінився, переходу немає); <b>excessive scrolling</b> — прокручування значно більше за звичайне; <b>quick backs</b> — людина перейшла за посиланням і швидко повернулася назад. Для дизайнера це підказки: dead clicks на фото товару означають, що його вважають клікабельним, rage clicks на кнопці — що вона не реагує або реагує надто повільно. Схожі можливості має Hotjar (є безкоштовний тариф з обмеженнями). Важливо: з 31 жовтня 2025 року Clarity вимагає сигналу згоди на cookie для відвідувачів з ЄЕЗ, Великої Британії та Швейцарії; без нього cookie не встановлюються й аналітика не збирається.</p>
+
+    <p><b>Google Search Console</b> показує, як сайт виглядає в пошуку Google: за якими запитами його показують, скільки показів і кліків, яка частка кліків (CTR), які сторінки проіндексовано, а також польові Core Web Vitals. Низький CTR за багатьох показів — сигнал переглянути title і description. <b>Looker Studio</b> (безкоштовний інструмент Google) збирає дані з GA4, Search Console й таблиць у зрозумілий дашборд для замовника.</p>
+
+    <p><b>UTM-мітки</b> — параметри в адресі посилання, які підписують джерело переходу: з якої розсилки, допису чи QR-коду прийшла людина. За довідкою Google, завжди варто вказувати <code>utm_source</code> (джерело), <code>utm_medium</code> (тип каналу) і <code>utm_campaign</code> (кампанію); додатково є <code>utm_content</code> (який саме елемент, наприклад банер чи кнопка), <code>utm_term</code>, <code>utm_id</code> та інші. Мітки пишуть одноманітно, малими латинськими літерами:</p>
+
+    <pre class="codeblock"><code>https://kavaporuch.example/?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=latte_november&amp;utm_content=story_button</code></pre>
+
+    <div class="box test" id="test-3">
+      <div class="box-title"><span class="box-tag">ТЕСТ 3</span> Сесія із залученням<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Людина відкрила лендінг, 6 секунд подивилася на перший екран і закрила вкладку, нічого не клікнувши. Як GA4 класифікує цю сесію?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button"><span>як сесію із залученням, бо сторінку переглянули</span></button>
+        <button class="test-opt" type="button"><span>як сесію без залучення, тобто вона увійде в показник відмов</span></button>
+        <button class="test-opt" type="button"><span>як ключову подію</span></button>
+        <button class="test-opt" type="button"><span>GA4 таку сесію не записує</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ================= 04. Від даних до дизайн-рішень: воронки, A/B-тести, приватність ================= -->
+  <section class="topic" id="decisions" aria-labelledby="decisions-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">04</span>
+      <h2 id="decisions-h">Від даних до дизайн-рішень: воронки, A/B-тести, приватність</h2>
+    </div>
+
+    <p><b>Воронка</b> — послідовність кроків до мети: відкрив лендінг → переглянув тарифи → почав заповнювати форму → надіслав заявку. На кожному кроці частина людей іде, і завдання аналітика й дизайнера — знайти крок із найбільшою втратою (рис. 5). У GA4 воронки будують у розділі досліджень (Explorations → Funnel exploration). Знайшовши «провал», переходять до поведінкових даних: записи сесій і теплова карта цього кроку показують, що саме заважає.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 296" role="img" aria-label="Воронка заявки з умовними числами: 1000 відкрили лендінг, 420 переглянули тарифи (мінус 58 %), 160 почали заповнювати форму (мінус 62 %), 64 надіслали заявку (мінус 60 %). Далі: записи сесій і теплова карта форми, гіпотеза й A/B-тест." xmlns="http://www.w3.org/2000/svg"><text x="20" y="40" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Відкрили лендінг</text><rect x="20" y="48" width="480.0" height="30" rx="6" fill="var(--accent)" fill-opacity="1.00"/><text x="508.0" y="69" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">1000</text><text x="20" y="102" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Переглянули тарифи</text><rect x="20" y="110" width="201.6" height="30" rx="6" fill="var(--accent)" fill-opacity="0.85"/><text x="229.6" y="131" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">420</text><text x="560" y="131" font-size="14" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">−58 %</text><text x="20" y="164" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Почали заповнювати форму</text><rect x="20" y="172" width="76.8" height="30" rx="6" fill="var(--accent)" fill-opacity="0.70"/><text x="104.8" y="193" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">160</text><text x="560" y="193" font-size="14" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">−62 %</text><text x="20" y="226" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Надіслали заявку</text><rect x="20" y="234" width="30.7" height="30" rx="6" fill="var(--accent)" fill-opacity="0.55"/><text x="58.72" y="255" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">64</text><text x="560" y="255" font-size="14" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">−60 %</text><text x="20" y="20" font-size="11.5" font-weight="800" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ВОРОНКА ЗАЯВКИ (УМОВНІ ЧИСЛА)</text><rect x="620" y="30" width="270" height="248" rx="12" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.4"/><text x="634" y="56" font-size="13" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Найбільший провал:</text><text x="634" y="78" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">форма: 160 → 64 (−60 %)</text><text x="634" y="108" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">1. Записи сесій: де зупиняються?</text><text x="634" y="130" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">2. Теплова карта форми</text><text x="634" y="152" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">3. Гіпотеза: «Якщо прибрати</text><text x="634" y="174" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">   поле “Компанія”, то частка</text><text x="634" y="196" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">   надісланих форм зросте, бо…»</text><text x="634" y="218" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">4. Перевірити A/B-тестом</text></svg>
+      <figcaption>Рис. 5. Воронка заявки: де втрачаються люди і що робити далі.</figcaption>
+    </figure>
+
+    <p><b>Гіпотеза.</b> Замість «давайте зробимо кнопку зеленою, так краще» формулюють перевірюване твердження: «<b>Якщо</b> прибрати з форми необов’язкове поле “Компанія”, <b>то</b> частка надісланих форм зросте, <b>бо</b> записи сесій показують, що на цьому полі люди зупиняються й закривають сторінку». Гіпотеза називає зміну, метрику й причину, тож її можна перевірити й спростувати.</p>
+
+    <p><b>A/B-тест</b> перевіряє гіпотезу на реальних відвідувачах: частина бачить поточний варіант (A), частина — новий (B), і метрики порівнюють. Nielsen Norman Group радить:</p>
+
+    <ul>
+      <li>змінювати <b>один елемент</b> дизайну; одночасні зміни кількох елементів потребують багатофакторного тестування;</li>
+      <li>мати <b>достатньо трафіку</b>: для статистично значущого результату часто потрібні тисячі користувачів, тож для сторінок з малою відвідуваністю A/B-тест погано підходить;</li>
+      <li>тестувати щонайменше <b>1–2 тижні</b> й не зупиняти тест раніше, ніж набереться розрахована вибірка, навіть якщо варіант B «вже виграє»;</li>
+      <li>пам’ятати, що A/B-тест показує, <b>що</b> змінилося, але не пояснює <b>чому</b>, тому його поєднують з якісними дослідженнями.</li>
+    </ul>
+
+    <p>Окремо NN/g наголошує, що статистично значущий результат — ще не привід діяти: важливо, чи настільки велика різниця, щоб варто було змінювати продукт (практична значущість). Безкоштовний Google Optimize, яким раніше часто проводили A/B-тести, припинив роботу 30 вересня 2023 року; сьогодні для цього використовують сторонні сервіси експериментів або засоби самої платформи сайту. Увесь цикл — дані, гіпотеза, експеримент, рішення — повторюється знову (рис. 6).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 290" role="img" aria-label="Цикл рішень на основі даних: дані, гіпотеза «якщо… то… бо…», експеримент — A/B-тест 1–2 тижні, рішення — впровадити чи відкинути. Чесний cookie-банер: рівноцінні кнопки «Прийняти» і «Відхилити» на першому екрані, без попередніх позначок. Темний патерн: лише «Прийняти все», відмова — блідим посиланням." xmlns="http://www.w3.org/2000/svg"><rect x="124.0" y="32.0" width="144" height="52" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="196.0" y="54.0" font-size="13.5" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Дані</text><text x="196.0" y="73.0" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">аналітика, записи</text><rect x="224.0" y="132.0" width="144" height="52" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="296.0" y="154.0" font-size="13.5" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Гіпотеза</text><text x="296.0" y="173.0" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">якщо… то… бо…</text><rect x="124.0" y="232.0" width="144" height="52" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="196.0" y="254.0" font-size="13.5" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Експеримент</text><text x="196.0" y="273.0" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">A/B-тест 1–2 тижні</text><rect x="24.0" y="132.0" width="144" height="52" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="96.0" y="154.0" font-size="13.5" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Рішення</text><text x="96.0" y="173.0" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">впровадити чи ні</text><line x1="236.7696038565914" y1="91.50308727935855" x2="259.03208949282737" y2="113.7655729155945" stroke="var(--ink-muted)" stroke-width="1.6"/><polygon points="262.5,117.2 256.0,114.7 260.0,110.7" fill="var(--ink-muted)"/><line x1="262.49691272064143" y1="198.7696038565914" x2="240.23442708440552" y2="221.03208949282734" stroke="var(--ink-muted)" stroke-width="1.6"/><polygon points="236.8,224.5 239.3,218.0 243.3,222.0" fill="var(--ink-muted)"/><line x1="155.2303961434086" y1="224.49691272064146" x2="132.96791050717266" y2="202.23442708440555" stroke="var(--ink-muted)" stroke-width="1.6"/><polygon points="129.5,198.8 136.0,201.3 132.0,205.3" fill="var(--ink-muted)"/><line x1="129.50308727935854" y1="117.2303961434086" x2="151.76557291559445" y2="94.96791050717268" stroke="var(--ink-muted)" stroke-width="1.6"/><polygon points="155.2,91.5 152.7,98.0 148.7,94.0" fill="var(--ink-muted)"/><text x="400" y="34" font-size="11.5" font-weight="800" fill="var(--task)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ЧЕСНИЙ БАНЕР</text><rect x="400" y="44" width="230" height="230" rx="12" fill="var(--surface)" stroke="var(--task)" stroke-width="1.6"/><text x="414" y="70" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Ми використовуємо cookie</text><text x="414" y="90" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">для аналітики. Ви можете</text><text x="414" y="106" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">змінити вибір будь-коли.</text><rect x="414" y="124" width="98" height="34" rx="8" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4"/><text x="463" y="146" font-size="12" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Прийняти</text><rect x="518" y="124" width="98" height="34" rx="8" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4"/><text x="567" y="146" font-size="12" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Відхилити</text><text x="414" y="182" font-size="12" font-weight="700" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Налаштувати</text><text x="414" y="212" font-size="11" font-weight="600" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">✓ рівноцінні кнопки</text><text x="414" y="230" font-size="11" font-weight="600" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">✓ відмова на першому екрані</text><text x="414" y="248" font-size="11" font-weight="600" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">✓ без попередніх позначок</text><text x="650" y="34" font-size="11.5" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ТЕМНИЙ ПАТЕРН</text><rect x="650" y="44" width="230" height="230" rx="12" fill="var(--surface)" stroke="var(--fail)" stroke-width="1.6"/><text x="664" y="70" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Ми використовуємо cookie</text><text x="664" y="90" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">для аналітики. Ви можете</text><text x="664" y="106" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">змінити вибір будь-коли.</text><rect x="664" y="124" width="202" height="38" rx="8" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4"/><text x="765" y="148" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Прийняти все</text><text x="664" y="182" font-size="10" font-weight="600" fill="var(--line)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">налаштування</text><text x="664" y="212" font-size="11" font-weight="600" fill="var(--fail)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">✗ немає «Відхилити»</text><text x="664" y="230" font-size="11" font-weight="600" fill="var(--fail)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">✗ відмова — блідим посиланням</text><text x="664" y="248" font-size="11" font-weight="600" fill="var(--fail)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">✗ колір тисне на «так»</text></svg>
+      <figcaption>Рис. 6. Цикл рішень на основі даних і два варіанти cookie-банера.</figcaption>
+    </figure>
+
+    <p><b>Приватність і згода.</b> Аналітика працює з даними людей, а отже — з правом. У ЄС для встановлення cookie, які не є строго необхідними для роботи сайту (аналітика, реклама), потрібна згода відвідувача, а захист персональних даних регулює GDPR; його вимоги поширюються й на сайти поза ЄС, якщо вони відстежують поведінку людей, які перебувають в ЄС. В Україні діє Закон «Про захист персональних даних» 2010 року; новий закон, наближений до GDPR (законопроєкт № 8153), ухвалено в першому читанні наприкінці 2024 року, але, за даними «Європейської правди», станом на жовтень 2026 року він ще не прийнятий. Для дизайнера це означає: cookie-банер — повноцінний елемент інтерфейсу, який проєктують так само ретельно, як форму оплати.</p>
+
+    <p>Робоча група Європейської ради із захисту даних (EDPB) у звіті 2023 року описала практики cookie-банерів, які більшість наглядових органів вважають проблемними. Чесний банер (рис. 6):</p>
+
+    <ul>
+      <li>має кнопку відмови <b>на першому екрані</b> банера, а не лише в налаштуваннях;</li>
+      <li>не містить <b>попередньо позначених</b> прапорців;</li>
+      <li>не ховає відмову в блідому посиланні й не робить її майже нечитабельною через колір чи контраст;</li>
+      <li>не називає аналітичні чи рекламні cookie «необхідними» і не спирається для них на «законний інтерес»;</li>
+      <li>дає змогу <b>легко змінити вибір</b> пізніше — наприклад, через постійно доступну іконку або посилання у футері.</li>
+    </ul>
+
+    <div class="box test" id="test-4">
+      <div class="box-title"><span class="box-tag">ТЕСТ 4</span> Cookie-банер<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Який варіант cookie-банера відповідає рекомендаціям EDPB?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button"><span>Велика кнопка «Прийняти все» і посилання «налаштування» дрібним сірим текстом</span></button>
+        <button class="test-opt" type="button"><span>Кнопки «Прийняти» і «Відхилити» однакового вигляду на першому екрані, без позначених заздалегідь прапорців і з можливістю змінити вибір пізніше</span></button>
+        <button class="test-opt" type="button"><span>Банер без кнопок: «Продовжуючи користуватися сайтом, ви погоджуєтеся з cookie»</span></button>
+        <button class="test-opt" type="button"><span>Усі прапорці (аналітика, реклама) позначені заздалегідь, щоб людині не доводилося клікати</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="box task" id="task-2">
+      <div class="box-title"><span class="box-tag">ЗАВДАННЯ 2</span> План вимірювання і чесний cookie-банер<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <ol>
+        <li>Для свого лендінгу (або сайту «Кава поруч» із практичних робіт) визначте мету сторінки й 2–3 <b>ключові події</b> (наприклад, надсилання форми, клік на телефон, завантаження меню). Для кожної вкажіть назву події латиницею (<code>form_submit</code>, <code>click_phone</code>) і де вона виникає в інтерфейсі.</li>
+        <li>Побудуйте <b>воронку</b> з 3–4 кроків до мети й позначте, на якому кроці, на вашу думку, найбільше втрат і чому.</li>
+        <li>Складіть три посилання з <b>UTM-мітками</b> для різних каналів (наприклад, Instagram, email-розсилка, QR-код на плакаті), дотримуючись єдиних правил написання.</li>
+        <li>Сформулюйте одну <b>гіпотезу</b> за шаблоном «Якщо …, то …, бо …» і опишіть A/B-тест: що змінюється у варіанті B, яка головна метрика, скільки триватиме тест і чому.</li>
+        <li>Спроєктуйте у Figma <b>cookie-банер</b> для свого сайту у двох станах: перший екран (Прийняти / Відхилити / Налаштувати) і панель налаштувань (необхідні — завжди ввімкнені; аналітика, реклама — вимкнені за замовчуванням). Перевірте його за п’ятьма пунктами з лекції.</li>
+        <li>Перевірте, що банер не зсуває вміст сторінки (CLS) і доступний із клавіатури: логічний порядок фокуса, видимий фокус, контраст тексту кнопок не менше 4,5 : 1.</li>
+      </ol>
+      <div class="box-close">Надішліть у Classroom документ із планом вимірювання (ключові події, воронка, UTM-посилання, гіпотеза й опис A/B-тесту) і посилання на макет cookie-банера у Figma.</div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <span>Лекція 12 · Тема 12 · Курс «Вебдизайн»</span>
+  <button class="reset-btn" id="resetBtn" type="button">↺ скинути прогрес</button>
+  <span class="mono">оновлено: 20.11.2026</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = 'lecture12-progress-v1';
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var state = loadState();
+
+  /* ---------- task checklists ---------- */
+  var taskBoxes = Array.prototype.slice.call(document.querySelectorAll('.box.task'));
+
+  function renderTaskBox(box){
+    var id = box.id;
+    var items = state[id] || [];
+    var lis = box.querySelectorAll('ol > li');
+    var doneCount = 0;
+    lis.forEach(function(li, i){
+      var checked = !!items[i];
+      if (checked) doneCount++;
+      var chk = li.querySelector('.chk');
+      if (chk){
+        chk.checked = checked;
+        li.querySelector('.step').classList.toggle('checked', checked);
+      }
+    });
+    var pill = box.querySelector('[data-progress]');
+    if (pill) pill.textContent = doneCount + ' / ' + lis.length + ' виконано';
+    box.classList.toggle('done', lis.length > 0 && doneCount === lis.length);
+    return { done: doneCount, total: lis.length };
+  }
+
+  taskBoxes.forEach(function(box){
+    var id = box.id;
+    var lis = Array.prototype.slice.call(box.querySelectorAll('ol > li'));
+    lis.forEach(function(li, i){
+      var step = document.createElement('label');
+      step.className = 'step';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (i + 1);
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'chk';
+      chk.setAttribute('aria-label', 'Крок ' + (i + 1) + ' виконано');
+      var textSpan = document.createElement('span');
+      textSpan.className = 'step-text';
+      while (li.firstChild) textSpan.appendChild(li.firstChild);
+      step.appendChild(chk);
+      step.appendChild(num);
+      step.appendChild(textSpan);
+      li.appendChild(step);
+      chk.addEventListener('change', function(){
+        if (!state[id]) state[id] = [];
+        state[id][i] = chk.checked;
+        saveState(state);
+        renderTaskBox(box);
+        updateOverall();
+      });
+    });
+    renderTaskBox(box);
+  });
+
+  /* ---------- quiz boxes ---------- */
+  var quizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz'));
+  quizzes.forEach(function(quiz){
+    var box = quiz.closest('.box');
+    var boxId = box.id;
+    var correct = parseInt(quiz.getAttribute('data-correct'), 10);
+    var buttons = Array.prototype.slice.call(quiz.querySelectorAll('.test-opt'));
+    var feedback = quiz.querySelector('.test-feedback');
+
+    function applyAnswer(chosenIdx){
+      buttons.forEach(function(btn, i){
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('is-correct');
+        if (i === chosenIdx && chosenIdx !== correct) btn.classList.add('is-wrong');
+      });
+      feedback.classList.add('show');
+      if (chosenIdx === correct){
+        feedback.textContent = '✓ Правильно!';
+        feedback.classList.add('correct');
+      } else {
+        feedback.textContent = '✗ Неправильно. Правильна відповідь виділена зеленим.';
+        feedback.classList.add('wrong');
+      }
+      var pill = box.querySelector('[data-progress]');
+      if (pill) pill.textContent = 'пройдено';
+      box.classList.add('done');
+    }
+
+    buttons.forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        state[boxId] = i;
+        saveState(state);
+        applyAnswer(i);
+        updateOverall();
+      });
+    });
+
+    if (typeof state[boxId] === 'number'){
+      applyAnswer(state[boxId]);
+    }
+  });
+
+  /* ---------- overall progress ---------- */
+  function updateOverall(){
+    var totalSteps = 0, doneSteps = 0;
+    taskBoxes.forEach(function(box){
+      var r = renderTaskBox(box);
+      totalSteps += r.total;
+      doneSteps += r.done;
+    });
+    quizzes.forEach(function(quiz){
+      totalSteps += 1;
+      var box = quiz.closest('.box');
+      if (box.classList.contains('done')) doneSteps += 1;
+    });
+    var pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    var fill = document.getElementById('progressFill');
+    var label = document.getElementById('tocProgress');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.innerHTML = 'прогрес: <b>' + pct + '%</b>';
+  }
+  updateOverall();
+
+  /* ---------- reset ---------- */
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn){
+    resetBtn.addEventListener('click', function(){
+      try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+      location.reload();
+    });
+  }
+
+  /* ---------- scrollspy ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic[id]'));
+  var tocLinks = {};
+  Array.prototype.slice.call(document.querySelectorAll('.toc-inner a[data-toc]')).forEach(function(a){
+    tocLinks[a.getAttribute('data-toc')] = a;
+  });
+  if ('IntersectionObserver' in window && sections.length){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = tocLinks[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting){
+          Object.keys(tocLinks).forEach(function(k){ tocLinks[k].classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+})();
+</script>
 </body>
 </html>
