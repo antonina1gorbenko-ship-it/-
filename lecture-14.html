@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Handoff дизайнера і розробника, документація проєкту — Вебдизайн</title>
-<meta name="description" content="Лекція 14. Handoff дизайнера і розробника, документація проєкту. Конспект готується.">
+<title>Handoff дизайнера і розробника, документація проєкту</title>
+<meta name="description" content="Лекція 14 курсу «Вебдизайн»: handoff дизайнера і розробника, стани компонентів, дизайн-токени у форматі W3C DTCG 2025.10, анотації, експорт ресурсів, Figma Dev Mode і статуси Ready for dev, Penpot, історії користувачів, критерії приймання, Definition of Done, README, CHANGELOG, семантичне версіонування, design QA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,25 +26,59 @@
     --test:#C2660A;
     --test-ink:#9C5108;
     --test-tint:#FBEBD8;
+    --fail:#C0392B;
+    --fail-tint:#FBE3E0;
+    --code-bg:#151822;
+    --code-ink:#DCE1F0;
     --shadow: 0 1px 2px rgba(20,22,35,.04), 0 8px 24px -12px rgba(20,22,35,.18);
     --radius: 14px;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --ink:#E7E8F0; --ink-soft:#C7CADA; --ink-muted:#9AA0B4;
-      --paper:#0B0D12; --surface:#151822; --surface-2:#1B1F2C; --line:#262B3A;
-      --accent:#7C93F5; --accent-ink:#AEBCFA; --accent-tint:#1B2340;
-      --task:#4CC5A5; --task-ink:#7CDABE; --task-tint:#123028;
-      --test:#E3A438; --test-ink:#F0C070; --test-tint:#332409;
+      --ink:#E7E8F0;
+      --ink-soft:#C7CADA;
+      --ink-muted:#9AA0B4;
+      --paper:#0B0D12;
+      --surface:#151822;
+      --surface-2:#1B1F2C;
+      --line:#262B3A;
+      --accent:#7C93F5;
+      --accent-ink:#AEBCFA;
+      --accent-tint:#1B2340;
+      --task:#4CC5A5;
+      --task-ink:#7CDABE;
+      --task-tint:#123028;
+      --test:#E3A438;
+      --test-ink:#F0C070;
+      --test-tint:#332409;
+      --fail:#E8746A;
+      --fail-tint:#3A1512;
+      --code-bg:#05060A;
+      --code-ink:#D6DBEC;
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
     }
   }
   :root[data-theme="dark"]{
-    --ink:#E7E8F0; --ink-soft:#C7CADA; --ink-muted:#9AA0B4;
-    --paper:#0B0D12; --surface:#151822; --surface-2:#1B1F2C; --line:#262B3A;
-    --accent:#7C93F5; --accent-ink:#AEBCFA; --accent-tint:#1B2340;
-    --task:#4CC5A5; --task-ink:#7CDABE; --task-tint:#123028;
-    --test:#E3A438; --test-ink:#F0C070; --test-tint:#332409;
+    --ink:#E7E8F0;
+    --ink-soft:#C7CADA;
+    --ink-muted:#9AA0B4;
+    --paper:#0B0D12;
+    --surface:#151822;
+    --surface-2:#1B1F2C;
+    --line:#262B3A;
+    --accent:#7C93F5;
+    --accent-ink:#AEBCFA;
+    --accent-tint:#1B2340;
+    --task:#4CC5A5;
+    --task-ink:#7CDABE;
+    --task-tint:#123028;
+    --test:#E3A438;
+    --test-ink:#F0C070;
+    --test-tint:#332409;
+    --fail:#E8746A;
+    --fail-tint:#3A1512;
+    --code-bg:#05060A;
+    --code-ink:#D6DBEC;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
   }
 
@@ -57,123 +91,1053 @@
     line-height:1.62;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{font-family:'Unbounded',system-ui,sans-serif;text-wrap:balance;margin:0;}
+  h1,h2,h3{
+    font-family:'Unbounded',system-ui,sans-serif;
+    text-wrap:balance;
+    margin:0;
+  }
   .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
   a{color:var(--accent);}
+  img{max-width:100%;}
 
-  .chrome{max-width:820px;margin:28px auto 0;padding:0 24px;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- browser-chrome hero ---------- */
+  .chrome{max-width:1000px;margin:28px auto 0;padding:0 24px;}
   .browser{
     background:var(--surface);
     border:1px solid var(--line);
-    border-radius:16px;
+    border-radius:16px 16px 0 0;
     box-shadow:var(--shadow);
     overflow:hidden;
   }
   .browser-bar{
-    display:flex;align-items:center;gap:14px;
-    padding:12px 16px;
-    background:var(--surface-2);
-    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;padding:12px 16px;
+    background:var(--surface-2);border-bottom:1px solid var(--line);
   }
   .dots{display:flex;gap:7px;flex:none;}
-  .dots span{width:10px;height:10px;border-radius:50%;display:block;}
+  .dots span{width:10px;height:10px;border-radius:50%;display:block;background:var(--line);}
   .dots span:nth-child(1){background:#E5695A;}
   .dots span:nth-child(2){background:#E3B341;}
   .dots span:nth-child(3){background:#57B975;}
   .addr{
-    flex:1;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--ink-muted);
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:6px 12px;
+    flex:1;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 12px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
-  .hero{padding:56px 44px 48px;}
-  .crumb{
-    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
-    margin-bottom:18px;
-  }
-  .crumb a{color:var(--ink-muted);text-decoration:underline;text-underline-offset:2px;}
-  .crumb a:hover{color:var(--accent-ink);}
+  .hero{padding:56px 40px 48px;}
   .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--accent-ink);background:var(--accent-tint);
-    display:inline-block;padding:5px 11px;border-radius:99px;margin-bottom:20px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent-ink);background:var(--accent-tint);display:inline-block;padding:5px 11px;
+    border-radius:99px;margin-bottom:18px;
   }
-  .hero h1{font-size:clamp(26px,4.4vw,38px);line-height:1.14;font-weight:800;letter-spacing:-.01em;}
-  .hero .sub{
-    margin-top:14px;font-size:14.5px;
-    color:var(--ink-muted);font-family:'JetBrains Mono',monospace;
+  .hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.14;font-weight:800;}
+  .hero .theme{margin-top:14px;font-size:clamp(16px,2vw,19px);color:var(--ink-soft);font-weight:500;max-width:34em;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .meta-chip{
+    font-size:13px;color:var(--ink-muted);background:var(--surface-2);border:1px solid var(--line);
+    border-radius:99px;padding:6px 13px;display:flex;align-items:center;gap:6px;
   }
+  .meta-chip b{color:var(--ink-soft);font-weight:700;}
 
-  .status{
-    margin-top:32px;
-    display:flex;gap:14px;align-items:flex-start;
-    background:var(--surface-2);border:1px solid var(--line);
-    border-radius:var(--radius);padding:18px 20px;
+  /* ---------- sticky toc ---------- */
+  .toc-bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .toc-inner{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+  .toc-inner::-webkit-scrollbar{display:none;}
+  .toc-inner a{
+    flex:none;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
+    text-decoration:none;padding:13px 12px;border-bottom:2px solid transparent;white-space:nowrap;
   }
-  .status .dot{
-    flex:none;width:10px;height:10px;border-radius:50%;
-    background:var(--test);margin-top:6px;
-    box-shadow:0 0 0 4px var(--test-tint);
-  }
-  .status p{margin:0;color:var(--ink-soft);font-size:14.5px;}
-  .status p b{color:var(--ink);}
+  .toc-inner a:hover{color:var(--accent);border-bottom-color:var(--line);}
+  .toc-inner a.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .toc-progress{flex:none;margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-muted);padding:13px 0 13px 14px;white-space:nowrap;}
+  .toc-progress b{color:var(--accent);}
+  .progress-track{max-width:1000px;margin:0 auto;padding:0 24px;height:3px;}
+  .progress-track .fill{height:100%;width:0%;background:linear-gradient(90deg, var(--task), var(--accent));transition:width .3s ease;}
 
-  .actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;}
-  .btn{
-    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
-    text-decoration:none;padding:11px 18px;border-radius:10px;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn.primary{background:var(--accent);color:#fff;}
-  .btn.primary:hover{background:var(--accent-ink);}
-  .btn.ghost{background:var(--surface);color:var(--ink-soft);border:1.5px solid var(--line);}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink);}
+  /* ---------- content shell ---------- */
+  main{max-width:1000px;margin:0 auto;padding:0 24px 90px;}
 
-  footer{
-    max-width:820px;margin:0 auto;padding:40px 24px 60px;
-    color:var(--ink-muted);font-size:13px;font-family:'JetBrains Mono',monospace;
-  }
+  .lit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin:36px 0 0;box-shadow:var(--shadow);}
+  .lit h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);font-family:'JetBrains Mono',monospace;margin-bottom:14px;}
+  .lit ol{margin:0;padding-left:20px;color:var(--ink-soft);font-size:14.5px;}
+  .lit li{margin-bottom:8px;}
+  .lit li:last-child{margin-bottom:0;}
 
+  section.topic{margin-top:64px;padding-top:8px;}
+  .topic-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .topic-num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--accent);background:var(--accent-tint);border-radius:8px;padding:4px 10px;flex:none;}
+  .topic h2{font-size:clamp(21px,2.6vw,27px);font-weight:700;}
+  .topic p{color:var(--ink-soft);font-size:16px;margin:0 0 16px;}
+  .topic p b, .topic li b{color:var(--ink);font-weight:700;}
+  .topic ul{margin:0 0 18px;padding-left:22px;color:var(--ink-soft);font-size:15.5px;}
+  .topic ul li{margin-bottom:9px;}
+  .callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:0 0 18px;font-size:14.5px;color:var(--ink-soft);}
+  .callout b{color:var(--accent-ink);}
+
+  /* ---------- figure / infographics ---------- */
+  figure.diagram{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 16px;margin:26px 0 30px;box-shadow:var(--shadow);}
+  figure.diagram svg{display:block;width:100%;height:auto;}
+  figure.diagram figcaption{margin-top:14px;font-size:13px;color:var(--ink-muted);text-align:center;}
+  .svg-ink{fill:var(--ink);}
+  .svg-muted{fill:var(--ink-muted);}
+  .svg-line{stroke:var(--line);}
+  .zone-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.02em;}
+
+  /* ---------- task / test boxes ---------- */
+  .box{border-radius:var(--radius);padding:24px 26px 20px;margin:24px 0 30px;box-shadow:var(--shadow);border:1px solid;}
+  .box.task{background:var(--task-tint);border-color:var(--task);}
+  .box.test{background:var(--test-tint);border-color:var(--test);}
+  .box-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .box.task .box-title{color:var(--task-ink);}
+  .box.test .box-title{color:var(--test-ink);}
+  .box-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;padding:3px 9px;border-radius:6px;color:#fff;}
+  .box.task .box-tag{background:var(--task);}
+  .box.test .box-tag{background:var(--test);}
+  .box ol{margin:0;padding-left:22px;}
+  .box ol li{margin-bottom:13px;font-size:15px;color:var(--ink-soft);line-height:1.6;}
+  .box ol li:last-child{margin-bottom:0;}
+  .box ol li b{color:var(--ink);}
+  .box ol li .kbd{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 6px;}
+  .box-close{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-style:italic;font-size:14px;color:var(--ink-muted);}
+  .box.task .box-close{color:var(--task-ink);}
+  .box.test .box-close{color:var(--test-ink);}
+  .test-q{font-weight:600;color:var(--ink);margin-bottom:12px;font-size:15px;}
+
+  /* ---------- interactivity: progress pill, checklist, quiz ---------- */
+  .box-progress{margin-left:auto;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--surface);color:var(--ink-muted);border:1px solid var(--line);white-space:nowrap;}
+  .box.done{box-shadow:var(--shadow), 0 0 0 3px color-mix(in srgb, var(--task) 30%, transparent);}
+  .box.test.done{box-shadow:var(--shadow), 0 0 0 3px color-mix(in srgb, var(--test) 30%, transparent);}
+  .box.done .box-progress{background:var(--task);color:#fff;border-color:var(--task);}
+  .box-check{display:none;font-size:13px;}
+  .box.done .box-check{display:inline;}
+
+  .box ol{list-style:none;counter-reset:step;}
+  .box ol li{position:relative;padding-left:0;}
+  .step{display:flex;gap:12px;align-items:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .step .num{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);
+    color:var(--ink-muted);font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background .15s,border-color .15s,color .15s;
+  }
+  .chk{position:absolute;opacity:0;width:1px;height:1px;}
+  .chk:checked ~ .num, .step:has(.chk:checked) .num, .step.checked .num{background:var(--task);border-color:var(--task);color:#fff;}
+  .step:has(.chk:checked) .step-text, .step.checked .step-text{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--line);text-decoration-thickness:1.5px;}
+  .chk:focus-visible ~ .num{outline:2px solid var(--accent);outline-offset:2px;}
+  .step-text{flex:1;}
+
+  .box.test .test-q-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;}
+  .test-opt{
+    display:flex;width:100%;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink-soft);
+    padding:9px 12px;margin:0 0 6px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);
+    font-family:inherit;text-align:left;cursor:pointer;transition:border-color .15s, background .15s;
+  }
+  .test-opt:hover:not(:disabled){border-color:var(--test);}
+  .test-opt::before{content:"";width:15px;height:15px;border:1.5px solid var(--test);border-radius:50%;flex:none;margin-top:2px;}
+  .test-opt:disabled{cursor:default;}
+  .test-opt.is-correct{border-color:var(--task);background:var(--task-tint);color:var(--task-ink);font-weight:700;}
+  .test-opt.is-correct::before{background:var(--task);border-color:var(--task);}
+  .test-opt.is-wrong{border-color:var(--fail);background:color-mix(in srgb, var(--fail) 12%, var(--surface));}
+  .test-opt.is-wrong::before{background:var(--fail);border-color:var(--fail);}
+  .test-feedback{margin-top:10px;font-size:13.5px;font-weight:600;display:none;}
+  .test-feedback.show{display:block;}
+  .test-feedback.correct{color:var(--task-ink);}
+  .test-feedback.wrong{color:var(--fail);}
+
+  .reset-btn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;}
+  .reset-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  footer{max-width:1000px;margin:0 auto;padding:40px 24px 60px;border-top:1px solid var(--line);color:var(--ink-muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer .mono{color:var(--ink-muted);}
   @media (max-width:640px){
-    .hero{padding:40px 24px 36px;}
+    .hero{padding:40px 22px 34px;}
+    .box{padding:20px 18px 16px;}
+    .lit{padding:18px 20px;}
   }
+
+  /* ---------- доповнення для лекції 6: код, довгі посилання, пропуск до змісту ---------- */
+  .skip-link{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;z-index:50;font-weight:700;text-decoration:none;}
+  .skip-link:focus{left:12px;}
+  .topic code, .box code, .lit code, .hero code{
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere;
+  }
+  .topic b code{font-weight:700;}
+  .box.test .test-opt code{background:var(--surface-2);}
+  pre.codeblock{
+    background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 20px;margin:0 0 20px;
+    overflow-x:auto;font-size:13px;line-height:1.65;box-shadow:var(--shadow);tab-size:2;
+  }
+  pre.codeblock code{background:none;border:0;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal;}
+  .tk-tag{color:#8FA3FF;} .tk-str{color:#58D3B0;} .tk-attr{color:#F0B45A;} .tk-cm{color:#8A90A6;}
+  .test-opt > span{flex:1;min-width:0;overflow-wrap:anywhere;}
+  .box-title{flex-wrap:wrap;}
+  .step-text{min-width:0;overflow-wrap:anywhere;}
+  .lit li{overflow-wrap:anywhere;}
+  .lit a{word-break:break-all;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .tbl-wrap{overflow-x:auto;margin:6px 0 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);}
+  table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;}
+  table.cmp th, table.cmp td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  table.cmp thead th{background:var(--accent-tint);color:var(--accent-ink);font-weight:700;}
+  table.cmp tbody th{font-weight:700;color:var(--ink);background:var(--surface-2);}
+  table.cmp tr:last-child > *{border-bottom:0;}
+  table.cmp code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;}
+  .tk-sh{color:#E9ECF5;}
+  @media (prefers-reduced-motion: reduce){ .progress-track .fill{transition:none;} html{scroll-behavior:auto;} }
 </style>
+<style id="theme-2026">
+/* ===== Тема посібника «Вебдизайн»: фіолетово-синя, 2026 ===== */
+:root{
+  --ink:#17142B; --ink-soft:#3B3657; --ink-muted:#625C82;
+  --paper:#F3F1FB; --surface:#FFFFFF; --surface-2:#F7F5FE; --line:#E1DCF2;
+  --accent:#4F46E5; --accent-ink:#3730A3; --accent-tint:#ECEBFE;
+  --task:#0284C7; --task-ink:#075985; --task-tint:#E0F2FE;
+  --test:#7C3AED; --test-ink:#5B21B6; --test-tint:#F1E9FE;
+  --fail:#E11D48; --fail-tint:#FFE4EA;
+  --ok:#0E9F7E; --ok-ink:#0A6E57; --ok-tint:#DCF5EE;
+  --code-bg:#120D2E; --code-ink:#E2DEFF;
+  --grad:linear-gradient(120deg,#4F46E5 0%,#7C3AED 50%,#0EA5E9 100%);
+  --grad-soft:linear-gradient(120deg,#ECEBFE 0%,#F1E9FE 55%,#E0F2FE 100%);
+  --dot:rgba(79,70,229,.13);
+  --shadow:0 1px 2px rgba(23,20,43,.05), 0 14px 34px -18px rgba(76,29,149,.28);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#ECEAF8; --ink-soft:#CBC6E8; --ink-muted:#9C97C2;
+    --paper:#0C0A1D; --surface:#151231; --surface-2:#1C183F; --line:#2D2858;
+    --accent:#8B85FF; --accent-ink:#BDB9FF; --accent-tint:#231F55;
+    --task:#38BDF8; --task-ink:#8AD8FB; --task-tint:#0B2A45;
+    --test:#B48CFF; --test-ink:#D3BCFF; --test-tint:#2A1A52;
+    --fail:#FB7185; --fail-tint:#3B1427;
+    --ok:#34D3A6; --ok-ink:#7EE6C6; --ok-tint:#0D3328;
+    --code-bg:#08061A; --code-ink:#DEDAFF;
+    --grad-soft:linear-gradient(120deg,#211D55 0%,#291A52 55%,#0B2A45 100%);
+    --dot:rgba(139,133,255,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 16px 36px -18px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#ECEAF8; --ink-soft:#CBC6E8; --ink-muted:#9C97C2;
+  --paper:#0C0A1D; --surface:#151231; --surface-2:#1C183F; --line:#2D2858;
+  --accent:#8B85FF; --accent-ink:#BDB9FF; --accent-tint:#231F55;
+  --task:#38BDF8; --task-ink:#8AD8FB; --task-tint:#0B2A45;
+  --test:#B48CFF; --test-ink:#D3BCFF; --test-tint:#2A1A52;
+  --fail:#FB7185; --fail-tint:#3B1427;
+  --ok:#34D3A6; --ok-ink:#7EE6C6; --ok-tint:#0D3328;
+  --code-bg:#08061A; --code-ink:#DEDAFF;
+  --grad-soft:linear-gradient(120deg,#211D55 0%,#291A52 55%,#0B2A45 100%);
+  --dot:rgba(139,133,255,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 16px 36px -18px rgba(0,0,0,.7);
+}
+
+/* ---------- полотно ---------- */
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+body{
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+  background-size:24px 24px;
+  color:var(--ink);
+}
+::selection{background:#C4B5FD;color:#17142B;}
+a{color:var(--accent);text-underline-offset:3px;}
+a:hover{color:var(--test);}
+:focus-visible{outline:3px solid #A78BFA;outline-offset:3px;border-radius:6px;}
+
+/* ---------- обкладинка (hero) ---------- */
+.chrome{max-width:1040px;margin:28px auto 0;}
+.browser{
+  position:relative;border:0;border-radius:28px;overflow:hidden;isolation:isolate;
+  background-color:#1B1458;
+  background-image:
+    radial-gradient(55% 75% at 88% 8%, rgba(14,165,233,.55), transparent 62%),
+    radial-gradient(45% 65% at 6% 100%, rgba(168,85,247,.62), transparent 62%),
+    linear-gradient(135deg,#1E1B6B 0%,#3B1E8F 52%,#5B21B6 100%);
+  box-shadow:0 34px 70px -34px rgba(76,29,149,.65);
+}
+.browser::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 92%);mask-image:linear-gradient(180deg,#000 10%,transparent 92%);
+}
+.browser-bar{background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.14);}
+.dots span:nth-child(1){background:#F472B6;} .dots span:nth-child(2){background:#A78BFA;} .dots span:nth-child(3){background:#38BDF8;}
+.addr{background:rgba(9,6,32,.38);border:1px solid rgba(255,255,255,.16);color:#DCD7FF;}
+.hero{position:relative;color:#fff;padding:68px 48px 58px;}
+.hero h1{color:#fff;font-size:clamp(32px,5vw,56px);line-height:1.06;letter-spacing:-.02em;max-width:17em;}
+.hero .theme,.hero .lede{color:rgba(238,235,255,.88);max-width:38em;}
+.hero .sub{color:#C9C3FF;}
+.eyebrow{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.meta-chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#E6E2FF;}
+.meta-chip b{color:#fff;}
+.crumb, .crumb a{color:#C9C3FF;}
+/* мотив «виділений фрейм у Figma» */
+.hero::before{
+  content:"";position:absolute;top:44px;right:48px;width:168px;height:112px;pointer-events:none;
+  border:1.5px solid rgba(196,181,253,.85);
+  background:
+    linear-gradient(#fff,#fff) 0 0/9px 9px no-repeat,
+    linear-gradient(#fff,#fff) 100% 0/9px 9px no-repeat,
+    linear-gradient(#fff,#fff) 0 100%/9px 9px no-repeat,
+    linear-gradient(#fff,#fff) 100% 100%/9px 9px no-repeat,
+    linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+}
+.hero::after{
+  content:"1440 × 900";position:absolute;top:166px;right:48px;width:168px;text-align:center;pointer-events:none;
+  font:700 11px/1 'JetBrains Mono',monospace;color:#1B1458;background:#C4B5FD;border-radius:5px;padding:4px 0;
+}
+@media (min-width:900px){ .hero h1,.hero .theme,.hero .lede,.hero .sub{max-width:calc(100% - 230px);} }
+@media (max-width:899px){ .hero::before,.hero::after{display:none;} }
+
+/* ---------- навігація ---------- */
+.toc-bar{background:color-mix(in srgb,var(--paper) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid var(--line);}
+.toc-inner,.progress-track{max-width:1040px;}
+.toc-inner{gap:6px;align-items:center;}
+.toc-inner a{font-weight:600;padding:7px 14px;margin:9px 0;border:0;border-radius:99px;color:var(--ink-muted);}
+.toc-inner a:hover{background:var(--accent-tint);color:var(--accent-ink);border:0;}
+.toc-inner a.active{background:var(--grad);color:#fff;}
+.toc-inner a[data-toc="literature"]{border:1px dashed var(--line);}
+.progress-track .fill{background:var(--grad);border-radius:3px;}
+.toc-progress b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+/* ---------- розділи ---------- */
+main{max-width:1040px;}
+section.topic{margin-top:92px;scroll-margin-top:72px;}
+.topic-head{position:relative;align-items:center;gap:18px;border-bottom:0;padding-bottom:18px;margin-bottom:26px;}
+.topic-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--test) 45%,transparent);}
+.topic-num{font-family:'Unbounded',system-ui,sans-serif;font-size:42px;line-height:1;font-weight:800;padding:0;border-radius:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.topic h2{font-size:clamp(22px,2.8vw,30px);letter-spacing:-.01em;}
+.topic p{font-size:16.5px;line-height:1.72;}
+.topic ul{font-size:16px;}
+.topic ul li::marker{color:var(--test);}
+.topic code, p code, li code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86em;background:var(--accent-tint);color:var(--accent-ink);border:0;border-radius:6px;padding:1px 6px;}
+.callout{border:1px solid var(--line);border-left:4px solid var(--test);border-radius:14px;background:var(--grad-soft);}
+.callout b{color:var(--test-ink);}
+
+/* ---------- рисунки ---------- */
+figure.diagram{position:relative;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);padding:34px 22px 18px;box-shadow:var(--shadow);}
+figure.diagram::before{content:"";position:absolute;top:14px;left:20px;width:46px;height:6px;border-radius:3px;background:var(--grad);opacity:.85;}
+figure.diagram figcaption{font-size:13.5px;color:var(--ink-muted);}
+
+/* ---------- таблиці ---------- */
+.tbl-wrap{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);}
+table.cmp thead th,.cmp thead th{background:var(--grad);color:#fff;border-bottom:0;}
+table.cmp tbody tr:nth-child(even) td,.cmp tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--accent-tint) 35%,var(--surface));}
+table.cmp tbody th,.cmp tbody th{background:var(--surface-2);color:var(--ink);}
+
+/* ---------- код ---------- */
+pre.codeblock,.codeblock{position:relative;background:var(--code-bg);color:var(--code-ink);border:1px solid #2C2366;border-radius:16px;padding:40px 22px 18px;
+  box-shadow:0 22px 44px -26px rgba(76,29,149,.7);}
+pre.codeblock::before,.codeblock::before{content:"";position:absolute;top:15px;left:18px;width:9px;height:9px;border-radius:50%;background:#F472B6;box-shadow:15px 0 0 #A78BFA,30px 0 0 #38BDF8;}
+.tk-tag{color:#A5B4FC;} .tk-str{color:#7DD3FC;} .tk-attr{color:#D8B4FE;} .tk-cm{color:#8F8AB8;} .tk-sh{color:#ECEAF8;}
+
+/* ---------- тести й завдання ---------- */
+.box{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:26px 28px 22px 34px;box-shadow:var(--shadow);}
+.box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;}
+.box.test{background:linear-gradient(135deg,var(--test-tint),var(--surface) 68%);border-color:color-mix(in srgb,var(--test) 30%,var(--line));}
+.box.test::before{background:linear-gradient(180deg,var(--test),var(--accent));}
+.box.task{background:linear-gradient(135deg,var(--task-tint),var(--surface) 68%);border-color:color-mix(in srgb,var(--task) 30%,var(--line));}
+.box.task::before{background:linear-gradient(180deg,var(--task),var(--accent));}
+.box-tag{border-radius:99px;padding:4px 11px;}
+.box.test .box-tag{background:var(--test);} .box.task .box-tag{background:var(--task);}
+.box.test .box-title{color:var(--test-ink);} .box.task .box-title{color:var(--task-ink);}
+.box.done{box-shadow:var(--shadow),0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent);}
+.box.test.done{box-shadow:var(--shadow),0 0 0 3px color-mix(in srgb,var(--test) 35%,transparent);}
+.box.done .box-progress{background:var(--ok);border-color:var(--ok);color:#fff;}
+.step:has(.chk:checked) .num,.step.checked .num,.chk:checked ~ .num{background:var(--task);border-color:var(--task);}
+.test-opt{border-radius:14px;border:1.5px solid var(--line);background:var(--surface);transition:border-color .15s,background .15s,transform .15s;}
+.test-opt:hover:not(:disabled){border-color:var(--test);transform:translateX(3px);}
+.test-opt::before{border-color:var(--test);}
+.test-opt.is-correct{border-color:var(--ok);background:var(--ok-tint);color:var(--ok-ink);}
+.test-opt.is-correct::before{background:var(--ok);border-color:var(--ok);}
+.test-opt.is-wrong{border-color:var(--fail);background:var(--fail-tint);}
+.test-opt.is-wrong::before{background:var(--fail);border-color:var(--fail);}
+.test-feedback.correct{color:var(--ok-ink);} .test-feedback.wrong{color:var(--fail);}
+
+/* ---------- література в кінці ---------- */
+.lit{position:relative;overflow:hidden;margin:110px 0 0;padding:34px 36px 30px;border-radius:28px;border:1px solid var(--line);background:var(--grad-soft);box-shadow:var(--shadow);}
+.lit::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.22),transparent 70%);pointer-events:none;}
+.lit h2{font-family:'Unbounded',system-ui,sans-serif;font-size:clamp(20px,2.4vw,26px);text-transform:none;letter-spacing:-.01em;color:var(--ink);margin-bottom:20px;}
+.lit ol{list-style:none;counter-reset:lit;padding:0;margin:0;font-size:14.5px;}
+.lit li{counter-increment:lit;position:relative;padding:10px 0 10px 52px;margin:0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);overflow-wrap:anywhere;}
+.lit li:first-child{border-top:0;}
+.lit li::before{content:counter(lit,decimal-leading-zero);position:absolute;left:0;top:10px;font:800 13px/1.6 'JetBrains Mono',monospace;color:var(--test);}
+
+/* ---------- підвал ---------- */
+footer{max-width:1040px;border-top:0;position:relative;}
+footer::before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:2px;background:var(--grad);opacity:.7;}
+.reset-btn{border-radius:99px;}
+.reset-btn:hover{border-color:var(--test);color:var(--test);}
+
+/* ---------- головна сторінка курсу ---------- */
+.about{border-radius:var(--radius);border:1px solid var(--line);}
+.about h2{color:var(--test-ink);}
+.module-head{border-bottom:0;position:relative;}
+.module-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--test) 45%,transparent);}
+.module-num{background:var(--grad);color:#fff;border-radius:99px;padding:5px 13px;}
+.lcard{border-radius:20px;}
+.lcard.live{border:1.5px solid transparent;
+  background:linear-gradient(165deg,var(--accent-tint),var(--surface) 62%) padding-box, var(--grad) border-box;
+  box-shadow:var(--shadow);transition:transform .18s ease, box-shadow .18s ease;}
+.lcard.live:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(76,29,149,.55);}
+.lcard.live .lnum{color:var(--test-ink);}
+.lcard.live .go{color:var(--accent-ink);}
+.status{border-radius:16px;background:var(--grad-soft);}
+.status .dot{background:var(--test);box-shadow:0 0 0 4px var(--test-tint);}
+.btn.primary{background:var(--grad);color:#fff;}
+.btn.primary:hover{filter:brightness(1.08);background:var(--grad);}
+.btn.ghost:hover{border-color:var(--test);color:var(--test-ink);}
+
+@media (max-width:640px){
+  .hero{padding:44px 24px 40px;}
+  .box{padding:20px 18px 16px 24px;}
+  .lit{padding:24px 20px;}
+  .topic-num{font-size:32px;}
+}
+.hero:has(.lede) h1{font-size:clamp(44px,8vw,92px);line-height:.98;}
+</style>
+<style id="enh-2026">
+/* ---------- демонстрація екрана ---------- */
+.ds{margin:20px 0 6px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:var(--surface);overflow:hidden;box-shadow:var(--shadow);}
+.ds-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--grad-soft);border-bottom:1px solid var(--line);}
+.ds-badge{font:700 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--grad);padding:6px 11px;border-radius:99px;}
+.ds-count{margin-left:auto;font:600 12px/1 'JetBrains Mono',monospace;color:var(--ink-muted);}
+.ds-screen{background:#0f0c26;padding:10px;}
+.ds-screen svg{display:block;width:100%;height:auto;border-radius:10px;background:#fff;}
+.ds-cursor{transition:transform .75s cubic-bezier(.5,0,.2,1);}
+.ds-hl{fill:none;stroke:#8B5CF6;stroke-width:3;rx:8;filter:drop-shadow(0 0 6px rgba(139,92,246,.7));animation:dsPulse 1.6s ease-in-out infinite;}
+.ds-ripple{fill:#8B5CF6;opacity:0;}
+.ds-ripple.go{animation:dsRipple .6s ease-out;}
+@keyframes dsPulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+@keyframes dsRipple{0%{opacity:.55;r:4}100%{opacity:0;r:26}}
+.ds-cap{padding:14px 18px 6px;}
+.ds-title{display:block;font-family:'Unbounded',system-ui,sans-serif;font-size:15px;color:var(--ink);margin-bottom:6px;}
+.ds-text{margin:0 0 8px;color:var(--ink-soft);font-size:14.5px;line-height:1.65;}
+.ds-res{margin:0;padding:8px 12px;border-radius:10px;background:var(--ok-tint);color:var(--ok-ink);font-size:13.5px;font-weight:600;}
+.ds-res::before{content:"Що має вийти: ";font-weight:800;}
+.ds-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 14px;}
+.ds-ctrl button{font:700 12.5px/1 'JetBrains Mono',monospace;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:99px;padding:9px 14px;cursor:pointer;}
+.ds-ctrl button:hover{border-color:var(--test);color:var(--test-ink);}
+.ds-ctrl .ds-next{background:var(--grad);color:#fff;border-color:transparent;}
+.ds-dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 auto;}
+.ds-dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:11.5px;}
+.ds-dots button[aria-current="step"]{background:var(--grad);color:#fff;border-color:transparent;}
+.ds-jump{margin-left:8px;font:700 11px/1 'JetBrains Mono',monospace;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-tint);color:var(--accent-ink);border-radius:99px;padding:4px 9px;cursor:pointer;vertical-align:1px;white-space:nowrap;}
+.ds-jump:hover{background:var(--grad);color:#fff;}
+@media (prefers-reduced-motion: reduce){.ds-cursor{transition:none}.ds-hl{animation:none}.ds-ripple.go{animation:none}}
+/* ---------- контрольні запитання ---------- */
+.qa-intro{color:var(--ink-soft);}
+.qa-list{list-style:none;counter-reset:qa;margin:0;padding:0;display:grid;gap:16px;}
+.qa-item{counter-increment:qa;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px 64px;box-shadow:var(--shadow);}
+.qa-item::before{content:counter(qa);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font:800 14px/32px 'Unbounded',sans-serif;text-align:center;}
+.qa-q{margin:0 0 10px!important;font-weight:700;color:var(--ink)!important;font-size:16px!important;}
+.qa-a{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:15px;line-height:1.55;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;}
+.qa-a:focus{outline:none;border-color:var(--test);box-shadow:0 0 0 4px color-mix(in srgb,var(--test) 18%,transparent);}
+.qa-s{margin-top:10px;}
+.qa-s summary{cursor:pointer;font:700 12.5px/1.4 'JetBrains Mono',monospace;color:var(--test-ink);list-style:none;}
+.qa-s summary::-webkit-details-marker{display:none;}
+.qa-s summary::before{content:"▸ ";}
+.qa-s[open] summary::before{content:"▾ ";}
+.qa-s p{margin:8px 0 0!important;padding:10px 14px;border-radius:12px;background:var(--grad-soft);font-size:14.5px!important;color:var(--ink-soft);}
+.qa-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;}
+.qa-copy{font:700 13px/1 'JetBrains Mono',monospace;color:#fff;background:var(--grad);border:0;border-radius:99px;padding:12px 18px;cursor:pointer;}
+.qa-status{font-size:13.5px;color:var(--ok-ink);font-weight:600;}
+</style>
+<meta name="theme-color" content="#3B1E8F">
 </head>
 <body>
-
-
-<div class="chrome">
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="chrome">
   <div class="browser">
     <div class="browser-bar">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <div class="addr">вебдизайн-курс.ua/lecture-14</div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="addr">вебдизайн-курс.ua/лекція-14/handoff-ta-dokumentatsiia</div>
     </div>
     <div class="hero">
-      <div class="crumb"><a href="index.html">Вебдизайн</a> · Модуль V · Лекція 14</div>
-      <span class="eyebrow">Дисципліна · Лекція 14</span>
+      <span class="eyebrow">Лекція 14 · Тема 14</span>
       <h1>Handoff дизайнера і розробника, документація проєкту</h1>
-      <p class="sub">Модуль V «Оптимізація, тестування та комунікація з розробниками»</p>
-
-      <div class="status">
-        <span class="dot"></span>
-        <p><b>Конспект цієї лекції готується.</b> Повний інтерактивний матеріал — з поясненнями, завданнями, інфографікою та самоперевіркою — з'явиться тут найближчим часом, за зразком Лекції 1.</p>
-      </div>
-
-      <div class="actions">
-        <a class="btn primary" href="lecture-01.html">Переглянути приклад: Лекція 1 →</a>
-        <a class="btn ghost" href="index.html">← До всіх лекцій курсу</a>
+      <p class="theme">Найкращий макет нічого не вартий, якщо розробник зрозуміє його по-своєму. Розбираємо, що таке handoff і чому це процес, а не одна зустріч, що саме передає дизайнер (стани, токени, адаптивність, анотації, ресурси), як працювати з Dev Mode у Figma і чим його замінити на безкоштовному плані, а також яку документацію веде команда: історії користувачів, Definition of Done, README, CHANGELOG, версії й звіти design QA.</p>
+      <div class="meta-row">
+        <span class="meta-chip">📚 <b>4</b> розділи</span>
+        <span class="meta-chip">✅ <b>4</b> тести на розуміння</span>
+        <span class="meta-chip">🎓 Курс «Вебдизайн», коледж</span>
       </div>
     </div>
   </div>
-</div>
+</header>
 
-<footer>Вебдизайн · спеціальність 126 «Інформаційні системи і технології» / F6 «Інформаційні системи і технології»</footer>
+<nav class="toc-bar" aria-label="Зміст лекції">
+  <div class="toc-inner">
+    <a href="#handoff" data-toc="handoff">1. Handoff</a>
+    <a href="#spec" data-toc="spec">2. Специфікація</a>
+    <a href="#tools" data-toc="tools">3. Інструменти</a>
+    <a href="#docs" data-toc="docs">4. Документація</a>
+    <a href="#questions" data-toc="questions">Запитання</a>
+    <a href="#literature" data-toc="literature">Література</a>
+    <span class="toc-progress" id="tocProgress">прогрес: <b>0%</b></span>
+  </div>
+  <div class="progress-track"><div class="fill" id="progressFill"></div></div>
+</nav>
 
+<main id="main">
+
+  <!-- ================= 01. Handoff: що це і чому він ламається ================= -->
+  <section class="topic" id="handoff" aria-labelledby="handoff-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">01</span>
+      <h2 id="handoff-h">Handoff: що це і чому він ламається</h2>
+    </div>
+
+    <p><b>Handoff</b> (передавання) — етап, на якому дизайн стає основою для розробки: розробник отримує макет, пояснення до нього й ресурси. Слово підступне: воно звучить як одна подія — «передали файл і забули». Насправді handoff — це процес, який починається задовго до готового макета і закінчується лише тоді, коли реалізацію звірили з дизайном (рис. 1).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 254" role="img" aria-label="Handoff як процес: ідея, ескізи, макет, Ready for dev, розробка, design QA. Дизайнер працює на всіх етапах, розробник долучається з ескізів як консультант і повністю — з етапу Ready for dev." xmlns="http://www.w3.org/2000/svg"><text x="20" y="30" font-size="12" font-weight="800" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">НЕ «ПЕРЕДАЛИ Й ЗАБУЛИ», А СПІЛЬНА РОБОТА НА КОЖНОМУ ЕТАПІ</text><rect x="20" y="46" width="130" height="66" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="85" y="74" font-size="13.5" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Ідея</text><text x="85" y="96" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">бриф, вимоги</text><line x1="151" y1="79" x2="160.1" y2="79.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="165.0,79.0 158.6,81.9 158.6,76.1" fill="var(--accent)"/><rect x="166" y="46" width="130" height="66" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="231" y="74" font-size="13.5" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Ескізи</text><text x="231" y="96" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">обмеження, API</text><line x1="297" y1="79" x2="306.1" y2="79.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="311.0,79.0 304.6,81.9 304.6,76.1" fill="var(--accent)"/><rect x="312" y="46" width="130" height="66" rx="10" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="377" y="74" font-size="13.5" font-weight="800" fill="var(--test-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Макет</text><text x="377" y="96" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">стани, токени</text><line x1="443" y1="79" x2="452.1" y2="79.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="457.0,79.0 450.6,81.9 450.6,76.1" fill="var(--accent)"/><rect x="458" y="46" width="130" height="66" rx="10" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="523" y="74" font-size="13.5" font-weight="800" fill="var(--test-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Ready for dev</text><text x="523" y="96" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">специфікація</text><line x1="589" y1="79" x2="598.1" y2="79.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="603.0,79.0 596.6,81.9 596.6,76.1" fill="var(--accent)"/><rect x="604" y="46" width="130" height="66" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="669" y="74" font-size="13.5" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Розробка</text><text x="669" y="96" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">питання, правки</text><line x1="735" y1="79" x2="744.1" y2="79.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="749.0,79.0 742.6,81.9 742.6,76.1" fill="var(--accent)"/><rect x="750" y="46" width="130" height="66" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="815" y="74" font-size="13.5" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Design QA</text><text x="815" y="96" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">звірка з макетом</text><rect x="20" y="132" width="860" height="40" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="36" y="157" font-size="12.5" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Дизайнер</text><line x1="124" y1="152" x2="862" y2="152" stroke="var(--accent)" stroke-width="3"/><rect x="20" y="180" width="860" height="40" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="36" y="205" font-size="12.5" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Розробник</text><line x1="310" y1="200" x2="862" y2="200" stroke="var(--task)" stroke-width="3"/><line x1="124" y1="200" x2="310" y2="200" stroke="var(--task)" stroke-width="3" stroke-dasharray="4 5"/><text x="124" y="242" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Пунктир — розробник долучається як консультант: що реально зробити, скільки це коштує.</text></svg>
+      <figcaption>Рис. 1. Handoff як спільна робота дизайнера і розробника.</figcaption>
+    </figure>
+
+    <p>Посібник Figma для дизайнерів (автори — Джейк Олбо і Чед Бергман) зводить добрий handoff до чотирьох кроків: <b>домовитися, що будуємо</b> (залучати розробників рано, показувати ескізи, питати про обмеження); <b>вирішити, як будуємо</b> (продумати адаптивність і стани, закласти доступність); <b>говорити спільною мовою</b> (дизайн-система, назви як у коді); <b>пояснити задум</b> (назвати шари, налаштувати експорт, додати анотації й позначити, що готово до розробки).</p>
+
+    <p><b>Чому handoff ламається.</b> Найчастіше не через погану верстку, а через те, чого немає в макеті. Дизайнер намалював «ідеальний» стан, а розробнику треба знати, як виглядає кнопка під час надсилання, що буде з довгою назвою послуги, як поводиться меню на ширині 375 px і що бачить людина без інтернету. Якщо відповіді немає, розробник вигадує її сам — і отримуємо «не так, як у макеті».</p>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Пакет handoff: що отримує розробник"><table class="cmp">
+      <thead><tr><th scope="col">Артефакт</th><th scope="col">Що містить</th><th scope="col">Навіщо розробнику</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Макет із позначкою «готово»</th><td>фрейми, з якими можна працювати, без чернеток</td><td>не верстати застарілий варіант</td></tr>
+        <tr><th scope="row">Стани й граничні випадки</th><td>hover, focus, disabled, loading, error, порожні дані</td><td>не вигадувати поведінку самому</td></tr>
+        <tr><th scope="row">Дизайн-токени</th><td>кольори, відступи, шрифти, тривалості з назвами</td><td>однакові значення в макеті й коді</td></tr>
+        <tr><th scope="row">Адаптивність</th><td>ширини екрана, поведінка сітки й елементів</td><td>знати, що змінюється між телефоном і ПК</td></tr>
+        <tr><th scope="row">Анотації</th><td>взаємодії, доступність, тексти, технічні примітки</td><td>зрозуміти задум, а не лише вигляд</td></tr>
+        <tr><th scope="row">Ресурси</th><td>іконки SVG, зображення в потрібних розмірах</td><td>не вирізати картинки зі скриншотів</td></tr>
+        <tr><th scope="row">Канал для питань</th><td>коментарі в макеті, задачі, зустріч</td><td>швидко уточнити, а не гадати</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="box test" id="test-1">
+      <div class="box-title"><span class="box-tag">ТЕСТ 1</span> Що таке handoff<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Яке твердження про handoff найточніше?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button"><span>Це момент, коли дизайнер надсилає розробнику посилання на макет</span></button>
+        <button class="test-opt" type="button"><span>Це процес співпраці, що триває від ескізів до звірки реалізації з дизайном</span></button>
+        <button class="test-opt" type="button"><span>Це експорт усіх екранів у PNG, щоб розробник верстав «на око»</span></button>
+        <button class="test-opt" type="button"><span>Це документ, який пише розробник після завершення верстки</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ================= 02. Що передає дизайнер: стани, токени, адаптивність, ресурси ================= -->
+  <section class="topic" id="spec" aria-labelledby="spec-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">02</span>
+      <h2 id="spec-h">Що передає дизайнер: стани, токени, адаптивність, ресурси</h2>
+    </div>
+
+    <p><b>Стани компонентів.</b> Кожен інтерактивний елемент має кілька станів, і всі вони мають бути в макеті (рис. 2). Обов’язковий мінімум для кнопки: звичайний (default), наведення (hover), фокус з клавіатури (focus) — з помітною рамкою, натискання (active), недоступна (disabled). Для дій, що тривають у часі, додають завантаження (loading), помилку (error) і успіх (success). Для полів форми — заповнене, з помилкою й підказкою, а для списків і пошуку — порожній стан («поки нічого немає»).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 312" role="img" aria-label="Вісім станів кнопки «Записатися»: default, hover, focus з видимою рамкою, active, disabled, loading «Надсилаємо…», error «Спробувати ще», success «Записано». Окремо продумують порожні й граничні випадки." xmlns="http://www.w3.org/2000/svg"><text x="20" y="30" font-size="12" font-weight="800" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">КНОПКА «ЗАПИСАТИСЯ»: СТАНИ, ЯКІ МАЄ ПОБАЧИТИ РОЗРОБНИК</text><rect x="20" y="46" width="206" height="108" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="34" y="68" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">default</text><text x="212" y="68" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="end" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">звичайний</text><rect x="48" y="86" width="150" height="40" rx="10" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4"/><text x="123" y="112" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Записатися</text><rect x="238" y="46" width="206" height="108" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="252" y="68" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">hover</text><text x="430" y="68" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="end" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">наведення</text><rect x="266" y="86" width="150" height="40" rx="10" fill="var(--accent-ink)" stroke="var(--accent-ink)" stroke-width="1.4"/><text x="341" y="112" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Записатися</text><rect x="456" y="46" width="206" height="108" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="470" y="68" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">focus</text><text x="648" y="68" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="end" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">фокус з клавіатури</text><rect x="480" y="82" width="158" height="48" rx="12" fill="none" stroke="var(--test)" stroke-width="2.4"/><rect x="484" y="86" width="150" height="40" rx="10" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4"/><text x="559" y="112" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Записатися</text><rect x="674" y="46" width="206" height="108" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="688" y="68" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">active</text><text x="866" y="68" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="end" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">натискання</text><rect x="702" y="88" width="150" height="40" rx="10" fill="var(--accent-ink)" stroke="var(--accent-ink)" stroke-width="1.4"/><text x="777" y="114" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Записатися</text><rect x="20" y="166" width="206" height="108" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="34" y="188" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">disabled</text><text x="212" y="188" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="end" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">недоступна</text><rect x="48" y="206" width="150" height="40" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.4"/><text x="123" y="232" font-size="13" font-weight="800" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Записатися</text><rect x="238" y="166" width="206" height="108" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="252" y="188" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">loading</text><text x="430" y="188" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="end" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">надсилання</text><rect x="266" y="206" width="150" height="40" rx="10" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4"/><text x="341" y="232" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">◌  Надсилаємо…</text><rect x="456" y="166" width="206" height="108" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="470" y="188" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">error</text><text x="648" y="188" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="end" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">помилка</text><rect x="484" y="206" width="150" height="40" rx="10" fill="var(--fail)" stroke="var(--fail)" stroke-width="1.4"/><text x="559" y="232" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Спробувати ще</text><rect x="674" y="166" width="206" height="108" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="688" y="188" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">success</text><text x="866" y="188" font-size="11" font-weight="600" fill="var(--ink-muted)" text-anchor="end" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">успіх</text><rect x="702" y="206" width="150" height="40" rx="10" fill="var(--task)" stroke="var(--task)" stroke-width="1.4"/><text x="777" y="232" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">✓  Записано</text><text x="20" y="300" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Плюс порожні й граничні випадки: довга назва послуги, відсутність інтернету, нуль результатів пошуку.</text></svg>
+      <figcaption>Рис. 2. Стани кнопки, які має побачити розробник.</figcaption>
+    </figure>
+
+    <p><b>Граничні випадки</b> (edge cases) — те, що ламає «ідеальний» макет: дуже довгий або дуже короткий текст, відсутнє фото, сто товарів замість трьох, повільний інтернет, помилка сервера. Корисне правило: для кожного екрана намалюйте ще три — порожній, переповнений і з помилкою.</p>
+
+    <p><b>Дизайн-токени</b> (design tokens) — іменовані дизайн-рішення: кольори, відступи, розміри шрифтів, радіуси, тривалості анімацій. Розробник використовує не «#D9822B», а <code>color.action.primary</code>, і коли бренд-колір зміниться, його правлять в одному місці (рис. 3). Токени зазвичай мають два рівні: <b>примітивні</b> описують, що це (відтінок помаранчевого), <b>семантичні</b> — навіщо (фон головної кнопки).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 264" role="img" aria-label="Ланцюжок токенів: примітивний токен color.orange.500 зі значенням #D9822B, семантичний токен color.action.primary, що посилається на нього, і CSS-змінна --color-action-primary у коді. Зміна одного посилання оновлює всі кнопки." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="268" height="118" rx="12" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="36" y="46" font-size="11.5" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.04em" style="white-space:pre" xml:space="preserve">ПРИМІТИВНИЙ ТОКЕН</text><text x="36" y="82" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">color.orange.500</text><text x="36" y="110" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">#D9822B</text><line x1="290" y1="79" x2="309.1" y2="79.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="314.0,79.0 307.6,81.9 307.6,76.1" fill="var(--accent)"/><rect x="316" y="20" width="268" height="118" rx="12" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="332" y="46" font-size="11.5" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.04em" style="white-space:pre" xml:space="preserve">СЕМАНТИЧНИЙ ТОКЕН</text><text x="332" y="82" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">color.action.primary</text><text x="332" y="110" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">{color.orange.500}</text><line x1="586" y1="79" x2="605.1" y2="79.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="610.0,79.0 603.6,81.9 603.6,76.1" fill="var(--accent)"/><rect x="612" y="20" width="268" height="118" rx="12" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="628" y="46" font-size="11.5" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.04em" style="white-space:pre" xml:space="preserve">КОД</text><text x="628" y="82" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">--color-action-primary</text><text x="628" y="110" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">background: var(…)</text><rect x="250" y="96" width="20" height="20" rx="4" fill="#D9822B"/><rect x="20" y="156" width="860" height="96" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="36" y="182" font-size="13.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Чому два рівні</text><text x="36" y="206" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Примітивний токен описує, ЩО це (відтінок помаранчевого). Семантичний — НАВІЩО (головна дія).</text><text x="36" y="228" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Змінили бренд-колір — правите одне посилання, і всі кнопки в макеті й коді оновлюються разом.</text></svg>
+      <figcaption>Рис. 3. Від примітивного токена до CSS-змінної в коді.</figcaption>
+    </figure>
+
+    <p>28 жовтня 2025 року W3C Design Tokens Community Group опублікувала першу стабільну версію специфікації формату токенів — <b>Design Tokens Format Module 2025.10</b>. Це звіт спільноти W3C, а не стандарт W3C, але його вже підтримують або впроваджують понад 10 інструментів, зокрема Figma, Penpot, Sketch, Framer, Style Dictionary і Tokens Studio. Токени зберігають у JSON-файлі з розширенням <code>.tokens</code> або <code>.tokens.json</code>. Кожен токен має обов’язкове значення <code>$value</code>, а також може мати тип <code>$type</code> і опис <code>$description</code>. Посилання на інший токен записують у фігурних дужках: <code>{color.orange.500}</code>. У версії 2025.10 колір — це об’єкт із колірним простором і компонентами, а розмір і тривалість — об’єкти з числом і одиницею (<code>px</code> чи <code>rem</code>, <code>ms</code> чи <code>s</code>):</p>
+
+    <pre class="codeblock"><code>{
+  "color": {
+    "orange": {
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.851, 0.51, 0.169],
+          "hex": "#d9822b"
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.orange.500}",
+        "$description": "Фон головних кнопок дій"
+      }
+    }
+  },
+  "space": {
+    "md": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } }
+  },
+  "motion": {
+    "fast": { "$type": "duration", "$value": { "value": 150, "unit": "ms" } }
+  }
+}</code></pre>
+
+    <p>З такого файлу інструменти на кшталт Style Dictionary генерують код для різних платформ. Для вебу результат — CSS-змінні:</p>
+
+    <pre class="codeblock"><code>:root {
+  --color-orange-500: #d9822b;
+  --color-action-primary: var(--color-orange-500);
+  --space-md: 16px;
+  --motion-fast: 150ms;
+}
+.btn-primary {
+  background: var(--color-action-primary);
+  padding: var(--space-md);
+  transition: background-color var(--motion-fast) ease-out;
+}</code></pre>
+
+    <p><b>Адаптивність.</b> Покажіть щонайменше три ширини (наприклад, 375, 768 і 1280 px) і поясніть поведінку між ними: що переноситься, що ховається в меню, які елементи тягнуться, а які мають фіксовану ширину. Auto layout у Figma допомагає: його параметри (напрямок, відступи, вирівнювання) майже напряму перекладаються у CSS Flexbox.</p>
+
+    <p><b>Взаємодії й анімація.</b> Для кожного переходу вкажіть, що його запускає, тривалість і криву (наприклад, 150 мс, ease-out) — краще токенами. Окремо зазначте, що робити, якщо людина в налаштуваннях системи вимкнула анімацію (prefers-reduced-motion).</p>
+
+    <p><b>Доступність і контент.</b> Розробник не вгадає, яким буде alt зображення, порядок фокуса чи текст помилки «Вкажіть номер у форматі 0XX XXX XX XX». Ці рішення приймає дизайнер разом із копірайтером і записує в анотаціях. Справжні тексти замість «Lorem ipsum» — теж частина handoff: від їхньої довжини залежить верстка.</p>
+
+    <p><b>Ресурси.</b> Іконки передають у SVG, фото — у растрових форматах із запасом для екранів високої щільності. У Figma експорт налаштовують у розділі Export (експорт) правої панелі: формати PNG, JPG, SVG і PDF, масштаб (наприклад, 2x — удвічі більше), суфікс до назви файлу. SVG і PDF експортуються лише в масштабі 1x — вони векторні. Називайте шари так, як мають називатися файли: <code>icon-cup.svg</code>, а не <code>Vector 23</code>.</p>
+
+    <div class="box test" id="test-2">
+      <div class="box-title"><span class="box-tag">ТЕСТ 2</span> Токени<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">У файлі токенів є запис <code>&quot;$value&quot;: &quot;{color.orange.500}&quot;</code>. Що він означає?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button"><span>Колір записано у форматі HEX без решітки</span></button>
+        <button class="test-opt" type="button"><span>Це коментар, який інструменти ігнорують</span></button>
+        <button class="test-opt" type="button"><span>Токен посилається на інший токен і бере його значення</span></button>
+        <button class="test-opt" type="button"><span>Токен застарів і його слід видалити</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ================= 03. Інструменти handoff: Figma Dev Mode і безкоштовні альтернативи ================= -->
+  <section class="topic" id="tools" aria-labelledby="tools-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">03</span>
+      <h2 id="tools-h">Інструменти handoff: Figma Dev Mode і безкоштовні альтернативи</h2>
+    </div>
+
+    <p><b>Dev Mode</b> — режим Figma для розробників: вимірювання, властивості шарів, фрагменти коду, анотації, порівняння змін. Перемикач — на панелі інструментів або клавіші Shift + D. За довідкою Figma, Dev Mode доступний на планах Professional, Education, Organization і Enterprise і потребує місця (seat) Full або Dev. <b>На безкоштовному плані Starter Dev Mode немає</b>; у ньому ж — не більше трьох файлів Figma Design, одна папка і 30 днів історії версій.</p>
+
+    <p><b>Статуси.</b> Секцію, фрейм чи компонент позначають кнопкою <b>Mark as ready for dev</b> (позначити як готове до розробки) поруч із назвою (рис. 4). Якщо після цього макет змінили, з’являється стан <b>Changed</b> (змінено) — вручну його поставити не можна. Позначка <b>Completed</b> (завершено) доступна лише на планах Education (K-12), Organization, Government і Enterprise. Ті, хто відкривав файл у Dev Mode і має місце Full або Dev, отримують сповіщення, коли макет уперше позначають як готовий.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 284" role="img" aria-label="Статуси Dev Mode у Figma: макет у роботі, Ready for dev, Changed — якщо макет змінили після позначки, Completed — реалізовано. Позначати Ready for dev можна на планах Professional, Education, Organization, Enterprise; Completed — лише на Education K-12, Organization, Government, Enterprise; на безкоштовному Starter Dev Mode немає." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="24" width="196" height="74" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.6"/><text x="118" y="56" font-size="14" font-weight="800" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Макет у роботі</text><text x="118" y="80" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">без статусу</text><line x1="218" y1="61" x2="235.1" y2="61.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="240.0,61.0 233.6,63.9 233.6,58.1" fill="var(--accent)"/><rect x="242" y="24" width="196" height="74" rx="12" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="340" y="56" font-size="14" font-weight="800" fill="var(--test-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Ready for dev</text><text x="340" y="80" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">можна верстати</text><line x1="440" y1="61" x2="457.1" y2="61.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="462.0,61.0 455.6,63.9 455.6,58.1" fill="var(--accent)"/><rect x="464" y="24" width="196" height="74" rx="12" fill="var(--fail-tint)" stroke="var(--fail)" stroke-width="1.6"/><text x="562" y="56" font-size="14" font-weight="800" fill="var(--fail)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Changed</text><text x="562" y="80" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">змінено після позначки</text><line x1="662" y1="61" x2="679.1" y2="61.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="684.0,61.0 677.6,63.9 677.6,58.1" fill="var(--accent)"/><rect x="686" y="24" width="196" height="74" rx="12" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="784" y="56" font-size="14" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Completed</text><text x="784" y="80" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">реалізовано</text><text x="20" y="126" font-size="11.5" font-weight="800" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ХТО Й ДЕ (FIGMA, ДАНІ ДОВІДКИ)</text><rect x="20" y="146" width="860" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="165" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Mark as ready for dev</text><text x="250" y="165" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">секція, фрейм чи компонент; плани Professional, Education, Organization, Enterprise</text><rect x="20" y="178" width="860" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="197" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Changed</text><text x="250" y="197" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">стан з’являється сам, якщо макет змінили після позначки; вручну не ставиться</text><rect x="20" y="210" width="860" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="229" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Mark as completed</text><text x="250" y="229" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">лише плани Education (K-12), Organization, Government, Enterprise</text><rect x="20" y="242" width="860" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="261" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Starter (безкоштовний)</text><text x="250" y="261" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Dev Mode немає: статус і специфікацію позначають вручну на окремій сторінці</text></svg>
+      <figcaption>Рис. 4. Статуси Dev Mode у Figma і де вони доступні.</figcaption>
+    </figure>
+
+    <p><b>Анотації й вимірювання.</b> Анотація (Shift + T) — примітка, прикріплена до шару: текст і, за потреби, властивості шару (+ Property). Готові категорії анотацій: Development (розробка), Interaction (взаємодія), Accessibility (доступність), Content (контент). Збережене вимірювання між шарами додають клавішами Shift + M. Додавати анотації можна на тих самих платних і освітніх планах, з місцем Full і правом редагування. Тимчасово виміряти відстань можна на будь-якому плані: виділіть шар і утримуйте Alt (на Mac — Option), наводячи курсор на інший шар.</p>
+
+    <p><b>Як працювати на Starter.</b> Без Dev Mode специфікацію роблять вручну, і це навіть корисна вправа. Створіть у файлі сторінку «Ready for dev» і переносьте туди лише затверджені фрейми. Поруч із кожним — фрейм-специфікація: стани компонента, позначені відступи, текстові примітки з тими ж чотирма категоріями, що й анотації в Dev Mode. Збережіть кольори й відступи як змінні (Variables) і стилі, а в описах компонентів пишіть, коли їх використовувати. Переглядати властивості дизайну й прототипу (Inspect) Figma дозволяє й на Starter.</p>
+
+    <p><b>Освітній план Figma.</b> Студенти й викладачі закладів вищої освіти можуть безкоштовно отримати план Professional, де є Dev Mode. За довідкою Figma, потрібно бути достатньо дорослим, щоб самостійно (без батьків) погодитися з умовами, подати заявку зі шкільної чи університетської пошти й пройти перевірку; доступ надається на рік для студентів і на два роки для викладачів і доступний не в усіх регіонах. Перевірте умови для вашого закладу на сторінці Figma for Education.</p>
+
+    <p><b>Penpot</b> — відкритий (open source) інструмент дизайну, який можна використовувати безкоштовно або встановити на власний сервер. Його режим Inspect показує розробнику CSS, SVG і HTML-код елементів, є режим лише перегляду, щоб нічого випадково не змінити, а дизайн-токени вбудовано без плагінів і їх можна експортувати в JSON у форматі W3C DTCG.</p>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Handoff на різних планах та інструментах"><table class="cmp">
+      <thead><tr><th scope="col">Можливість</th><th scope="col">Figma Starter (безкоштовно)</th><th scope="col">Figma Education / Professional</th><th scope="col">Penpot (безкоштовно)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Статус «готово до розробки»</th><td>вручну: окрема сторінка</td><td>Mark as ready for dev</td><td>вручну: сторінка чи дошка</td></tr>
+        <tr><th scope="row">Анотації</th><td>текстові фрейми поруч із макетом</td><td>Shift + T, категорії</td><td>коментарі й текстові примітки</td></tr>
+        <tr><th scope="row">Код і властивості</th><td>перегляд властивостей (Inspect)</td><td>Dev Mode: код, вимірювання</td><td>Inspect: CSS, SVG, HTML</td></tr>
+        <tr><th scope="row">Токени</th><td>змінні й стилі</td><td>змінні, стилі, Code Connect</td><td>вбудовані токени, експорт DTCG</td></tr>
+        <tr><th scope="row">Експорт ресурсів</th><td>розділ Export</td><td>розділ Export, ресурси в Dev Mode</td><td>експорт і SVG у режимі Inspect</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><b>Інновації в освітньому процесі.</b> Figma пропонує MCP-сервер — спосіб, у який ШІ-асистенти для програмування отримують контекст макета: структуру шарів, змінні, компоненти. Така взаємодія ще більше підвищує ціну доброго handoff: асистент, як і людина, правильно відтворить лише те, що чітко названо й описано. Добра вправа для студентів — порівняти код, згенерований з охайного макета з токенами, і з хаотичного макета з шарами «Frame 312».</p>
+
+    <div class="box test" id="test-3">
+      <div class="box-title"><span class="box-tag">ТЕСТ 3</span> Dev Mode на Starter<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Студентка працює у Figma на безкоштовному плані Starter. Як їй передати макет розробнику?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button"><span>Ніяк — без Dev Mode handoff неможливий</span></button>
+        <button class="test-opt" type="button"><span>Натиснути Mark as ready for dev і додати анотації клавішами Shift + T</span></button>
+        <button class="test-opt" type="button"><span>Зібрати затверджені фрейми на сторінці «Ready for dev», додати поруч специфікацію станів, відступів і текстові примітки, налаштувати експорт</span></button>
+        <button class="test-opt" type="button"><span>Надіслати розробнику скриншоти всіх екранів у месенджері</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <p>Макет пояснює, як має виглядати продукт. Решту — навіщо його будують, що вважати готовим, як запустити код і що змінилося від минулої версії — пояснює документація (рис. 5). Головна вимога до неї — актуальність: застарілий документ шкідливіший, ніж його відсутність, бо йому вірять.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 268" role="img" aria-label="Карта документації проєкту: бриф і вимоги, історії користувачів із критеріями приймання, специфікація макета, документація компонентів, README, CHANGELOG і версії, Definition of Done, журнал рішень — для кожного вказано, хто читає." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="206" height="98" rx="12" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="34" y="46" font-size="13" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Бриф і вимоги</text><text x="34" y="70" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">що й навіщо будуємо</text><text x="34" y="100" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">читає: замовник, команда</text><rect x="238" y="20" width="206" height="98" rx="12" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="252" y="46" font-size="13" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Історії користувачів</text><text x="252" y="70" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">критерії приймання</text><text x="252" y="100" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">читає: дизайн, розробка</text><rect x="456" y="20" width="206" height="98" rx="12" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="470" y="46" font-size="13" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Специфікація макета</text><text x="470" y="70" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">стани, токени, анотації</text><text x="470" y="100" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">читає: розробник</text><rect x="674" y="20" width="206" height="98" rx="12" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="688" y="46" font-size="13" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Опис компонентів</text><text x="688" y="70" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">анатомія, правила, код</text><text x="688" y="100" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">читає: уся команда</text><rect x="20" y="132" width="206" height="98" rx="12" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="34" y="158" font-size="13" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">README</text><text x="34" y="182" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">що це, як запустити</text><text x="34" y="212" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">читає: новий учасник</text><rect x="238" y="132" width="206" height="98" rx="12" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="252" y="158" font-size="13" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">CHANGELOG і версії</text><text x="252" y="182" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">що змінилося</text><text x="252" y="212" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">читає: команда, замовник</text><rect x="456" y="132" width="206" height="98" rx="12" fill="var(--fail-tint)" stroke="var(--fail)" stroke-width="1.6"/><text x="470" y="158" font-size="13" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Definition of Done</text><text x="470" y="182" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">коли «готово»</text><text x="470" y="212" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">читає: уся команда</text><rect x="674" y="132" width="206" height="98" rx="12" fill="var(--fail-tint)" stroke="var(--fail)" stroke-width="1.6"/><text x="688" y="158" font-size="13" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Журнал рішень</text><text x="688" y="182" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">чому вирішили так</text><text x="688" y="212" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">читає: майбутня команда</text><text x="20" y="256" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Зліва направо — від «навіщо» до «як» і «що змінилося». Документ живий, якщо має власника й дату оновлення.</text></svg>
+      <figcaption>Рис. 5. Карта документації проєкту: хто пише і хто читає.</figcaption>
+    </figure>
+
+    <p><b>Історії користувачів і критерії приймання.</b> Вимоги зручно записувати з погляду людини: «Як <b>власник ноутбука, який раптом перестав вмикатися</b>, я хочу <b>записатися на діагностику з телефона</b>, щоб <b>принести ноутбук у зручний час і не чекати в черзі</b>». До історії додають <b>критерії приймання</b> — умови, за якими перевіряють, чи виконано вимогу. Популярний формат «Дано — Коли — Тоді»: «<b>Дано</b> форму запису на ремонт; <b>коли</b> людина не обрала час візиту; <b>тоді</b> кнопка «Записатися» показує підказку «Оберіть час», а форма не надсилається». Такий запис однаково зрозумілий дизайнеру, розробнику і тестувальнику.</p>
+
+    <p><b>Definition of Done</b> (визначення готовності). Посібник зі Scrum (2020) визначає його як формальний опис стану результату, коли він відповідає вимогам якості продукту; елемент, що не відповідає визначенню готовності, не можна випустити чи навіть показати на огляді спринту. Для вебдизайну до такого списку зазвичай входять: верстка збігається з макетом на трьох ширинах, працюють усі стани, контраст і фокус перевірено, тексти справжні, аналітичні події налаштовано, design QA пройдено.</p>
+
+    <p><b>README</b> — перший файл, який відкриває нова людина в проєкті. За документацією GitHub, README зазвичай пояснює: що робить проєкт, чим він корисний, як почати ним користуватися, де отримати допомогу і хто його підтримує та розвиває. Посібник Google радить, щоб README щонайменше вів до повної документації команди. Файл пишуть у Markdown і кладуть у корінь проєкту:</p>
+
+    <pre class="codeblock"><code># Комп’ютерна майстерня поруч — сайт запису на ремонт
+
+Односторінковий сайт майстерні: послуги й ціни, запис на діагностику з вибором часу, контакти.
+
+## Як запустити
+1. Відкрийте папку проєкту у Visual Studio Code.
+2. Запустіть розширення Live Server (кнопка Go Live).
+3. Сайт відкриється за адресою http://127.0.0.1:5500/
+
+## Дизайн
+- Макет у Figma: сторінка «Ready for dev» (посилання в описі репозиторію)
+- Дизайн-токени: tokens/tokens.json (формат W3C DTCG 2025.10)
+
+## Структура
+- index.html — сторінка; css/ — стилі; js/ — форма запису й події аналітики
+
+## Хто підтримує
+Дизайн — Олена Коваль, розробка — Андрій Мельник (навчальні імена).
+Питання — у коментарях до макета або в задачах репозиторію.</code></pre>
+
+    <p><b>CHANGELOG і версії.</b> Журнал змін за принципами Keep a Changelog пишуть для людей, а не машин: новіші версії вгорі, кожна з датою, зміни згруповано за типами — Added (додано), Changed (змінено), Deprecated (застаріле), Removed (вилучено), Fixed (виправлено), Security (безпека), а ще не випущене збирається в розділі Unreleased. Номери версій записують за правилами <b>семантичного версіонування</b> (SemVer) у форматі MAJOR.MINOR.PATCH: першу цифру збільшують при несумісних змінах, другу — при новій функціональності без порушення сумісності, третю — при виправленнях помилок.</p>
+
+    <pre class="codeblock"><code># Changelog
+
+## [Unreleased]
+### Added
+- Кнопка «Записатися» в кожній картці послуги.
+
+## [1.1.0] — 2026-12-01
+### Added
+- Вибір часу візиту у формі запису.
+### Fixed
+- Фокус з клавіатури тепер видно на всіх кнопках.
+
+## [1.0.0] — 2026-11-01
+### Added
+- Перша версія сайту: послуги, форма запису, контакти.</code></pre>
+
+    <p><b>Документація компонентів.</b> Для кожного компонента дизайн-системи коротка сторінка: призначення, анатомія (з яких частин складається), стани, правила «так / не так», вимоги доступності, посилання на код. <b>Журнал рішень</b> фіксує, чому команда вирішила саме так («Відмовилися від каруселі на першому екрані, бо…»), — щоб через пів року не сперечатися заново.</p>
+
+    <p><b>Design QA</b> — звірка реалізації з дизайном перед релізом (рис. 6). Дизайнер відкриває сторінку на тестовому сервері поруч із макетом, перевіряє три ширини екрана, усі стани й тексти, а кожну розбіжність записує у звіт: де, що очікували, що бачимо, доказ (скриншот і посилання на фрейм), серйозність і статус. Розбіжність — не обов’язково помилка розробника: інколи реалізація показує, що в макеті був пропущений стан.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Цикл design QA: реалізація на тестовому сервері, звірка з макетом на трьох ширинах екрана, звіт про розбіжність, виправлення — і знову звірка. Звіт містить: де, що очікували, що бачимо, доказ, серйозність і статус." xmlns="http://www.w3.org/2000/svg"><rect x="136.0" y="18.0" width="168" height="56" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="220.0" y="42.0" font-size="13" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Реалізація</text><text x="220.0" y="62.0" font-size="10.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">тестовий сервер</text><rect x="240.0" y="122.0" width="168" height="56" rx="10" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="324.0" y="146.0" font-size="13" font-weight="800" fill="var(--test-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Звірка</text><text x="324.0" y="166.0" font-size="10.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">макет поруч, 3 ширини</text><rect x="136.0" y="226.0" width="168" height="56" rx="10" fill="var(--fail-tint)" stroke="var(--fail)" stroke-width="1.6"/><text x="220.0" y="250.0" font-size="13" font-weight="800" fill="var(--fail)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Звіт</text><text x="220.0" y="270.0" font-size="10.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">що не так + скриншот</text><rect x="32.0" y="122.0" width="168" height="56" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="116.0" y="146.0" font-size="13" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Виправлення</text><text x="116.0" y="166.0" font-size="10.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">розробник або дизайнер</text><line x1="257.39519201112785" y1="81.54856017255094" x2="284.986616599635" y2="109.13998476105809" stroke="var(--ink-muted)" stroke-width="1.6"/><polygon points="288.5,112.6 281.9,110.1 286.0,106.1" fill="var(--ink-muted)"/><line x1="288.45143982744906" y1="187.39519201112785" x2="260.8600152389419" y2="214.98661659963497" stroke="var(--ink-muted)" stroke-width="1.6"/><polygon points="257.4,218.5 259.9,211.9 263.9,216.0" fill="var(--ink-muted)"/><line x1="182.60480798887215" y1="218.45143982744906" x2="155.01338340036503" y2="190.86001523894194" stroke="var(--ink-muted)" stroke-width="1.6"/><polygon points="151.5,187.4 158.1,189.9 154.0,193.9" fill="var(--ink-muted)"/><line x1="151.54856017255094" y1="112.60480798887218" x2="179.13998476105806" y2="85.01338340036502" stroke="var(--ink-muted)" stroke-width="1.6"/><polygon points="182.6,81.5 180.1,88.1 176.1,84.0" fill="var(--ink-muted)"/><rect x="470" y="20" width="410" height="262" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/><text x="488" y="48" font-size="12" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.04em" style="white-space:pre" xml:space="preserve">ЗВІТ ПРО РОЗБІЖНІСТЬ</text><text x="488" y="80" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Де</text><text x="600" y="80" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">картка «Чистка ПК», 390 px</text><line x1="488" y1="92" x2="862" y2="92" stroke="var(--line)" stroke-width="0.8"/><text x="488" y="112" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Очікували</text><text x="600" y="112" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">відступ 16 px, текст 15 px</text><line x1="488" y1="124" x2="862" y2="124" stroke="var(--line)" stroke-width="0.8"/><text x="488" y="144" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Бачимо</text><text x="600" y="144" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">відступ 8 px, текст 13 px</text><line x1="488" y1="156" x2="862" y2="156" stroke="var(--line)" stroke-width="0.8"/><text x="488" y="176" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Доказ</text><text x="600" y="176" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">скриншот + посилання на фрейм</text><line x1="488" y1="188" x2="862" y2="188" stroke="var(--line)" stroke-width="0.8"/><text x="488" y="208" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Серйозність</text><text x="600" y="208" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">середня: читабельність</text><line x1="488" y1="220" x2="862" y2="220" stroke="var(--line)" stroke-width="0.8"/><text x="488" y="240" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Статус</text><text x="600" y="240" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">нове → в роботі → перевірено</text></svg>
+      <figcaption>Рис. 6. Цикл design QA і структура звіту про розбіжність.</figcaption>
+    </figure>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Що перевіряти під час design QA"><table class="cmp">
+      <thead><tr><th scope="col">Група</th><th scope="col">Що перевірити</th><th scope="col">Чим</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Сітка й відступи</th><td>ширини 375, 768, 1280 px; відступи за токенами</td><td>адаптивний режим DevTools (Ctrl + Shift + M)</td></tr>
+        <tr><th scope="row">Типографіка</th><td>шрифт, розмір, міжрядковий інтервал, переноси</td><td>вкладка Computed (обчислені стилі) у DevTools</td></tr>
+        <tr><th scope="row">Кольори</th><td>значення з токенів, контраст тексту</td><td>піпетка й перевірка контрасту в DevTools</td></tr>
+        <tr><th scope="row">Стани</th><td>hover, focus, disabled, loading, error, порожній стан</td><td>клавіатура (Tab), повільна мережа в DevTools</td></tr>
+        <tr><th scope="row">Контент</th><td>справжні тексти, alt, повідомлення про помилки</td><td>читання сторінки, перевірка коду</td></tr>
+        <tr><th scope="row">Ресурси</th><td>чіткість на екранах 2x, формат і вага файлів</td><td>вкладка Network, перегляд зображень</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="box test" id="test-4">
+      <div class="box-title"><span class="box-tag">ТЕСТ 4</span> Номер версії<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Сайт мав версію 1.4.2. Команда додала до форми запису вибір типу пристрою (ноутбук, ПК, смартфон), нічого не зламавши. Яким має бути новий номер за SemVer?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button"><span>1.4.3</span></button>
+        <button class="test-opt" type="button"><span>1.5.0</span></button>
+        <button class="test-opt" type="button"><span>2.0.0</span></button>
+        <button class="test-opt" type="button"><span>1.4.2.1</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+
+    <!-- ================= Контрольні запитання ================= -->
+  <section class="topic qa" id="questions" data-key="lecture14-answers-v1" aria-labelledby="questions-h">
+    <div class="topic-head"><span class="topic-num" aria-hidden="true">?</span><h2 id="questions-h">Контрольні запитання</h2></div>
+    <p class="qa-intro">Дайте відповідь своїми словами, а тоді порівняйте із зразком. Відповіді зберігаються лише в цьому браузері; кнопка внизу копіює їх, щоб вставити в Classroom.</p>
+    <ol class="qa-list">
+      <li class="qa-item"><p class="qa-q">Чому handoff — це процес, а не одна подія?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 1" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Він починається задовго до готового макета: розробника залучають на етапі ескізів, щоб врахувати обмеження. Закінчується handoff лише тоді, коли реалізацію звірили з дизайном (design QA), а між ними є постійний канал для питань.</p></details></li>
+      <li class="qa-item"><p class="qa-q">Які стани кнопки має намалювати дизайнер для розробника?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 2" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Обов’язковий мінімум: default, hover, focus (з помітною рамкою), active, disabled. Для дій, що тривають у часі, — loading, error і success. Окремо продумують граничні випадки: довгий текст, відсутнє зображення, повільний інтернет.</p></details></li>
+      <li class="qa-item"><p class="qa-q">Що таке дизайн-токени і навіщо їх два рівні?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 3" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Іменовані дизайн-рішення: кольори, відступи, шрифти, тривалості. Примітивний токен описує, що це (color.orange.500), семантичний — навіщо (color.action.primary). Змінили бренд-колір — правите одне посилання, і всі кнопки в макеті й коді оновлюються разом.</p></details></li>
+      <li class="qa-item"><p class="qa-q">Як передати макет розробнику на безкоштовному плані Figma Starter?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 4" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Dev Mode на Starter немає, тому створюють сторінку «Ready for dev» лише із затвердженими фреймами, поруч — фрейм-специфікацію зі станами, відступами й примітками (Development, Interaction, Accessibility, Content), зберігають кольори й відступи як змінні, налаштовують експорт ресурсів.</p></details></li>
+      <li class="qa-item"><p class="qa-q">Що таке Definition of Done і що містить звіт design QA?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 5" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>За Scrum Guide — формальний опис стану результату, коли він відповідає вимогам якості; що не відповідає, не можна випускати. Звіт design QA про розбіжність містить: де, що очікували, що бачимо, доказ (скриншот і посилання на фрейм), серйозність і статус.</p></details></li>
+    </ol>
+    <div class="qa-actions"><button type="button" class="qa-copy">Скопіювати всі відповіді</button><span class="qa-status" role="status" aria-live="polite"></span></div>
+  </section>
+
+  <!-- ================= Література ================= -->
+  <section class="lit" id="literature" aria-labelledby="lit-h">
+    <h2 id="lit-h">Література до теми</h2>
+    <ol>
+      <li>Albaugh J., Bergman C. The designer’s handbook for developer handoff. Figma Blog. URL: <a href="https://www.figma.com/blog/the-designers-handbook-for-developer-handoff/" target="_blank" rel="noopener">www.figma.com/blog/the-designers-handbook-for-developer-handoff</a> (дата звернення: 04.12.2026).</li>
+      <li>Figma Learn. Dev Mode statuses and notifications. URL: <a href="https://help.figma.com/hc/en-us/articles/26781702258583-Dev-Mode-statuses-and-notifications" target="_blank" rel="noopener">help.figma.com/hc/en-us/articles/26781702258583-Dev-Mode-statuses-and-notifications</a> (дата звернення: 04.12.2026).</li>
+      <li>Figma Learn. Add measurements and annotate designs. URL: <a href="https://help.figma.com/hc/en-us/articles/20774752502935" target="_blank" rel="noopener">help.figma.com/hc/en-us/articles/20774752502935</a> (дата звернення: 04.12.2026).</li>
+      <li>Figma Learn. Export formats and settings. URL: <a href="https://help.figma.com/hc/en-us/articles/13402894554519" target="_blank" rel="noopener">help.figma.com/hc/en-us/articles/13402894554519</a> (дата звернення: 04.12.2026).</li>
+      <li>Figma Learn. Starter plan overview. URL: <a href="https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview" target="_blank" rel="noopener">help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview</a> (дата звернення: 04.12.2026).</li>
+      <li>Figma Learn. Compare Figma plans and features. URL: <a href="https://help.figma.com/hc/en-us/articles/360040328273" target="_blank" rel="noopener">help.figma.com/hc/en-us/articles/360040328273</a> (дата звернення: 04.12.2026).</li>
+      <li>Figma Learn. Figma for Education: eligibility, application, and verification. URL: <a href="https://help.figma.com/hc/en-us/articles/360041061214" target="_blank" rel="noopener">help.figma.com/hc/en-us/articles/360041061214</a> (дата звернення: 04.12.2026).</li>
+      <li>Penpot. How Penpot makes design and developer collaboration seamless. URL: <a href="https://penpot.app/blog/how-penpot-eliminates-developer-handoffs/" target="_blank" rel="noopener">penpot.app/blog/how-penpot-eliminates-developer-handoffs</a> (дата звернення: 04.12.2026).</li>
+      <li>W3C Design Tokens Community Group. Design Tokens Format Module 2025.10. Final Community Group Report, 28.10.2025. URL: <a href="https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/" target="_blank" rel="noopener">www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028</a> (дата звернення: 04.12.2026).</li>
+      <li>W3C Design Tokens Community Group. Design Tokens specification reaches first stable version, 28.10.2025. URL: <a href="https://w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/" target="_blank" rel="noopener">w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version</a> (дата звернення: 04.12.2026).</li>
+      <li>Schwaber K., Sutherland J. The 2020 Scrum Guide. URL: <a href="https://www.scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">www.scrumguides.org/scrum-guide.html</a> (дата звернення: 04.12.2026).</li>
+      <li>GitHub Docs. About READMEs. URL: <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener">docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a> (дата звернення: 04.12.2026).</li>
+      <li>Google. Documentation style guide: READMEs. URL: <a href="https://google.github.io/styleguide/docguide/READMEs" target="_blank" rel="noopener">google.github.io/styleguide/docguide/READMEs</a> (дата звернення: 04.12.2026).</li>
+      <li>Keep a Changelog 1.1.0. URL: <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener">keepachangelog.com/en/1.1.0</a> (дата звернення: 04.12.2026).</li>
+      <li>Preston-Werner T. Semantic Versioning 2.0.0. URL: <a href="https://semver.org/" target="_blank" rel="noopener">semver.org</a> (дата звернення: 04.12.2026).</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <span>Лекція 14 · Тема 14 · Курс «Вебдизайн»</span>
+  <button class="reset-btn" id="resetBtn" type="button">↺ скинути прогрес</button>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = 'lecture14-progress-v1';
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var state = loadState();
+
+  /* ---------- task checklists ---------- */
+  var taskBoxes = Array.prototype.slice.call(document.querySelectorAll('.box.task'));
+
+  function renderTaskBox(box){
+    var id = box.id;
+    var items = state[id] || [];
+    var lis = box.querySelectorAll('ol > li');
+    var doneCount = 0;
+    lis.forEach(function(li, i){
+      var checked = !!items[i];
+      if (checked) doneCount++;
+      var chk = li.querySelector('.chk');
+      if (chk){
+        chk.checked = checked;
+        li.querySelector('.step').classList.toggle('checked', checked);
+      }
+    });
+    var pill = box.querySelector('[data-progress]');
+    if (pill) pill.textContent = doneCount + ' / ' + lis.length + ' виконано';
+    box.classList.toggle('done', lis.length > 0 && doneCount === lis.length);
+    return { done: doneCount, total: lis.length };
+  }
+
+  taskBoxes.forEach(function(box){
+    var id = box.id;
+    var lis = Array.prototype.slice.call(box.querySelectorAll('ol > li'));
+    lis.forEach(function(li, i){
+      var step = document.createElement('label');
+      step.className = 'step';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (i + 1);
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'chk';
+      chk.setAttribute('aria-label', 'Крок ' + (i + 1) + ' виконано');
+      var textSpan = document.createElement('span');
+      textSpan.className = 'step-text';
+      while (li.firstChild) textSpan.appendChild(li.firstChild);
+      step.appendChild(chk);
+      step.appendChild(num);
+      step.appendChild(textSpan);
+      li.appendChild(step);
+      chk.addEventListener('change', function(){
+        if (!state[id]) state[id] = [];
+        state[id][i] = chk.checked;
+        saveState(state);
+        renderTaskBox(box);
+        updateOverall();
+      });
+    });
+    renderTaskBox(box);
+  });
+
+  /* ---------- quiz boxes ---------- */
+  var quizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz'));
+  quizzes.forEach(function(quiz){
+    var box = quiz.closest('.box');
+    var boxId = box.id;
+    var correct = parseInt(quiz.getAttribute('data-correct'), 10);
+    var buttons = Array.prototype.slice.call(quiz.querySelectorAll('.test-opt'));
+    var feedback = quiz.querySelector('.test-feedback');
+
+    function applyAnswer(chosenIdx){
+      buttons.forEach(function(btn, i){
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('is-correct');
+        if (i === chosenIdx && chosenIdx !== correct) btn.classList.add('is-wrong');
+      });
+      feedback.classList.add('show');
+      if (chosenIdx === correct){
+        feedback.textContent = '✓ Правильно!';
+        feedback.classList.add('correct');
+      } else {
+        feedback.textContent = '✗ Неправильно. Правильна відповідь виділена зеленим.';
+        feedback.classList.add('wrong');
+      }
+      var pill = box.querySelector('[data-progress]');
+      if (pill) pill.textContent = 'пройдено';
+      box.classList.add('done');
+    }
+
+    buttons.forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        state[boxId] = i;
+        saveState(state);
+        applyAnswer(i);
+        updateOverall();
+      });
+    });
+
+    if (typeof state[boxId] === 'number'){
+      applyAnswer(state[boxId]);
+    }
+  });
+
+  /* ---------- overall progress ---------- */
+  function updateOverall(){
+    var totalSteps = 0, doneSteps = 0;
+    taskBoxes.forEach(function(box){
+      var r = renderTaskBox(box);
+      totalSteps += r.total;
+      doneSteps += r.done;
+    });
+    quizzes.forEach(function(quiz){
+      totalSteps += 1;
+      var box = quiz.closest('.box');
+      if (box.classList.contains('done')) doneSteps += 1;
+    });
+    var pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    var fill = document.getElementById('progressFill');
+    var label = document.getElementById('tocProgress');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.innerHTML = 'прогрес: <b>' + pct + '%</b>';
+  }
+  updateOverall();
+
+  /* ---------- reset ---------- */
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn){
+    resetBtn.addEventListener('click', function(){
+      try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+      location.reload();
+    });
+  }
+
+  /* ---------- scrollspy ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic[id]'));
+  var tocLinks = {};
+  Array.prototype.slice.call(document.querySelectorAll('.toc-inner a[data-toc]')).forEach(function(a){
+    tocLinks[a.getAttribute('data-toc')] = a;
+  });
+  if ('IntersectionObserver' in window && sections.length){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = tocLinks[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting){
+          Object.keys(tocLinks).forEach(function(k){ tocLinks[k].classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- демонстрації екрана ---------- */
+  Array.prototype.slice.call(document.querySelectorAll('.ds')).forEach(function(ds){
+    var steps = JSON.parse(ds.querySelector('.ds-data').textContent);
+    var scene = ds.querySelector('.ds-scene'), hl = ds.querySelector('.ds-hl'), cur = ds.querySelector('.ds-cursor'),
+        rip = ds.querySelector('.ds-ripple'), keyG = ds.querySelector('.ds-key'), keyT = ds.querySelector('.ds-key text'), keyR = ds.querySelector('.ds-key rect'),
+        count = ds.querySelector('.ds-count'), title = ds.querySelector('.ds-title'), text = ds.querySelector('.ds-text'), res = ds.querySelector('.ds-res'),
+        dotsBox = ds.querySelector('.ds-dots'), timer = null, idx = 0;
+    steps.forEach(function(s, i){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+      b.setAttribute('aria-label', 'Крок ' + (i + 1)); b.addEventListener('click', function(){ stop(); go(i); });
+      dotsBox.appendChild(b);
+    });
+    function go(i){
+      idx = i; var s = steps[i];
+      scene.innerHTML = s.svg;
+      if (s.box){
+        hl.setAttribute('x', s.box[0] - 4); hl.setAttribute('y', s.box[1] - 4); hl.setAttribute('width', s.box[2] + 8); hl.setAttribute('height', s.box[3] + 8);
+        hl.style.display = '';
+        var cx = s.box[0] + s.box[2] / 2, cy = s.box[1] + s.box[3] / 2;
+        cur.style.display = ''; cur.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
+        rip.setAttribute('cx', cx); rip.setAttribute('cy', cy);
+        rip.classList.remove('go'); setTimeout(function(){ rip.classList.add('go'); }, reduce ? 0 : 760);
+      } else { hl.style.display = 'none'; cur.style.display = 'none'; }
+      if (s.keys){ keyG.style.display = ''; keyT.textContent = s.keys; var w = Math.max(70, s.keys.length * 9 + 34); keyR.setAttribute('width', w); keyR.setAttribute('x', 788 - w); keyT.setAttribute('x', 788 - w / 2); }
+      else keyG.style.display = 'none';
+      count.textContent = 'Крок ' + (i + 1) + ' з ' + steps.length;
+      title.textContent = (i + 1) + '. ' + s.title; text.textContent = s.text; res.textContent = s.result;
+      Array.prototype.forEach.call(dotsBox.children, function(b, k){ if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      ds.querySelector('.ds-svg').setAttribute('aria-label', 'Схема екрана, крок ' + (i + 1) + ': ' + s.title);
+    }
+    function stop(){ if (timer){ clearInterval(timer); timer = null; ds.querySelector('.ds-play').textContent = '▶ Автопоказ'; } }
+    ds.querySelector('.ds-prev').addEventListener('click', function(){ stop(); go((idx - 1 + steps.length) % steps.length); });
+    ds.querySelector('.ds-next').addEventListener('click', function(){ stop(); go((idx + 1) % steps.length); });
+    ds.querySelector('.ds-play').addEventListener('click', function(){
+      if (timer){ stop(); return; }
+      this.textContent = '❚❚ Пауза';
+      timer = setInterval(function(){ if (idx === steps.length - 1){ stop(); return; } go(idx + 1); }, 6500);
+    });
+    go(0);
+    var box = ds.closest('.box');
+    if (box){
+      Array.prototype.slice.call(box.querySelectorAll('ol > li')).forEach(function(li, i){
+        if (i >= steps.length) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'ds-jump'; b.textContent = '▶ на екрані';
+        b.setAttribute('aria-label', 'Показати крок ' + (i + 1) + ' на демонстрації екрана');
+        b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); stop(); go(i); ds.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); });
+        var host = li.querySelector('.step-text') || li; host.appendChild(b);
+      });
+    }
+  });
+  /* ---------- контрольні запитання ---------- */
+  var qa = document.getElementById('questions');
+  if (qa){
+    var KEY = qa.getAttribute('data-key'), saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ saved = {}; }
+    var areas = Array.prototype.slice.call(qa.querySelectorAll('.qa-a'));
+    areas.forEach(function(a, i){
+      if (saved[i]) a.value = saved[i];
+      a.addEventListener('input', function(){ saved[i] = a.value; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} });
+    });
+    var status = qa.querySelector('.qa-status');
+    qa.querySelector('.qa-copy').addEventListener('click', function(){
+      var lines = [document.title, ''];
+      Array.prototype.slice.call(qa.querySelectorAll('.qa-item')).forEach(function(it, i){
+        lines.push((i + 1) + '. ' + it.querySelector('.qa-q').textContent); lines.push((areas[i].value || '—').trim()); lines.push('');
+      });
+      var txt = lines.join('\n');
+      function done(){ status.textContent = 'Відповіді скопійовано — вставте їх у Classroom (Ctrl + V).'; }
+      if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
+      function fallback(){ var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch(e){ status.textContent = 'Не вдалося скопіювати: виділіть відповіді вручну.'; } t.remove(); }
+    });
+  }
+})();
+</script>
 </body>
 </html>

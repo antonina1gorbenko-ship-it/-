@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Портфоліо, кейс-стаді та стратегії працевлаштування — Вебдизайн</title>
-<meta name="description" content="Лекція 15. Портфоліо, кейс-стаді та стратегії працевлаштування. Конспект готується.">
+<title>Портфоліо, кейс-стаді та стратегії працевлаштування</title>
+<meta name="description" content="Лекція 15 курсу «Вебдизайн»: структура кейс-стаді, портфоліо на Behance, Dribbble і власному сайті, резюме дизайнера, етапи співбесіди, метод STAR, тестове завдання, фриланс і штатна робота, Upwork, Freelancehunt, Djinni, DOU, ФОП 3 групи">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,25 +26,59 @@
     --test:#C2660A;
     --test-ink:#9C5108;
     --test-tint:#FBEBD8;
+    --fail:#C0392B;
+    --fail-tint:#FBE3E0;
+    --code-bg:#151822;
+    --code-ink:#DCE1F0;
     --shadow: 0 1px 2px rgba(20,22,35,.04), 0 8px 24px -12px rgba(20,22,35,.18);
     --radius: 14px;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --ink:#E7E8F0; --ink-soft:#C7CADA; --ink-muted:#9AA0B4;
-      --paper:#0B0D12; --surface:#151822; --surface-2:#1B1F2C; --line:#262B3A;
-      --accent:#7C93F5; --accent-ink:#AEBCFA; --accent-tint:#1B2340;
-      --task:#4CC5A5; --task-ink:#7CDABE; --task-tint:#123028;
-      --test:#E3A438; --test-ink:#F0C070; --test-tint:#332409;
+      --ink:#E7E8F0;
+      --ink-soft:#C7CADA;
+      --ink-muted:#9AA0B4;
+      --paper:#0B0D12;
+      --surface:#151822;
+      --surface-2:#1B1F2C;
+      --line:#262B3A;
+      --accent:#7C93F5;
+      --accent-ink:#AEBCFA;
+      --accent-tint:#1B2340;
+      --task:#4CC5A5;
+      --task-ink:#7CDABE;
+      --task-tint:#123028;
+      --test:#E3A438;
+      --test-ink:#F0C070;
+      --test-tint:#332409;
+      --fail:#E8746A;
+      --fail-tint:#3A1512;
+      --code-bg:#05060A;
+      --code-ink:#D6DBEC;
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
     }
   }
   :root[data-theme="dark"]{
-    --ink:#E7E8F0; --ink-soft:#C7CADA; --ink-muted:#9AA0B4;
-    --paper:#0B0D12; --surface:#151822; --surface-2:#1B1F2C; --line:#262B3A;
-    --accent:#7C93F5; --accent-ink:#AEBCFA; --accent-tint:#1B2340;
-    --task:#4CC5A5; --task-ink:#7CDABE; --task-tint:#123028;
-    --test:#E3A438; --test-ink:#F0C070; --test-tint:#332409;
+    --ink:#E7E8F0;
+    --ink-soft:#C7CADA;
+    --ink-muted:#9AA0B4;
+    --paper:#0B0D12;
+    --surface:#151822;
+    --surface-2:#1B1F2C;
+    --line:#262B3A;
+    --accent:#7C93F5;
+    --accent-ink:#AEBCFA;
+    --accent-tint:#1B2340;
+    --task:#4CC5A5;
+    --task-ink:#7CDABE;
+    --task-tint:#123028;
+    --test:#E3A438;
+    --test-ink:#F0C070;
+    --test-tint:#332409;
+    --fail:#E8746A;
+    --fail-tint:#3A1512;
+    --code-bg:#05060A;
+    --code-ink:#D6DBEC;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.6);
   }
 
@@ -57,123 +91,1000 @@
     line-height:1.62;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{font-family:'Unbounded',system-ui,sans-serif;text-wrap:balance;margin:0;}
+  h1,h2,h3{
+    font-family:'Unbounded',system-ui,sans-serif;
+    text-wrap:balance;
+    margin:0;
+  }
   .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
   a{color:var(--accent);}
+  img{max-width:100%;}
 
-  .chrome{max-width:820px;margin:28px auto 0;padding:0 24px;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- browser-chrome hero ---------- */
+  .chrome{max-width:1000px;margin:28px auto 0;padding:0 24px;}
   .browser{
     background:var(--surface);
     border:1px solid var(--line);
-    border-radius:16px;
+    border-radius:16px 16px 0 0;
     box-shadow:var(--shadow);
     overflow:hidden;
   }
   .browser-bar{
-    display:flex;align-items:center;gap:14px;
-    padding:12px 16px;
-    background:var(--surface-2);
-    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;padding:12px 16px;
+    background:var(--surface-2);border-bottom:1px solid var(--line);
   }
   .dots{display:flex;gap:7px;flex:none;}
-  .dots span{width:10px;height:10px;border-radius:50%;display:block;}
+  .dots span{width:10px;height:10px;border-radius:50%;display:block;background:var(--line);}
   .dots span:nth-child(1){background:#E5695A;}
   .dots span:nth-child(2){background:#E3B341;}
   .dots span:nth-child(3){background:#57B975;}
   .addr{
-    flex:1;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--ink-muted);
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:6px 12px;
+    flex:1;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 12px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
-  .hero{padding:56px 44px 48px;}
-  .crumb{
-    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
-    margin-bottom:18px;
-  }
-  .crumb a{color:var(--ink-muted);text-decoration:underline;text-underline-offset:2px;}
-  .crumb a:hover{color:var(--accent-ink);}
+  .hero{padding:56px 40px 48px;}
   .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--accent-ink);background:var(--accent-tint);
-    display:inline-block;padding:5px 11px;border-radius:99px;margin-bottom:20px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent-ink);background:var(--accent-tint);display:inline-block;padding:5px 11px;
+    border-radius:99px;margin-bottom:18px;
   }
-  .hero h1{font-size:clamp(26px,4.4vw,38px);line-height:1.14;font-weight:800;letter-spacing:-.01em;}
-  .hero .sub{
-    margin-top:14px;font-size:14.5px;
-    color:var(--ink-muted);font-family:'JetBrains Mono',monospace;
+  .hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.14;font-weight:800;}
+  .hero .theme{margin-top:14px;font-size:clamp(16px,2vw,19px);color:var(--ink-soft);font-weight:500;max-width:34em;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .meta-chip{
+    font-size:13px;color:var(--ink-muted);background:var(--surface-2);border:1px solid var(--line);
+    border-radius:99px;padding:6px 13px;display:flex;align-items:center;gap:6px;
   }
+  .meta-chip b{color:var(--ink-soft);font-weight:700;}
 
-  .status{
-    margin-top:32px;
-    display:flex;gap:14px;align-items:flex-start;
-    background:var(--surface-2);border:1px solid var(--line);
-    border-radius:var(--radius);padding:18px 20px;
+  /* ---------- sticky toc ---------- */
+  .toc-bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .toc-inner{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+  .toc-inner::-webkit-scrollbar{display:none;}
+  .toc-inner a{
+    flex:none;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-muted);
+    text-decoration:none;padding:13px 12px;border-bottom:2px solid transparent;white-space:nowrap;
   }
-  .status .dot{
-    flex:none;width:10px;height:10px;border-radius:50%;
-    background:var(--test);margin-top:6px;
-    box-shadow:0 0 0 4px var(--test-tint);
-  }
-  .status p{margin:0;color:var(--ink-soft);font-size:14.5px;}
-  .status p b{color:var(--ink);}
+  .toc-inner a:hover{color:var(--accent);border-bottom-color:var(--line);}
+  .toc-inner a.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .toc-progress{flex:none;margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-muted);padding:13px 0 13px 14px;white-space:nowrap;}
+  .toc-progress b{color:var(--accent);}
+  .progress-track{max-width:1000px;margin:0 auto;padding:0 24px;height:3px;}
+  .progress-track .fill{height:100%;width:0%;background:linear-gradient(90deg, var(--task), var(--accent));transition:width .3s ease;}
 
-  .actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;}
-  .btn{
-    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
-    text-decoration:none;padding:11px 18px;border-radius:10px;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn.primary{background:var(--accent);color:#fff;}
-  .btn.primary:hover{background:var(--accent-ink);}
-  .btn.ghost{background:var(--surface);color:var(--ink-soft);border:1.5px solid var(--line);}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink);}
+  /* ---------- content shell ---------- */
+  main{max-width:1000px;margin:0 auto;padding:0 24px 90px;}
 
-  footer{
-    max-width:820px;margin:0 auto;padding:40px 24px 60px;
-    color:var(--ink-muted);font-size:13px;font-family:'JetBrains Mono',monospace;
-  }
+  .lit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin:36px 0 0;box-shadow:var(--shadow);}
+  .lit h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);font-family:'JetBrains Mono',monospace;margin-bottom:14px;}
+  .lit ol{margin:0;padding-left:20px;color:var(--ink-soft);font-size:14.5px;}
+  .lit li{margin-bottom:8px;}
+  .lit li:last-child{margin-bottom:0;}
 
+  section.topic{margin-top:64px;padding-top:8px;}
+  .topic-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .topic-num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--accent);background:var(--accent-tint);border-radius:8px;padding:4px 10px;flex:none;}
+  .topic h2{font-size:clamp(21px,2.6vw,27px);font-weight:700;}
+  .topic p{color:var(--ink-soft);font-size:16px;margin:0 0 16px;}
+  .topic p b, .topic li b{color:var(--ink);font-weight:700;}
+  .topic ul{margin:0 0 18px;padding-left:22px;color:var(--ink-soft);font-size:15.5px;}
+  .topic ul li{margin-bottom:9px;}
+  .callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:0 0 18px;font-size:14.5px;color:var(--ink-soft);}
+  .callout b{color:var(--accent-ink);}
+
+  /* ---------- figure / infographics ---------- */
+  figure.diagram{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 16px;margin:26px 0 30px;box-shadow:var(--shadow);}
+  figure.diagram svg{display:block;width:100%;height:auto;}
+  figure.diagram figcaption{margin-top:14px;font-size:13px;color:var(--ink-muted);text-align:center;}
+  .svg-ink{fill:var(--ink);}
+  .svg-muted{fill:var(--ink-muted);}
+  .svg-line{stroke:var(--line);}
+  .zone-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.02em;}
+
+  /* ---------- task / test boxes ---------- */
+  .box{border-radius:var(--radius);padding:24px 26px 20px;margin:24px 0 30px;box-shadow:var(--shadow);border:1px solid;}
+  .box.task{background:var(--task-tint);border-color:var(--task);}
+  .box.test{background:var(--test-tint);border-color:var(--test);}
+  .box-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .box.task .box-title{color:var(--task-ink);}
+  .box.test .box-title{color:var(--test-ink);}
+  .box-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;padding:3px 9px;border-radius:6px;color:#fff;}
+  .box.task .box-tag{background:var(--task);}
+  .box.test .box-tag{background:var(--test);}
+  .box ol{margin:0;padding-left:22px;}
+  .box ol li{margin-bottom:13px;font-size:15px;color:var(--ink-soft);line-height:1.6;}
+  .box ol li:last-child{margin-bottom:0;}
+  .box ol li b{color:var(--ink);}
+  .box ol li .kbd{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 6px;}
+  .box-close{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-style:italic;font-size:14px;color:var(--ink-muted);}
+  .box.task .box-close{color:var(--task-ink);}
+  .box.test .box-close{color:var(--test-ink);}
+  .test-q{font-weight:600;color:var(--ink);margin-bottom:12px;font-size:15px;}
+
+  /* ---------- interactivity: progress pill, checklist, quiz ---------- */
+  .box-progress{margin-left:auto;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--surface);color:var(--ink-muted);border:1px solid var(--line);white-space:nowrap;}
+  .box.done{box-shadow:var(--shadow), 0 0 0 3px color-mix(in srgb, var(--task) 30%, transparent);}
+  .box.test.done{box-shadow:var(--shadow), 0 0 0 3px color-mix(in srgb, var(--test) 30%, transparent);}
+  .box.done .box-progress{background:var(--task);color:#fff;border-color:var(--task);}
+  .box-check{display:none;font-size:13px;}
+  .box.done .box-check{display:inline;}
+
+  .box ol{list-style:none;counter-reset:step;}
+  .box ol li{position:relative;padding-left:0;}
+  .step{display:flex;gap:12px;align-items:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .step .num{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);
+    color:var(--ink-muted);font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background .15s,border-color .15s,color .15s;
+  }
+  .chk{position:absolute;opacity:0;width:1px;height:1px;}
+  .chk:checked ~ .num, .step:has(.chk:checked) .num, .step.checked .num{background:var(--task);border-color:var(--task);color:#fff;}
+  .step:has(.chk:checked) .step-text, .step.checked .step-text{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--line);text-decoration-thickness:1.5px;}
+  .chk:focus-visible ~ .num{outline:2px solid var(--accent);outline-offset:2px;}
+  .step-text{flex:1;}
+
+  .box.test .test-q-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;}
+  .test-opt{
+    display:flex;width:100%;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink-soft);
+    padding:9px 12px;margin:0 0 6px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);
+    font-family:inherit;text-align:left;cursor:pointer;transition:border-color .15s, background .15s;
+  }
+  .test-opt:hover:not(:disabled){border-color:var(--test);}
+  .test-opt::before{content:"";width:15px;height:15px;border:1.5px solid var(--test);border-radius:50%;flex:none;margin-top:2px;}
+  .test-opt:disabled{cursor:default;}
+  .test-opt.is-correct{border-color:var(--task);background:var(--task-tint);color:var(--task-ink);font-weight:700;}
+  .test-opt.is-correct::before{background:var(--task);border-color:var(--task);}
+  .test-opt.is-wrong{border-color:var(--fail);background:color-mix(in srgb, var(--fail) 12%, var(--surface));}
+  .test-opt.is-wrong::before{background:var(--fail);border-color:var(--fail);}
+  .test-feedback{margin-top:10px;font-size:13.5px;font-weight:600;display:none;}
+  .test-feedback.show{display:block;}
+  .test-feedback.correct{color:var(--task-ink);}
+  .test-feedback.wrong{color:var(--fail);}
+
+  .reset-btn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;}
+  .reset-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  footer{max-width:1000px;margin:0 auto;padding:40px 24px 60px;border-top:1px solid var(--line);color:var(--ink-muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer .mono{color:var(--ink-muted);}
   @media (max-width:640px){
-    .hero{padding:40px 24px 36px;}
+    .hero{padding:40px 22px 34px;}
+    .box{padding:20px 18px 16px;}
+    .lit{padding:18px 20px;}
   }
+
+  /* ---------- доповнення для лекції 6: код, довгі посилання, пропуск до змісту ---------- */
+  .skip-link{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;z-index:50;font-weight:700;text-decoration:none;}
+  .skip-link:focus{left:12px;}
+  .topic code, .box code, .lit code, .hero code{
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere;
+  }
+  .topic b code{font-weight:700;}
+  .box.test .test-opt code{background:var(--surface-2);}
+  pre.codeblock{
+    background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 20px;margin:0 0 20px;
+    overflow-x:auto;font-size:13px;line-height:1.65;box-shadow:var(--shadow);tab-size:2;
+  }
+  pre.codeblock code{background:none;border:0;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal;}
+  .tk-tag{color:#8FA3FF;} .tk-str{color:#58D3B0;} .tk-attr{color:#F0B45A;} .tk-cm{color:#8A90A6;}
+  .test-opt > span{flex:1;min-width:0;overflow-wrap:anywhere;}
+  .box-title{flex-wrap:wrap;}
+  .step-text{min-width:0;overflow-wrap:anywhere;}
+  .lit li{overflow-wrap:anywhere;}
+  .lit a{word-break:break-all;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .tbl-wrap{overflow-x:auto;margin:6px 0 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);}
+  table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;}
+  table.cmp th, table.cmp td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  table.cmp thead th{background:var(--accent-tint);color:var(--accent-ink);font-weight:700;}
+  table.cmp tbody th{font-weight:700;color:var(--ink);background:var(--surface-2);}
+  table.cmp tr:last-child > *{border-bottom:0;}
+  table.cmp code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;}
+  .tk-sh{color:#E9ECF5;}
+  @media (prefers-reduced-motion: reduce){ .progress-track .fill{transition:none;} html{scroll-behavior:auto;} }
 </style>
+<style id="theme-2026">
+/* ===== Тема посібника «Вебдизайн»: фіолетово-синя, 2026 ===== */
+:root{
+  --ink:#17142B; --ink-soft:#3B3657; --ink-muted:#625C82;
+  --paper:#F3F1FB; --surface:#FFFFFF; --surface-2:#F7F5FE; --line:#E1DCF2;
+  --accent:#4F46E5; --accent-ink:#3730A3; --accent-tint:#ECEBFE;
+  --task:#0284C7; --task-ink:#075985; --task-tint:#E0F2FE;
+  --test:#7C3AED; --test-ink:#5B21B6; --test-tint:#F1E9FE;
+  --fail:#E11D48; --fail-tint:#FFE4EA;
+  --ok:#0E9F7E; --ok-ink:#0A6E57; --ok-tint:#DCF5EE;
+  --code-bg:#120D2E; --code-ink:#E2DEFF;
+  --grad:linear-gradient(120deg,#4F46E5 0%,#7C3AED 50%,#0EA5E9 100%);
+  --grad-soft:linear-gradient(120deg,#ECEBFE 0%,#F1E9FE 55%,#E0F2FE 100%);
+  --dot:rgba(79,70,229,.13);
+  --shadow:0 1px 2px rgba(23,20,43,.05), 0 14px 34px -18px rgba(76,29,149,.28);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#ECEAF8; --ink-soft:#CBC6E8; --ink-muted:#9C97C2;
+    --paper:#0C0A1D; --surface:#151231; --surface-2:#1C183F; --line:#2D2858;
+    --accent:#8B85FF; --accent-ink:#BDB9FF; --accent-tint:#231F55;
+    --task:#38BDF8; --task-ink:#8AD8FB; --task-tint:#0B2A45;
+    --test:#B48CFF; --test-ink:#D3BCFF; --test-tint:#2A1A52;
+    --fail:#FB7185; --fail-tint:#3B1427;
+    --ok:#34D3A6; --ok-ink:#7EE6C6; --ok-tint:#0D3328;
+    --code-bg:#08061A; --code-ink:#DEDAFF;
+    --grad-soft:linear-gradient(120deg,#211D55 0%,#291A52 55%,#0B2A45 100%);
+    --dot:rgba(139,133,255,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 16px 36px -18px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#ECEAF8; --ink-soft:#CBC6E8; --ink-muted:#9C97C2;
+  --paper:#0C0A1D; --surface:#151231; --surface-2:#1C183F; --line:#2D2858;
+  --accent:#8B85FF; --accent-ink:#BDB9FF; --accent-tint:#231F55;
+  --task:#38BDF8; --task-ink:#8AD8FB; --task-tint:#0B2A45;
+  --test:#B48CFF; --test-ink:#D3BCFF; --test-tint:#2A1A52;
+  --fail:#FB7185; --fail-tint:#3B1427;
+  --ok:#34D3A6; --ok-ink:#7EE6C6; --ok-tint:#0D3328;
+  --code-bg:#08061A; --code-ink:#DEDAFF;
+  --grad-soft:linear-gradient(120deg,#211D55 0%,#291A52 55%,#0B2A45 100%);
+  --dot:rgba(139,133,255,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 16px 36px -18px rgba(0,0,0,.7);
+}
+
+/* ---------- полотно ---------- */
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+body{
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+  background-size:24px 24px;
+  color:var(--ink);
+}
+::selection{background:#C4B5FD;color:#17142B;}
+a{color:var(--accent);text-underline-offset:3px;}
+a:hover{color:var(--test);}
+:focus-visible{outline:3px solid #A78BFA;outline-offset:3px;border-radius:6px;}
+
+/* ---------- обкладинка (hero) ---------- */
+.chrome{max-width:1040px;margin:28px auto 0;}
+.browser{
+  position:relative;border:0;border-radius:28px;overflow:hidden;isolation:isolate;
+  background-color:#1B1458;
+  background-image:
+    radial-gradient(55% 75% at 88% 8%, rgba(14,165,233,.55), transparent 62%),
+    radial-gradient(45% 65% at 6% 100%, rgba(168,85,247,.62), transparent 62%),
+    linear-gradient(135deg,#1E1B6B 0%,#3B1E8F 52%,#5B21B6 100%);
+  box-shadow:0 34px 70px -34px rgba(76,29,149,.65);
+}
+.browser::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 92%);mask-image:linear-gradient(180deg,#000 10%,transparent 92%);
+}
+.browser-bar{background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.14);}
+.dots span:nth-child(1){background:#F472B6;} .dots span:nth-child(2){background:#A78BFA;} .dots span:nth-child(3){background:#38BDF8;}
+.addr{background:rgba(9,6,32,.38);border:1px solid rgba(255,255,255,.16);color:#DCD7FF;}
+.hero{position:relative;color:#fff;padding:68px 48px 58px;}
+.hero h1{color:#fff;font-size:clamp(32px,5vw,56px);line-height:1.06;letter-spacing:-.02em;max-width:17em;}
+.hero .theme,.hero .lede{color:rgba(238,235,255,.88);max-width:38em;}
+.hero .sub{color:#C9C3FF;}
+.eyebrow{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.meta-chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#E6E2FF;}
+.meta-chip b{color:#fff;}
+.crumb, .crumb a{color:#C9C3FF;}
+/* мотив «виділений фрейм у Figma» */
+.hero::before{
+  content:"";position:absolute;top:44px;right:48px;width:168px;height:112px;pointer-events:none;
+  border:1.5px solid rgba(196,181,253,.85);
+  background:
+    linear-gradient(#fff,#fff) 0 0/9px 9px no-repeat,
+    linear-gradient(#fff,#fff) 100% 0/9px 9px no-repeat,
+    linear-gradient(#fff,#fff) 0 100%/9px 9px no-repeat,
+    linear-gradient(#fff,#fff) 100% 100%/9px 9px no-repeat,
+    linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+}
+.hero::after{
+  content:"1440 × 900";position:absolute;top:166px;right:48px;width:168px;text-align:center;pointer-events:none;
+  font:700 11px/1 'JetBrains Mono',monospace;color:#1B1458;background:#C4B5FD;border-radius:5px;padding:4px 0;
+}
+@media (min-width:900px){ .hero h1,.hero .theme,.hero .lede,.hero .sub{max-width:calc(100% - 230px);} }
+@media (max-width:899px){ .hero::before,.hero::after{display:none;} }
+
+/* ---------- навігація ---------- */
+.toc-bar{background:color-mix(in srgb,var(--paper) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid var(--line);}
+.toc-inner,.progress-track{max-width:1040px;}
+.toc-inner{gap:6px;align-items:center;}
+.toc-inner a{font-weight:600;padding:7px 14px;margin:9px 0;border:0;border-radius:99px;color:var(--ink-muted);}
+.toc-inner a:hover{background:var(--accent-tint);color:var(--accent-ink);border:0;}
+.toc-inner a.active{background:var(--grad);color:#fff;}
+.toc-inner a[data-toc="literature"]{border:1px dashed var(--line);}
+.progress-track .fill{background:var(--grad);border-radius:3px;}
+.toc-progress b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+/* ---------- розділи ---------- */
+main{max-width:1040px;}
+section.topic{margin-top:92px;scroll-margin-top:72px;}
+.topic-head{position:relative;align-items:center;gap:18px;border-bottom:0;padding-bottom:18px;margin-bottom:26px;}
+.topic-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--test) 45%,transparent);}
+.topic-num{font-family:'Unbounded',system-ui,sans-serif;font-size:42px;line-height:1;font-weight:800;padding:0;border-radius:0;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.topic h2{font-size:clamp(22px,2.8vw,30px);letter-spacing:-.01em;}
+.topic p{font-size:16.5px;line-height:1.72;}
+.topic ul{font-size:16px;}
+.topic ul li::marker{color:var(--test);}
+.topic code, p code, li code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86em;background:var(--accent-tint);color:var(--accent-ink);border:0;border-radius:6px;padding:1px 6px;}
+.callout{border:1px solid var(--line);border-left:4px solid var(--test);border-radius:14px;background:var(--grad-soft);}
+.callout b{color:var(--test-ink);}
+
+/* ---------- рисунки ---------- */
+figure.diagram{position:relative;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);padding:34px 22px 18px;box-shadow:var(--shadow);}
+figure.diagram::before{content:"";position:absolute;top:14px;left:20px;width:46px;height:6px;border-radius:3px;background:var(--grad);opacity:.85;}
+figure.diagram figcaption{font-size:13.5px;color:var(--ink-muted);}
+
+/* ---------- таблиці ---------- */
+.tbl-wrap{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);}
+table.cmp thead th,.cmp thead th{background:var(--grad);color:#fff;border-bottom:0;}
+table.cmp tbody tr:nth-child(even) td,.cmp tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--accent-tint) 35%,var(--surface));}
+table.cmp tbody th,.cmp tbody th{background:var(--surface-2);color:var(--ink);}
+
+/* ---------- код ---------- */
+pre.codeblock,.codeblock{position:relative;background:var(--code-bg);color:var(--code-ink);border:1px solid #2C2366;border-radius:16px;padding:40px 22px 18px;
+  box-shadow:0 22px 44px -26px rgba(76,29,149,.7);}
+pre.codeblock::before,.codeblock::before{content:"";position:absolute;top:15px;left:18px;width:9px;height:9px;border-radius:50%;background:#F472B6;box-shadow:15px 0 0 #A78BFA,30px 0 0 #38BDF8;}
+.tk-tag{color:#A5B4FC;} .tk-str{color:#7DD3FC;} .tk-attr{color:#D8B4FE;} .tk-cm{color:#8F8AB8;} .tk-sh{color:#ECEAF8;}
+
+/* ---------- тести й завдання ---------- */
+.box{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:26px 28px 22px 34px;box-shadow:var(--shadow);}
+.box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;}
+.box.test{background:linear-gradient(135deg,var(--test-tint),var(--surface) 68%);border-color:color-mix(in srgb,var(--test) 30%,var(--line));}
+.box.test::before{background:linear-gradient(180deg,var(--test),var(--accent));}
+.box.task{background:linear-gradient(135deg,var(--task-tint),var(--surface) 68%);border-color:color-mix(in srgb,var(--task) 30%,var(--line));}
+.box.task::before{background:linear-gradient(180deg,var(--task),var(--accent));}
+.box-tag{border-radius:99px;padding:4px 11px;}
+.box.test .box-tag{background:var(--test);} .box.task .box-tag{background:var(--task);}
+.box.test .box-title{color:var(--test-ink);} .box.task .box-title{color:var(--task-ink);}
+.box.done{box-shadow:var(--shadow),0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent);}
+.box.test.done{box-shadow:var(--shadow),0 0 0 3px color-mix(in srgb,var(--test) 35%,transparent);}
+.box.done .box-progress{background:var(--ok);border-color:var(--ok);color:#fff;}
+.step:has(.chk:checked) .num,.step.checked .num,.chk:checked ~ .num{background:var(--task);border-color:var(--task);}
+.test-opt{border-radius:14px;border:1.5px solid var(--line);background:var(--surface);transition:border-color .15s,background .15s,transform .15s;}
+.test-opt:hover:not(:disabled){border-color:var(--test);transform:translateX(3px);}
+.test-opt::before{border-color:var(--test);}
+.test-opt.is-correct{border-color:var(--ok);background:var(--ok-tint);color:var(--ok-ink);}
+.test-opt.is-correct::before{background:var(--ok);border-color:var(--ok);}
+.test-opt.is-wrong{border-color:var(--fail);background:var(--fail-tint);}
+.test-opt.is-wrong::before{background:var(--fail);border-color:var(--fail);}
+.test-feedback.correct{color:var(--ok-ink);} .test-feedback.wrong{color:var(--fail);}
+
+/* ---------- література в кінці ---------- */
+.lit{position:relative;overflow:hidden;margin:110px 0 0;padding:34px 36px 30px;border-radius:28px;border:1px solid var(--line);background:var(--grad-soft);box-shadow:var(--shadow);}
+.lit::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.22),transparent 70%);pointer-events:none;}
+.lit h2{font-family:'Unbounded',system-ui,sans-serif;font-size:clamp(20px,2.4vw,26px);text-transform:none;letter-spacing:-.01em;color:var(--ink);margin-bottom:20px;}
+.lit ol{list-style:none;counter-reset:lit;padding:0;margin:0;font-size:14.5px;}
+.lit li{counter-increment:lit;position:relative;padding:10px 0 10px 52px;margin:0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);overflow-wrap:anywhere;}
+.lit li:first-child{border-top:0;}
+.lit li::before{content:counter(lit,decimal-leading-zero);position:absolute;left:0;top:10px;font:800 13px/1.6 'JetBrains Mono',monospace;color:var(--test);}
+
+/* ---------- підвал ---------- */
+footer{max-width:1040px;border-top:0;position:relative;}
+footer::before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:2px;background:var(--grad);opacity:.7;}
+.reset-btn{border-radius:99px;}
+.reset-btn:hover{border-color:var(--test);color:var(--test);}
+
+/* ---------- головна сторінка курсу ---------- */
+.about{border-radius:var(--radius);border:1px solid var(--line);}
+.about h2{color:var(--test-ink);}
+.module-head{border-bottom:0;position:relative;}
+.module-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--test) 45%,transparent);}
+.module-num{background:var(--grad);color:#fff;border-radius:99px;padding:5px 13px;}
+.lcard{border-radius:20px;}
+.lcard.live{border:1.5px solid transparent;
+  background:linear-gradient(165deg,var(--accent-tint),var(--surface) 62%) padding-box, var(--grad) border-box;
+  box-shadow:var(--shadow);transition:transform .18s ease, box-shadow .18s ease;}
+.lcard.live:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(76,29,149,.55);}
+.lcard.live .lnum{color:var(--test-ink);}
+.lcard.live .go{color:var(--accent-ink);}
+.status{border-radius:16px;background:var(--grad-soft);}
+.status .dot{background:var(--test);box-shadow:0 0 0 4px var(--test-tint);}
+.btn.primary{background:var(--grad);color:#fff;}
+.btn.primary:hover{filter:brightness(1.08);background:var(--grad);}
+.btn.ghost:hover{border-color:var(--test);color:var(--test-ink);}
+
+@media (max-width:640px){
+  .hero{padding:44px 24px 40px;}
+  .box{padding:20px 18px 16px 24px;}
+  .lit{padding:24px 20px;}
+  .topic-num{font-size:32px;}
+}
+.hero:has(.lede) h1{font-size:clamp(44px,8vw,92px);line-height:.98;}
+</style>
+<style id="enh-2026">
+/* ---------- демонстрація екрана ---------- */
+.ds{margin:20px 0 6px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:var(--surface);overflow:hidden;box-shadow:var(--shadow);}
+.ds-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--grad-soft);border-bottom:1px solid var(--line);}
+.ds-badge{font:700 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--grad);padding:6px 11px;border-radius:99px;}
+.ds-count{margin-left:auto;font:600 12px/1 'JetBrains Mono',monospace;color:var(--ink-muted);}
+.ds-screen{background:#0f0c26;padding:10px;}
+.ds-screen svg{display:block;width:100%;height:auto;border-radius:10px;background:#fff;}
+.ds-cursor{transition:transform .75s cubic-bezier(.5,0,.2,1);}
+.ds-hl{fill:none;stroke:#8B5CF6;stroke-width:3;rx:8;filter:drop-shadow(0 0 6px rgba(139,92,246,.7));animation:dsPulse 1.6s ease-in-out infinite;}
+.ds-ripple{fill:#8B5CF6;opacity:0;}
+.ds-ripple.go{animation:dsRipple .6s ease-out;}
+@keyframes dsPulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+@keyframes dsRipple{0%{opacity:.55;r:4}100%{opacity:0;r:26}}
+.ds-cap{padding:14px 18px 6px;}
+.ds-title{display:block;font-family:'Unbounded',system-ui,sans-serif;font-size:15px;color:var(--ink);margin-bottom:6px;}
+.ds-text{margin:0 0 8px;color:var(--ink-soft);font-size:14.5px;line-height:1.65;}
+.ds-res{margin:0;padding:8px 12px;border-radius:10px;background:var(--ok-tint);color:var(--ok-ink);font-size:13.5px;font-weight:600;}
+.ds-res::before{content:"Що має вийти: ";font-weight:800;}
+.ds-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 14px;}
+.ds-ctrl button{font:700 12.5px/1 'JetBrains Mono',monospace;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:99px;padding:9px 14px;cursor:pointer;}
+.ds-ctrl button:hover{border-color:var(--test);color:var(--test-ink);}
+.ds-ctrl .ds-next{background:var(--grad);color:#fff;border-color:transparent;}
+.ds-dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 auto;}
+.ds-dots button{width:30px;height:30px;padding:0;border-radius:50%;font-size:11.5px;}
+.ds-dots button[aria-current="step"]{background:var(--grad);color:#fff;border-color:transparent;}
+.ds-jump{margin-left:8px;font:700 11px/1 'JetBrains Mono',monospace;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-tint);color:var(--accent-ink);border-radius:99px;padding:4px 9px;cursor:pointer;vertical-align:1px;white-space:nowrap;}
+.ds-jump:hover{background:var(--grad);color:#fff;}
+@media (prefers-reduced-motion: reduce){.ds-cursor{transition:none}.ds-hl{animation:none}.ds-ripple.go{animation:none}}
+/* ---------- контрольні запитання ---------- */
+.qa-intro{color:var(--ink-soft);}
+.qa-list{list-style:none;counter-reset:qa;margin:0;padding:0;display:grid;gap:16px;}
+.qa-item{counter-increment:qa;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px 64px;box-shadow:var(--shadow);}
+.qa-item::before{content:counter(qa);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font:800 14px/32px 'Unbounded',sans-serif;text-align:center;}
+.qa-q{margin:0 0 10px!important;font-weight:700;color:var(--ink)!important;font-size:16px!important;}
+.qa-a{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:15px;line-height:1.55;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;}
+.qa-a:focus{outline:none;border-color:var(--test);box-shadow:0 0 0 4px color-mix(in srgb,var(--test) 18%,transparent);}
+.qa-s{margin-top:10px;}
+.qa-s summary{cursor:pointer;font:700 12.5px/1.4 'JetBrains Mono',monospace;color:var(--test-ink);list-style:none;}
+.qa-s summary::-webkit-details-marker{display:none;}
+.qa-s summary::before{content:"▸ ";}
+.qa-s[open] summary::before{content:"▾ ";}
+.qa-s p{margin:8px 0 0!important;padding:10px 14px;border-radius:12px;background:var(--grad-soft);font-size:14.5px!important;color:var(--ink-soft);}
+.qa-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;}
+.qa-copy{font:700 13px/1 'JetBrains Mono',monospace;color:#fff;background:var(--grad);border:0;border-radius:99px;padding:12px 18px;cursor:pointer;}
+.qa-status{font-size:13.5px;color:var(--ok-ink);font-weight:600;}
+</style>
+<meta name="theme-color" content="#3B1E8F">
 </head>
 <body>
-
-
-<div class="chrome">
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+<header class="chrome">
   <div class="browser">
     <div class="browser-bar">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <div class="addr">вебдизайн-курс.ua/lecture-15</div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="addr">вебдизайн-курс.ua/лекція-15/portfolio-ta-pratsevlashtuvannia</div>
     </div>
     <div class="hero">
-      <div class="crumb"><a href="index.html">Вебдизайн</a> · Модуль V · Лекція 15</div>
-      <span class="eyebrow">Дисципліна · Лекція 15</span>
+      <span class="eyebrow">Лекція 15 · Тема 15</span>
       <h1>Портфоліо, кейс-стаді та стратегії працевлаштування</h1>
-      <p class="sub">Модуль V «Оптимізація, тестування та комунікація з розробниками»</p>
-
-      <div class="status">
-        <span class="dot"></span>
-        <p><b>Конспект цієї лекції готується.</b> Повний інтерактивний матеріал — з поясненнями, завданнями, інфографікою та самоперевіркою — з'явиться тут найближчим часом, за зразком Лекції 1.</p>
-      </div>
-
-      <div class="actions">
-        <a class="btn primary" href="lecture-01.html">Переглянути приклад: Лекція 1 →</a>
-        <a class="btn ghost" href="index.html">← До всіх лекцій курсу</a>
+      <p class="theme">Портфоліо продає не красиві картинки, а ваше мислення. Розбираємо, як побудувати кейс-стаді, щоб рекрутер за хвилину зрозумів вашу роль і результат, де розміщувати портфоліо — на Behance, Dribbble чи власному сайті, як скласти резюме дизайнера й пройти співбесіду, а також чим відрізняються фриланс і штатна робота і як працюють Upwork та Freelancehunt.</p>
+      <div class="meta-row">
+        <span class="meta-chip">📚 <b>4</b> розділи</span>
+        <span class="meta-chip">✅ <b>4</b> тести на розуміння</span>
+        <span class="meta-chip">🎓 Курс «Вебдизайн», коледж</span>
       </div>
     </div>
   </div>
-</div>
+</header>
 
-<footer>Вебдизайн · спеціальність 126 «Інформаційні системи і технології» / F6 «Інформаційні системи і технології»</footer>
+<nav class="toc-bar" aria-label="Зміст лекції">
+  <div class="toc-inner">
+    <a href="#case" data-toc="case">1. Кейс-стаді</a>
+    <a href="#platforms" data-toc="platforms">2. Платформи</a>
+    <a href="#cv" data-toc="cv">3. Резюме</a>
+    <a href="#freelance" data-toc="freelance">4. Фриланс</a>
+    <a href="#questions" data-toc="questions">Запитання</a>
+    <a href="#literature" data-toc="literature">Література</a>
+    <span class="toc-progress" id="tocProgress">прогрес: <b>0%</b></span>
+  </div>
+  <div class="progress-track"><div class="fill" id="progressFill"></div></div>
+</nav>
 
+<main id="main">
+
+  <!-- ================= 01. Структура кейс-стаді проєкту ================= -->
+  <section class="topic" id="case" aria-labelledby="case-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">01</span>
+      <h2 id="case-h">Структура кейс-стаді проєкту</h2>
+    </div>
+
+    <p><b>Кейс-стаді</b> (case study) — розповідь про один проєкт: яку проблему розв’язували, що ви робили, як ухвалювали рішення і що з цього вийшло. Галерея гарних екранів показує смак, а кейс-стаді — мислення, і саме його оцінює роботодавець. Лексі Кейн (Nielsen Norman Group) радить показувати в портфоліо і проєкти, і робочі матеріали, а головне — розповідати історію для свого користувача, тобто для менеджера, який наймає. Рейчел Краузе (NN/g) пропонує описувати три речі: сам дизайн, процес, що привів саме до такого інтерфейсу, і вплив рішення на бізнес.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 332" role="img" aria-label="Сім блоків кейс-стаді: огляд, проблема, дослідження, процес, рішення, результат, висновки. Рекрутер спершу сканує заголовок, роль і результат, тому вони мають бути на першому екрані кейсу." xmlns="http://www.w3.org/2000/svg"><text x="20" y="30" font-size="12" font-weight="800" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">КЕЙС-СТАДІ — ЦЕ ІСТОРІЯ ПРО ПРОБЛЕМУ, А НЕ ГАЛЕРЕЯ ЕКРАНІВ</text><rect x="20" y="46" width="200" height="88" rx="12" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><circle cx="44" cy="70" r="12" fill="var(--accent)"/><text x="44" y="75" font-size="12.5" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">1</text><text x="66" y="76" font-size="14.5" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Огляд</text><text x="36" y="102" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">назва, роль,</text><text x="36" y="120" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">терміни, команда</text><line x1="222" y1="90" x2="231.1" y2="90.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="236.0,90.0 229.6,92.9 229.6,87.1" fill="var(--accent)"/><rect x="238" y="46" width="200" height="88" rx="12" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><circle cx="262" cy="70" r="12" fill="var(--accent)"/><text x="262" y="75" font-size="12.5" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">2</text><text x="284" y="76" font-size="14.5" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Проблема</text><text x="254" y="102" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">що боліло</text><text x="254" y="120" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">людям і бізнесу</text><line x1="440" y1="90" x2="449.1" y2="90.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="454.0,90.0 447.6,92.9 447.6,87.1" fill="var(--accent)"/><rect x="456" y="46" width="200" height="88" rx="12" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><circle cx="480" cy="70" r="12" fill="var(--test)"/><text x="480" y="75" font-size="12.5" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">3</text><text x="502" y="76" font-size="14.5" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Дослідження</text><text x="472" y="102" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">що з’ясували</text><text x="472" y="120" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">і як</text><line x1="658" y1="90" x2="667.1" y2="90.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="672.0,90.0 665.6,92.9 665.6,87.1" fill="var(--accent)"/><rect x="674" y="46" width="200" height="88" rx="12" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><circle cx="698" cy="70" r="12" fill="var(--test)"/><text x="698" y="75" font-size="12.5" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">4</text><text x="720" y="76" font-size="14.5" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Процес</text><text x="690" y="102" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">ідеї, ескізи,</text><text x="690" y="120" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">ітерації, відмови</text><rect x="129" y="150" width="200" height="88" rx="12" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><circle cx="153" cy="174" r="12" fill="var(--test)"/><text x="153" y="179" font-size="12.5" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">5</text><text x="175" y="180" font-size="14.5" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Рішення</text><text x="145" y="206" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">ключові екрани</text><text x="145" y="224" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">з поясненнями</text><line x1="331" y1="194" x2="340.1" y2="194.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="345.0,194.0 338.6,196.9 338.6,191.1" fill="var(--accent)"/><rect x="347" y="150" width="200" height="88" rx="12" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><circle cx="371" cy="174" r="12" fill="var(--task)"/><text x="371" y="179" font-size="12.5" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">6</text><text x="393" y="180" font-size="14.5" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Результат</text><text x="363" y="206" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">цифри, відгуки,</text><text x="363" y="224" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">що змінилося</text><line x1="549" y1="194" x2="558.1" y2="194.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="563.0,194.0 556.6,196.9 556.6,191.1" fill="var(--accent)"/><rect x="565" y="150" width="200" height="88" rx="12" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><circle cx="589" cy="174" r="12" fill="var(--task)"/><text x="589" y="179" font-size="12.5" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">7</text><text x="611" y="180" font-size="14.5" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Висновки</text><text x="581" y="206" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">чого навчилися,</text><text x="581" y="224" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">що б змінили</text><polyline points="774,134 774,142 229,142" fill="none" stroke="var(--accent)" stroke-width="1.8"/><line x1="229" y1="141" x2="229.0" y2="144.1" stroke="var(--accent)" stroke-width="1.8"/><polygon points="229.0,149.0 226.1,142.6 231.9,142.6" fill="var(--accent)"/><rect x="20" y="264" width="860" height="56" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="36" y="288" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Рекрутер спершу сканує заголовок, роль і результат —</text><text x="36" y="308" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">тому вони мають бути на першому екрані кейсу, ще до деталей процесу.</text></svg>
+      <figcaption>Рис. 1. Сім блоків кейс-стаді.</figcaption>
+    </figure>
+
+    <p><b>Огляд.</b> Перший екран кейсу — це «паспорт» проєкту: назва, ваша роль (що саме робили ви, а що — команда), терміни, інструменти й одне речення про результат. Багато хто з рекрутерів далі не гортає, тож результат має бути видно одразу.</p>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Перший екран кейсу (навчальний приклад)"><table class="cmp">
+      <thead><tr><th scope="col">Поле</th><th scope="col">Приклад для сайту «Комп’ютерна майстерня поруч»</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Назва</th><td>Онлайн-запис на ремонт ноутбуків за 3 кроки</td></tr>
+        <tr><th scope="row">Роль</th><td>UI/UX-дизайнерка: дослідження, прототип, юзабіліті-тест, макет; верстку робив одногрупник</td></tr>
+        <tr><th scope="row">Терміни й формат</th><td>6 тижнів, навчальний проєкт у команді з двох людей</td></tr>
+        <tr><th scope="row">Інструменти</th><td>Figma, FigJam, Google Forms, Microsoft Clarity</td></tr>
+        <tr><th scope="row">Результат</th><td>запис скоротився з 5 до 3 кроків; на тесті всі 5 учасників записалися без допомоги</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><b>Проблема.</b> Опишіть, що боліло людям і бізнесу, мовою фактів: «Клієнти дзвонили, щоб дізнатися ціну діагностики, а майстри відволікалися від ремонту». Сформулюйте мету: що мало змінитися після вашої роботи.</p>
+
+    <p><b>Дослідження і процес.</b> Покажіть, що ви з’ясували (інтерв’ю, аналіз конкурентів, аналітика, юзабіліті-тест) і як ці знахідки вплинули на рішення. Чесно покажіть ескізи, варіанти, від яких відмовилися, і чому. Процес без висновків — це щоденник, а не кейс: після кожного кроку пишіть, що він змінив.</p>
+
+    <p><b>Рішення.</b> Ключові екрани з короткими поясненнями: що тут важливо і чому зроблено саме так. Краще три екрани з поясненнями, ніж двадцять без них. Покажіть і стани, адаптивність, дизайн-систему — це відрізняє дизайнера від автора «картинок».</p>
+
+    <p><b>Результат і висновки.</b> Найсильніший аргумент — вимірюваний результат: менше кроків, вища частка успішних виконань завдань, відгуки замовника. Якщо проєкт навчальний і цифр немає, напишіть, як би ви їх виміряли. Завершіть висновками: чого навчилися і що зробили б інакше. Це показує зрілість краще за будь-які слова «я відповідальний».</p>
+
+    <p><b>Етика.</b> Не публікуйте роботи під договором про нерозголошення (NDA) без дозволу замовника: замініть назви й дані, покажіть процес без конфіденційних деталей. Якщо проєкт командний, чітко пишіть, що зробили саме ви. Чужі роботи чи шаблони, видані за свої, — найшвидший спосіб втратити довіру.</p>
+
+    <div class="box test" id="test-1">
+      <div class="box-title"><span class="box-tag">ТЕСТ 1</span> Перший екран кейсу<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Що рекрутер має побачити на першому екрані кейс-стаді?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button"><span>Анімовану обкладинку на весь екран без тексту</span></button>
+        <button class="test-opt" type="button"><span>Назву проєкту, вашу роль, терміни, інструменти й коротко — результат</span></button>
+        <button class="test-opt" type="button"><span>Повний список усіх програм, якими ви володієте</span></button>
+        <button class="test-opt" type="button"><span>Усі 40 екранів проєкту одразу, щоб показати обсяг роботи</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ================= 02. Платформи для портфоліо: Behance, Dribbble, персональний сайт ================= -->
+  <section class="topic" id="platforms" aria-labelledby="platforms-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">02</span>
+      <h2 id="platforms-h">Платформи для портфоліо: Behance, Dribbble, персональний сайт</h2>
+    </div>
+
+    <p>Кожна платформа добра для свого (рис. 2). Розумна стратегія: власний сайт як «дім» портфоліо з повними кейсами, а профілі на Behance і Dribbble — як вітрини, що приводять відвідувачів і замовників.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 274" role="img" aria-label="Платформи портфоліо: Behance — проєкти-історії, пошук вакансій, Pro від 9,99 доларів на місяць; Dribbble — короткі шоти, пошук фрилансерів, тарифи Pro Lite, Standard, Plus; персональний сайт — повний контроль, безкоштовно на GitHub Pages. Сайт — дім портфоліо, платформи — вітрини." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="276" height="214" rx="14" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="38" y="52" font-size="17" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Behance</text><text x="38" y="74" font-size="12" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">платформа Adobe</text><text x="38" y="108" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">проєкти-історії: кейси,</text><text x="38" y="132" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">айдентика, ілюстрація</text><text x="38" y="156" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">пошук вакансій і фрилансу</text><line x1="38" y1="186" x2="278" y2="186" stroke="var(--accent)" stroke-width="1"/><text x="38" y="212" font-size="12" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Pro — від $9,99/міс.</text><rect x="312" y="20" width="276" height="214" rx="14" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="330" y="52" font-size="17" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Dribbble</text><text x="330" y="74" font-size="12" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">спільнота дизайнерів</text><text x="330" y="108" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">короткі «шоти»: екрани,</text><text x="330" y="132" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">іконки, анімації</text><text x="330" y="156" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">пошук фрилансерів</text><line x1="330" y1="186" x2="570" y2="186" stroke="var(--test)" stroke-width="1"/><text x="330" y="212" font-size="12" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Pro Lite / Standard / Plus</text><rect x="604" y="20" width="276" height="214" rx="14" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="622" y="52" font-size="17" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Персональний сайт</text><text x="622" y="74" font-size="12" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">власна адреса</text><text x="622" y="108" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">повний контроль: структура,</text><text x="622" y="132" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">тексти, стиль — теж</text><text x="622" y="156" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">демонстрація навичок</text><line x1="622" y1="186" x2="862" y2="186" stroke="var(--task)" stroke-width="1"/><text x="622" y="212" font-size="12" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">GitHub Pages — безкоштовно</text><text x="20" y="262" font-size="12" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Найкраща стратегія — сайт як «дім» портфоліо, а Behance і Dribbble — як вітрини, що ведуть на нього.</text></svg>
+      <figcaption>Рис. 2. Платформи для портфоліо і для чого кожна підходить.</figcaption>
+    </figure>
+
+    <p><b>Behance</b> — платформа Adobe, де проєкти публікують як довгі сторінки-історії: кейси, айдентика, ілюстрація, вебдизайн. Тут шукають дизайнерів для штатної роботи й фрилансу. Платна підписка <b>Behance Pro</b>, за довідкою Behance, коштує від 9,99 долара на місяць за річної оплати (ціна залежить від країни) і дає 0 % комісії платформи за продаж робіт, фриланс-замовлення й підписки, розширену аналітику, приватні проєкти й до п’яти сайтів Adobe Portfolio з власним доменом. Для старту достатньо безкоштовного профілю.</p>
+
+    <p><b>Dribbble</b> — спільнота, де публікують короткі «шоти» (shots): екран, іконку, анімацію. Він добрий для того, щоб показати візуальну майстерність і бути знайденим замовниками, але для довгої розповіді про процес менш зручний. Платні тарифи — Pro Lite, Pro Standard і Pro Plus: вони дають більшу видимість у пошуку, а старші — доступ до запитів на проєкти від клієнтів.</p>
+
+    <p><b>Персональний сайт</b> — повний контроль над структурою, текстами й стилем, а заразом доказ ваших навичок. Його можна зверстати самостійно й безкоштовно розмістити на GitHub Pages (реєстрація на GitHub — з 13 років) або зібрати в конструкторі. Мінімальна структура: головна з коротким «хто я і що роблю», 3–4 кейси, сторінка «Про мене» з контактами й посиланням на резюме.</p>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Портфоліо: що показати і де"><table class="cmp">
+      <thead><tr><th scope="col">Що показати</th><th scope="col">Де найкраще</th><th scope="col">Порада</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Повний кейс із процесом</th><td>власний сайт, Behance</td><td>огляд і результат — на першому екрані</td></tr>
+        <tr><th scope="row">Візуальна майстерність</th><td>Dribbble, Behance</td><td>стабільна якість важливіша за кількість</td></tr>
+        <tr><th scope="row">Код і верстка</th><td>GitHub, GitHub Pages</td><td>живе посилання поруч із кодом</td></tr>
+        <tr><th scope="row">Анімації й мікровзаємодії</th><td>Dribbble, сайт</td><td>коротке відео чи GIF з поясненням</td></tr>
+        <tr><th scope="row">Професійний профіль</th><td>LinkedIn</td><td>посилання на портфоліо в шапці профілю</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><b>Скільки проєктів.</b> Для початківця достатньо 3–4 найкращих кейсів, різних за типом (сайт, мобільний застосунок, дизайн-система чи редизайн). Слабкий проєкт тягне вниз сильні, тож краще менше, але якісніше. Портфоліо оновлюють: новий сильний кейс замінює найслабший.</p>
+
+    <div class="box test" id="test-2">
+      <div class="box-title"><span class="box-tag">ТЕСТ 2</span> Де розмістити кейс<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Ви зробили детальний кейс редизайну сайту комп’ютерної майстерні: дослідження, ескізи, юзабіліті-тест, результат. Де його найкраще опублікувати?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button"><span>Лише на Dribbble одним шотом із фінальним екраном</span></button>
+        <button class="test-opt" type="button"><span>На власному сайті або як проєкт на Behance, а на Dribbble — кілька шотів із посиланням на кейс</span></button>
+        <button class="test-opt" type="button"><span>Тільки в резюме у вигляді списку інструментів</span></button>
+        <button class="test-opt" type="button"><span>Ніде: навчальні проєкти показувати не варто</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ================= 03. Підготовка резюме та проходження співбесіди для дизайнера ================= -->
+  <section class="topic" id="cv" aria-labelledby="cv-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">03</span>
+      <h2 id="cv-h">Підготовка резюме та проходження співбесіди для дизайнера</h2>
+    </div>
+
+    <p><b>Резюме дизайнера</b> (CV) — це «тизер» портфоліо: його мета — щоб людина клацнула на посилання. Тому посилання на портфоліо стоїть угорі, а сам документ короткий і читабельний (рис. 3).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 334" role="img" aria-label="Анатомія резюме дизайнера: ім’я, роль, контакти й посилання на портфоліо; коротко про себе; досвід і проєкти у форматі дія плюс результат; навички; освіта й мови. Поради: 1–2 сторінки PDF, посилання на портфоліо вгорі, результати замість обов’язків, слова з вакансії, без зайвих особистих даних." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="380" height="300" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/><rect x="36" y="36" width="348" height="52" rx="6" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/><text x="46" y="58" font-size="11.5" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Ім’я, роль, контакти, портфоліо</text><rect x="36" y="96" width="348" height="40" rx="6" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/><text x="46" y="118" font-size="11.5" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Коротко про себе: 2–3 речення</text><rect x="36" y="144" width="348" height="92" rx="6" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.2"/><text x="46" y="166" font-size="11.5" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Досвід і проєкти: дія + результат</text><rect x="36" y="244" width="168" height="60" rx="6" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.2"/><text x="46" y="266" font-size="11.5" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Навички й інструменти</text><rect x="212" y="244" width="172" height="60" rx="6" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.2"/><text x="222" y="266" font-size="11.5" font-weight="800" fill="var(--task-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Освіта, мови</text><line x1="48" y1="182" x2="360" y2="182" stroke="var(--line)" stroke-width="4"/><line x1="48" y1="198" x2="320" y2="198" stroke="var(--line)" stroke-width="4"/><line x1="48" y1="214" x2="280" y2="214" stroke="var(--line)" stroke-width="4"/><line x1="48" y1="124" x2="300" y2="124" stroke="var(--line)" stroke-width="4"/><rect x="420" y="26" width="460" height="50" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/><text x="436" y="47" font-size="13" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">1–2 сторінки PDF</text><text x="436" y="66" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">назва файлу: Prizvyshche_UI-UX_Designer.pdf</text><rect x="420" y="86" width="460" height="50" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/><text x="436" y="107" font-size="13" font-weight="800" fill="var(--accent-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Посилання на портфоліо</text><text x="436" y="126" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">угорі, клікабельне, з доступом без пароля</text><rect x="420" y="146" width="460" height="50" rx="10" fill="var(--surface)" stroke="var(--test)" stroke-width="1.4"/><text x="436" y="167" font-size="13" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Результати, а не обов’язки</text><text x="436" y="186" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">«скоротила запис на ремонт з 5 до 3 кроків»</text><rect x="420" y="206" width="460" height="50" rx="10" fill="var(--surface)" stroke="var(--test)" stroke-width="1.4"/><text x="436" y="227" font-size="13" font-weight="800" fill="var(--test-ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Слова з вакансії</text><text x="436" y="246" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Figma, дизайн-система, юзабіліті-тестування</text><rect x="420" y="266" width="460" height="50" rx="10" fill="var(--surface)" stroke="var(--fail)" stroke-width="1.4"/><text x="436" y="287" font-size="13" font-weight="800" fill="var(--fail)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Без зайвого</text><text x="436" y="306" font-size="11.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">фото, дата народження, сімейний стан — не обов’язкові</text></svg>
+      <figcaption>Рис. 3. Анатомія резюме дизайнера.</figcaption>
+    </figure>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Як переписати пункти резюме"><table class="cmp">
+      <thead><tr><th scope="col">Слабко</th><th scope="col">Сильно</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Відповідальна, комунікабельна, креативна</th><td>Провела 5 юзабіліті-тестів і переробила форму запису за їхніми результатами</td></tr>
+        <tr><th scope="row">Знаю Figma, Photoshop, HTML</th><td>Figma (компоненти, auto layout, змінні, прототипи), HTML і CSS на рівні адаптивної верстки</td></tr>
+        <tr><th scope="row">Робила сайт для майстерні</th><td>Спроєктувала сайт запису на ремонт: запис скоротився з 5 до 3 кроків</td></tr>
+        <tr><th scope="row">Досвід роботи: немає</th><td>Навчальні проєкти: 3 кейси з дослідженням, прототипом і тестуванням (посилання)</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><b>Адаптація під вакансію.</b> Перечитайте вакансію й використайте її слова там, де вони правдиві: «дизайн-система», «юзабіліті-тестування», «адаптивна верстка». Багато компаній використовують системи автоматичного відбору резюме, тож ключові навички мають бути названі прямо. Супровідний лист — 4–6 речень: чому саме ця компанія, який ваш кейс найближчий до їхніх задач, посилання.</p>
+
+    <p><b>Етапи найму</b> (рис. 4). У різних компаніях кількість і назви етапів відрізняються, але зазвичай це: скринінг із рекрутером (мотивація, очікування, рівень англійської), презентація портфоліо, тестове завдання або дизайн-челендж, співбесіда з командою й офер. На скринінгу будьте готові назвати бажаний рівень зарплати — дізнайтеся ринкові дані заздалегідь.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 262" role="img" aria-label="Типовий шлях до офера: відгук із резюме й листом, скринінг з рекрутером, презентація портфоліо, тестове завдання чи челендж, співбесіда з командою, офер. Внизу — метод STAR: ситуація, завдання, дії, результат." xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="130" height="70" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="85" y="68" font-size="14" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Відгук</text><text x="85" y="92" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">резюме + лист</text><line x1="151" y1="75" x2="160.1" y2="75.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="165.0,75.0 158.6,77.9 158.6,72.1" fill="var(--accent)"/><text x="85" y="136" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">адаптувати під</text><text x="85" y="154" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">вакансію</text><rect x="166" y="40" width="130" height="70" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="231" y="68" font-size="14" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Скринінг</text><text x="231" y="92" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">рекрутер, 20–30 хв</text><line x1="297" y1="75" x2="306.1" y2="75.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="311.0,75.0 304.6,77.9 304.6,72.1" fill="var(--accent)"/><text x="231" y="136" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">мотивація,</text><text x="231" y="154" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">очікування, англ.</text><rect x="312" y="40" width="130" height="70" rx="10" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="377" y="68" font-size="14" font-weight="800" fill="var(--test-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Портфоліо</text><text x="377" y="92" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">презентація кейсу</text><line x1="443" y1="75" x2="452.1" y2="75.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="457.0,75.0 450.6,77.9 450.6,72.1" fill="var(--accent)"/><text x="377" y="136" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">1–2 кейси</text><text x="377" y="154" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">за 10–15 хв</text><rect x="458" y="40" width="130" height="70" rx="10" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.6"/><text x="523" y="68" font-size="14" font-weight="800" fill="var(--test-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Тестове</text><text x="523" y="92" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">або челендж</text><line x1="589" y1="75" x2="598.1" y2="75.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="603.0,75.0 596.6,77.9 596.6,72.1" fill="var(--accent)"/><text x="523" y="136" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">уточнити обсяг</text><text x="523" y="154" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">і терміни</text><rect x="604" y="40" width="130" height="70" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="669" y="68" font-size="14" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Команда</text><text x="669" y="92" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">лід, розробник</text><line x1="735" y1="75" x2="744.1" y2="75.0" stroke="var(--accent)" stroke-width="1.8"/><polygon points="749.0,75.0 742.6,77.9 742.6,72.1" fill="var(--accent)"/><text x="669" y="136" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">співпраця,</text><text x="669" y="154" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">конфлікти</text><rect x="750" y="40" width="130" height="70" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.6"/><text x="815" y="68" font-size="14" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Офер</text><text x="815" y="92" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">умови</text><text x="815" y="136" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">зарплата, формат,</text><text x="815" y="154" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">випробувальний</text><text x="20" y="26" font-size="11.5" font-weight="800" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.03em" style="white-space:pre" xml:space="preserve">ТИПОВИЙ ШЛЯХ ДО ОФЕРА (ЕТАПИ Й ТРИВАЛІСТЬ У РІЗНИХ КОМПАНІЯХ ВІДРІЗНЯЮТЬСЯ)</text><rect x="20" y="176" width="860" height="74" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/><text x="36" y="202" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Метод STAR для відповідей на поведінкові питання</text><circle cx="48" cy="228" r="12" fill="var(--accent)"/><text x="48" y="233" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">S</text><text x="68" y="233" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Situation — ситуація</text><circle cx="260" cy="228" r="12" fill="var(--accent)"/><text x="260" y="233" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">T</text><text x="280" y="233" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Task — завдання</text><circle cx="472" cy="228" r="12" fill="var(--accent)"/><text x="472" y="233" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">A</text><text x="492" y="233" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Action — ваші дії</text><circle cx="684" cy="228" r="12" fill="var(--accent)"/><text x="684" y="233" font-size="13" font-weight="800" fill="var(--surface)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">R</text><text x="704" y="233" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Result — результат</text></svg>
+      <figcaption>Рис. 4. Типові етапи найму і метод STAR.</figcaption>
+    </figure>
+
+    <p><b>Презентація портфоліо.</b> Оберіть 1–2 кейси, найближчі до задач компанії, і розкажіть кожен за 10–15 хвилин за структурою кейс-стаді. Найчастіші запитання: «Чому саме таке рішення?», «Що б ви змінили?», «Як ви працювали з розробниками?», «Як дізналися, що рішення працює?». Відповідь «так захотів замовник» без пояснення — слабка; краще розповісти, як ви аргументували й що з’ясували.</p>
+
+    <p><b>Поведінкові питання</b> («Розкажіть про конфлікт у команді», «Про невдалий проєкт») зручно відповідати за методом <b>STAR</b>: Situation (ситуація) — коротко контекст; Task (завдання) — що треба було зробити; Action (дії) — що зробили саме ви; Result (результат) — що вийшло і чого навчилися. Так відповідь виходить конкретною і короткою.</p>
+
+    <p><b>Тестове завдання.</b> Перед початком уточніть обсяг, терміни й критерії оцінювання. Розумне тестове — це кілька годин роботи, а не повноцінний проєкт; якщо від вас вимагають дні безкоштовної роботи над реальним продуктом компанії, варто запитати про оплату або відмовитися. Здаючи тестове, додайте короткий опис логіки рішень — він часто важить більше за самі екрани.</p>
+
+    <p><b>Інновації в освітньому процесі.</b> Штучний інтелект добре допомагає перевірити резюме на помилки, скоротити довгі формулювання чи потренуватися відповідати на запитання співбесіди англійською. Але він не має вигадувати досвід: усе, що написано в резюме, ви маєте пояснити на співбесіді. Корисна вправа для групи — взаємні «співбесіди» в парах: один презентує кейс, інший ставить запитання зі списку, а потім ролі змінюються.</p>
+
+    <div class="box test" id="test-3">
+      <div class="box-title"><span class="box-tag">ТЕСТ 3</span> Відповідь за STAR<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">На співбесіді запитали: «Розкажіть про випадок, коли замовник не погодився з вашим рішенням». Яка відповідь найкраще відповідає методу STAR?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button"><span>«Я завжди знаходжу спільну мову з людьми, конфліктів у мене не буває»</span></button>
+        <button class="test-opt" type="button"><span>«Замовник хотів інакше, і я зробила так, як він сказав»</span></button>
+        <button class="test-opt" type="button"><span>«Власник майстерні хотів розмістити всі послуги на першому екрані (ситуація). Треба було зберегти простий запис (завдання). Я провела тест із 5 людьми й показала, що довгий список заважає записатися (дії). Ми залишили 4 популярні послуги, а решту винесли в каталог, і всі учасники повторного тесту записалися без допомоги (результат)»</span></button>
+        <button class="test-opt" type="button"><span>«Це було давно, я вже не пам’ятаю подробиць»</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ================= 04. Фриланс чи штатна робота: огляд платформ (Upwork, Freelancehunt) ================= -->
+  <section class="topic" id="freelance" aria-labelledby="freelance-h">
+    <div class="topic-head">
+      <span class="topic-num" aria-hidden="true">04</span>
+      <h2 id="freelance-h">Фриланс чи штатна робота: огляд платформ (Upwork, Freelancehunt)</h2>
+    </div>
+
+    <p>Фриланс дає свободу у виборі проєктів і графіка, а штатна робота — стабільність, команду й наставників (рис. 5). Для початківця штатна позиція (зокрема стажування) часто корисніша: ви бачите, як працюють досвідчені дизайнери, розробники й менеджери, і швидше вчитеся. Фриланс же вимагає вміти самостійно шукати клієнтів, оцінювати роботу, домовлятися й вести облік.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 334" role="img" aria-label="Порівняння фрилансу і штатної роботи: дохід, пошук клієнтів, податки, відпустка й лікарняний, професійний ріст і свобода. Часто поєднують штатну роботу з невеликими фриланс-проєктами, якщо це дозволяє договір." xmlns="http://www.w3.org/2000/svg"><rect x="220" y="16" width="326" height="40" rx="10" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.4"/><text x="383" y="42" font-size="13" font-weight="800" fill="var(--test-ink)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.05em" style="white-space:pre" xml:space="preserve">ФРИЛАНС</text><rect x="554" y="16" width="326" height="40" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="717" y="42" font-size="13" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" letter-spacing="0.05em" style="white-space:pre" xml:space="preserve">ШТАТНА РОБОТА</text><rect x="20" y="64" width="860" height="34" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="86" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Дохід</text><text x="232" y="86" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">від проєктів, нерегулярний</text><text x="566" y="86" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">стабільна зарплата</text><rect x="20" y="104" width="860" height="34" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="126" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Клієнти</text><text x="232" y="126" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">шукаєте самі, конкуренція</text><text x="566" y="126" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">завдання дає компанія</text><rect x="20" y="144" width="860" height="34" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="166" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Податки (Україна)</text><text x="232" y="166" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">ФОП: самі платите й звітуєте</text><text x="566" y="166" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">за вас платить роботодавець</text><rect x="20" y="184" width="860" height="34" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="206" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Відпустка, лікарняний</text><text x="232" y="206" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">за власний рахунок</text><text x="566" y="206" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">оплачувані за законом</text><rect x="20" y="224" width="860" height="34" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="246" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Ріст</text><text x="232" y="246" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">різні проєкти, самонавчання</text><text x="566" y="246" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">ментор, команда, дизайн-система</text><rect x="20" y="264" width="860" height="34" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text x="32" y="286" font-size="12.5" font-weight="800" fill="var(--ink)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Свобода</text><text x="232" y="286" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">графік і проєкти — ваш вибір</text><text x="566" y="286" font-size="12.5" font-weight="600" fill="var(--ink-soft)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">графік і процеси компанії</text><text x="20" y="322" font-size="11.5" font-weight="600" fill="var(--ink-muted)" text-anchor="start" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Часто поєднують: штатна робота + невеликі фриланс-проєкти для портфоліо (якщо це дозволяє договір).</text></svg>
+      <figcaption>Рис. 5. Фриланс і штатна робота: головні відмінності.</figcaption>
+    </figure>
+
+    <p>Працівник за трудовим договором має гарантії, визначені законом: наприклад, за Законом України «Про відпустки» щорічна основна відпустка становить не менше 24 календарних днів. Фрилансер такі гарантії забезпечує собі сам, а податки сплачує зазвичай як фізична особа — підприємець (ФОП). Більшість дизайнерів-фрилансерів обирають третю групу єдиного податку.</p>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="ФОП 3 групи у 2026 році (за даними monobank, 16.06.2026)"><table class="cmp">
+      <thead><tr><th scope="col">Платіж або правило</th><th scope="col">Розмір</th><th scope="col">Примітка</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Єдиний податок</th><td>5 % доходу</td><td>без реєстрації платником ПДВ</td></tr>
+        <tr><th scope="row">Військовий збір</th><td>1 % доходу</td><td>сплачують разом з єдиним податком</td></tr>
+        <tr><th scope="row">ЄСВ</th><td>1 902,34 грн на місяць</td><td>22 % мінімальної зарплати (8 647 грн)</td></tr>
+        <tr><th scope="row">Ліміт доходу</th><td>10 091 049 грн на рік</td><td>з перевищення — 15 %</td></tr>
+        <tr><th scope="row">Звітність</th><td>декларація щокварталу</td><td>протягом 40 днів після кварталу</td></tr>
+      </tbody>
+    </table></div>
+
+    <p>Ставки й ліміти змінюються щороку, тож перед реєстрацією ФОП перевіряйте актуальні дані в податковій службі або порадьтеся з бухгалтером.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 330" role="img" aria-label="Карта платформ: фриланс — українська Freelancehunt з безкоштовним акаунтом і підпискою Plus, міжнародна Upwork з комісією 0–15 відсотків, Connects і віком від 18 років, замовлення через Behance і Dribbble; штатна робота — Djinni, DOU, Work.ua, robota.ua, а також LinkedIn." xmlns="http://www.w3.org/2000/svg"><line x1="450" y1="30" x2="450" y2="300" stroke="var(--line)" stroke-width="1.4"/><line x1="40" y1="165" x2="860" y2="165" stroke="var(--line)" stroke-width="1.4"/><text x="450" y="22" font-size="11.5" font-weight="800" fill="var(--ink-muted)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">ФРИЛАНС (ПРОЄКТИ)</text><text x="450" y="318" font-size="11.5" font-weight="800" fill="var(--ink-muted)" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">ШТАТНА РОБОТА (ВАКАНСІЇ)</text><text x="40" y="158" font-size="11.5" font-weight="800" fill="var(--ink-muted)" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">УКРАЇНСЬКІ</text><text x="860" y="158" font-size="11.5" font-weight="800" fill="var(--ink-muted)" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" style="white-space:pre" xml:space="preserve">МІЖНАРОДНІ</text><rect x="40" y="48" width="240" height="44" rx="10" fill="var(--test-tint)" stroke="var(--test)" stroke-width="1.4"/><text x="160" y="67" font-size="13" font-weight="800" fill="var(--test-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Freelancehunt</text><text x="160" y="85" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">безкоштовний акаунт + Plus</text><rect x="570" y="38" width="240" height="44" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="690" y="57" font-size="13" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Upwork</text><text x="690" y="75" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">комісія 0–15 %, Connects, 18+</text><rect x="580" y="98" width="240" height="44" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4"/><text x="700" y="117" font-size="13" font-weight="800" fill="var(--accent-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Dribbble · Behance</text><text x="700" y="135" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">замовлення через профіль</text><rect x="30" y="188" width="240" height="44" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="150" y="207" font-size="13" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">Djinni</text><text x="150" y="225" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">вакансії в ІТ, профіль кандидата</text><rect x="50" y="240" width="240" height="44" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="170" y="259" font-size="13" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">DOU · Work.ua · robota.ua</text><text x="170" y="277" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">вакансії й резюме</text><rect x="580" y="214" width="240" height="44" rx="10" fill="var(--task-tint)" stroke="var(--task)" stroke-width="1.4"/><text x="700" y="233" font-size="13" font-weight="800" fill="var(--task-ink)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">LinkedIn</text><text x="700" y="251" font-size="11" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" font-family="Manrope, 'DejaVu Sans', 'Segoe UI', sans-serif" style="white-space:pre" xml:space="preserve">профіль, вакансії, нетворкінг</text></svg>
+      <figcaption>Рис. 6. Карта платформ для пошуку роботи і замовлень.</figcaption>
+    </figure>
+
+    <p><b>Upwork</b> — найбільша міжнародна платформа фрилансу. За довідкою Upwork, працювати на ній можна з 18 років або з віку повноліття у вашій країні, якщо він більший. Сервісний збір із фрилансера становить від 0 до 15 % для кожного контракту: його видно, коли ви надсилаєте пропозицію, і він фіксується на весь контракт; збір утримують з усіх заробітків, включно з бонусами. Щоб відгукнутися на проєкт, витрачають внутрішню валюту Connects — за даними огляду Elevate Pay (серпень 2026), один Connect коштує 0,15 долара. Профіль англійською, портфоліо з кейсами й перші відгуки — головне для старту.</p>
+
+    <p><b>Freelancehunt</b> — український сервіс фрилансу: замовники публікують проєкти, фрилансери роблять ставки (пропозиції з ціною й термінами). Базовий акаунт безкоштовний, а платна підписка Plus додає можливості: приховані від конкурентів ставки, додаткові спеціальності в каталозі, виведення коштів без комісії, статистику переглядів. Умови й ціни змінюються, тому актуальні перевіряйте на сайті сервісу.</p>
+
+    <p><b>Пошук штатної роботи.</b> В Україні дизайнерів у ІТ наймають через Djinni, DOU, Work.ua, robota.ua, а також LinkedIn. На DOU в розділі «Кандидати» можна безкоштовно позначити, що ви шукаєте роботу: профіль бачитимуть лише перевірені рекрутери, і вони самі напишуть вам. Порада для старту: заповніть профіль так само ретельно, як резюме, з посиланням на портфоліо.</p>
+
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Платформи: що важливо знати на старті"><table class="cmp">
+      <thead><tr><th scope="col">Платформа</th><th scope="col">Тип</th><th scope="col">На що звернути увагу</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Upwork</th><td>міжнародний фриланс</td><td>з 18 років; збір 0–15 %; Connects для відгуків; профіль англійською</td></tr>
+        <tr><th scope="row">Freelancehunt</th><td>український фриланс</td><td>базовий акаунт безкоштовний; підписка Plus; ставки на проєкти</td></tr>
+        <tr><th scope="row">Behance, Dribbble</th><td>портфоліо + замовлення</td><td>замовники знаходять вас через роботи; платні тарифи підсилюють видимість</td></tr>
+        <tr><th scope="row">Djinni, DOU, Work.ua, robota.ua</th><td>штатна робота</td><td>вакансії й профіль кандидата; посилання на портфоліо</td></tr>
+        <tr><th scope="row">LinkedIn</th><td>професійна мережа</td><td>профіль, вакансії, знайомства з рекрутерами й дизайнерами</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><b>Безпека.</b> Не працюйте без передоплати чи безпечної угоди платформи з незнайомими замовниками, не переходьте з платформи в месенджери на прохання «оплатити поза сервісом» і не надсилайте фото документів невідомим людям. Тестове завдання, яке підозріло схоже на готовий продукт, — привід запитати про оплату.</p>
+
+    <div class="box test" id="test-4">
+      <div class="box-title"><span class="box-tag">ТЕСТ 4</span> Upwork<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Студентові 17 років, і він хоче вже зараз почати фриланс на Upwork. Що з’ясуємо, прочитавши довідку Upwork?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button"><span>Можна, якщо вказати в профілі, що вам 18</span></button>
+        <button class="test-opt" type="button"><span>Не можна: потрібно 18 років або вік повноліття в країні, якщо він більший</span></button>
+        <button class="test-opt" type="button"><span>Можна без обмежень, якщо платити повний сервісний збір 15 %</span></button>
+        <button class="test-opt" type="button"><span>Можна, якщо купити 100 Connects</span></button>
+        <div class="test-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+  </section>
+
+    <!-- ================= Контрольні запитання ================= -->
+  <section class="topic qa" id="questions" data-key="lecture15-answers-v1" aria-labelledby="questions-h">
+    <div class="topic-head"><span class="topic-num" aria-hidden="true">?</span><h2 id="questions-h">Контрольні запитання</h2></div>
+    <p class="qa-intro">Дайте відповідь своїми словами, а тоді порівняйте із зразком. Відповіді зберігаються лише в цьому браузері; кнопка внизу копіює їх, щоб вставити в Classroom.</p>
+    <ol class="qa-list">
+      <li class="qa-item"><p class="qa-q">З яких блоків складається кейс-стаді і що має бути на першому екрані?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 1" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Огляд, проблема, дослідження, процес, рішення, результат, висновки. На першому екрані — назва, ваша роль, терміни, інструменти й коротко результат: рекрутер часто далі не гортає.</p></details></li>
+      <li class="qa-item"><p class="qa-q">Як поєднати Behance, Dribbble і персональний сайт у стратегії портфоліо?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 2" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Сайт — «дім» портфоліо з повними кейсами; Behance — для проєктів-історій і пошуку вакансій; Dribbble — для коротких шотів візуальної майстерності. Профілі на платформах ведуть відвідувачів на повні кейси.</p></details></li>
+      <li class="qa-item"><p class="qa-q">Як переписати пункт резюме, щоб він був сильним?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 3" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Замість загальних якостей і обов’язків — дія плюс вимірюваний результат: не «робила сайт», а «спроєктувала сайт запису на ремонт: запис скоротився з 5 до 3 кроків». Використовуйте слова з вакансії, якщо вони правдиві.</p></details></li>
+      <li class="qa-item"><p class="qa-q">Що таке метод STAR і для яких запитань його застосовують?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 4" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Situation — ситуація, Task — завдання, Action — ваші дії, Result — результат. Його використовують для поведінкових запитань («Розкажіть про конфлікт», «Про невдалий проєкт»), щоб відповідь була конкретною й короткою.</p></details></li>
+      <li class="qa-item"><p class="qa-q">Чим фриланс відрізняється від штатної роботи і які умови Upwork варто знати?</p><textarea class="qa-a" rows="3" aria-label="Ваша відповідь на запитання 5" placeholder="Ваша відповідь своїми словами…"></textarea><details class="qa-s"><summary>Зразок відповіді для самоперевірки</summary><p>Фриланс — свобода й різні проєкти, але нерегулярний дохід, самостійний пошук клієнтів, податки через ФОП. Штат — стабільна зарплата, гарантії за законом, команда й наставники. На Upwork працювати можна з 18 років, сервісний збір — від 0 до 15 % для кожного контракту.</p></details></li>
+    </ol>
+    <div class="qa-actions"><button type="button" class="qa-copy">Скопіювати всі відповіді</button><span class="qa-status" role="status" aria-live="polite"></span></div>
+  </section>
+
+  <!-- ================= Література ================= -->
+  <section class="lit" id="literature" aria-labelledby="lit-h">
+    <h2 id="lit-h">Література до теми</h2>
+    <ol>
+      <li>Krause R. Creating a UX Design Portfolio Case Study. Nielsen Norman Group, 08.11.2019 (відео). URL: <a href="https://www.nngroup.com/videos/ux-design-portfolio-case-study/" target="_blank" rel="noopener">www.nngroup.com/videos/ux-design-portfolio-case-study</a> (дата звернення: 04.12.2026).</li>
+      <li>Kane L. UX Portfolios. Nielsen Norman Group, 19.07.2019 (відео). URL: <a href="https://www.nngroup.com/videos/ux-portfolios/" target="_blank" rel="noopener">www.nngroup.com/videos/ux-portfolios</a> (дата звернення: 04.12.2026).</li>
+      <li>Behance Help. Behance Pro Overview. URL: <a href="https://help.behance.net/hc/en-us/articles/23707029830043-Behance-Pro-Overview" target="_blank" rel="noopener">help.behance.net/hc/en-us/articles/23707029830043-Behance-Pro-Overview</a> (дата звернення: 04.12.2026).</li>
+      <li>Dribbble Help. Exploring the Dribbble Pro tiers, 12.12.2025. URL: <a href="https://help.dribbble.com/en/articles/13052699-exploring-the-dribbble-pro-tiers" target="_blank" rel="noopener">help.dribbble.com/en/articles/13052699-exploring-the-dribbble-pro-tiers</a> (дата звернення: 04.12.2026).</li>
+      <li>DOU. Кандидати: шукаєте роботу? URL: <a href="https://dou.ua/looking-for-a-job" target="_blank" rel="noopener">dou.ua/looking-for-a-job</a> (дата звернення: 04.12.2026).</li>
+      <li>Upwork Help. Freelancer Service Fee. URL: <a href="https://support.upwork.com/hc/en-us/articles/211062538" target="_blank" rel="noopener">support.upwork.com/hc/en-us/articles/211062538</a> (дата звернення: 04.12.2026).</li>
+      <li>Upwork Help. When do I pay a Freelancer Service Fee. URL: <a href="https://support.upwork.com/hc/en-us/articles/40445575013395-When-do-I-pay-a-Freelancer-Service-Fee" target="_blank" rel="noopener">support.upwork.com/hc/en-us/articles/40445575013395-When-do-I-pay-a-Freelancer-Service-Fee</a> (дата звернення: 04.12.2026).</li>
+      <li>Upwork Help. Freelancer eligibility requirements. URL: <a href="https://support.upwork.com/hc/en-us/articles/211067778" target="_blank" rel="noopener">support.upwork.com/hc/en-us/articles/211067778</a> (дата звернення: 04.12.2026).</li>
+      <li>Elevate Pay. Upwork’s Freelancer Service Fee in 2026: The Official Numbers, 31.08.2026. URL: <a href="https://www.elevatepay.co/blog/upwork-freelancer-service-fee" target="_blank" rel="noopener">www.elevatepay.co/blog/upwork-freelancer-service-fee</a> (дата звернення: 04.12.2026).</li>
+      <li>Freelancehunt — сервіс фрилансу. URL: <a href="https://freelancehunt.com/" target="_blank" rel="noopener">freelancehunt.com</a> (дата звернення: 04.12.2026).</li>
+      <li>monobank. ФОП 3 група у 2026 році: податки, ліміти та звітність, 16.06.2026. URL: <a href="https://monobank.ua/en/knowledge-base/fop/fop-3-grupa-2026" target="_blank" rel="noopener">monobank.ua/en/knowledge-base/fop/fop-3-grupa-2026</a> (дата звернення: 04.12.2026).</li>
+      <li>Закон України «Про відпустки» від 15.11.1996 № 504/96-ВР. URL: <a href="https://zakon.rada.gov.ua/laws/show/504/96-%D0%B2%D1%80" target="_blank" rel="noopener">zakon.rada.gov.ua/laws/show/504/96-%D0%B2%D1%80</a> (дата звернення: 04.12.2026).</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <span>Лекція 15 · Тема 15 · Курс «Вебдизайн»</span>
+  <button class="reset-btn" id="resetBtn" type="button">↺ скинути прогрес</button>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = 'lecture15-progress-v1';
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var state = loadState();
+
+  /* ---------- task checklists ---------- */
+  var taskBoxes = Array.prototype.slice.call(document.querySelectorAll('.box.task'));
+
+  function renderTaskBox(box){
+    var id = box.id;
+    var items = state[id] || [];
+    var lis = box.querySelectorAll('ol > li');
+    var doneCount = 0;
+    lis.forEach(function(li, i){
+      var checked = !!items[i];
+      if (checked) doneCount++;
+      var chk = li.querySelector('.chk');
+      if (chk){
+        chk.checked = checked;
+        li.querySelector('.step').classList.toggle('checked', checked);
+      }
+    });
+    var pill = box.querySelector('[data-progress]');
+    if (pill) pill.textContent = doneCount + ' / ' + lis.length + ' виконано';
+    box.classList.toggle('done', lis.length > 0 && doneCount === lis.length);
+    return { done: doneCount, total: lis.length };
+  }
+
+  taskBoxes.forEach(function(box){
+    var id = box.id;
+    var lis = Array.prototype.slice.call(box.querySelectorAll('ol > li'));
+    lis.forEach(function(li, i){
+      var step = document.createElement('label');
+      step.className = 'step';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (i + 1);
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'chk';
+      chk.setAttribute('aria-label', 'Крок ' + (i + 1) + ' виконано');
+      var textSpan = document.createElement('span');
+      textSpan.className = 'step-text';
+      while (li.firstChild) textSpan.appendChild(li.firstChild);
+      step.appendChild(chk);
+      step.appendChild(num);
+      step.appendChild(textSpan);
+      li.appendChild(step);
+      chk.addEventListener('change', function(){
+        if (!state[id]) state[id] = [];
+        state[id][i] = chk.checked;
+        saveState(state);
+        renderTaskBox(box);
+        updateOverall();
+      });
+    });
+    renderTaskBox(box);
+  });
+
+  /* ---------- quiz boxes ---------- */
+  var quizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz'));
+  quizzes.forEach(function(quiz){
+    var box = quiz.closest('.box');
+    var boxId = box.id;
+    var correct = parseInt(quiz.getAttribute('data-correct'), 10);
+    var buttons = Array.prototype.slice.call(quiz.querySelectorAll('.test-opt'));
+    var feedback = quiz.querySelector('.test-feedback');
+
+    function applyAnswer(chosenIdx){
+      buttons.forEach(function(btn, i){
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('is-correct');
+        if (i === chosenIdx && chosenIdx !== correct) btn.classList.add('is-wrong');
+      });
+      feedback.classList.add('show');
+      if (chosenIdx === correct){
+        feedback.textContent = '✓ Правильно!';
+        feedback.classList.add('correct');
+      } else {
+        feedback.textContent = '✗ Неправильно. Правильна відповідь виділена зеленим.';
+        feedback.classList.add('wrong');
+      }
+      var pill = box.querySelector('[data-progress]');
+      if (pill) pill.textContent = 'пройдено';
+      box.classList.add('done');
+    }
+
+    buttons.forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        state[boxId] = i;
+        saveState(state);
+        applyAnswer(i);
+        updateOverall();
+      });
+    });
+
+    if (typeof state[boxId] === 'number'){
+      applyAnswer(state[boxId]);
+    }
+  });
+
+  /* ---------- overall progress ---------- */
+  function updateOverall(){
+    var totalSteps = 0, doneSteps = 0;
+    taskBoxes.forEach(function(box){
+      var r = renderTaskBox(box);
+      totalSteps += r.total;
+      doneSteps += r.done;
+    });
+    quizzes.forEach(function(quiz){
+      totalSteps += 1;
+      var box = quiz.closest('.box');
+      if (box.classList.contains('done')) doneSteps += 1;
+    });
+    var pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    var fill = document.getElementById('progressFill');
+    var label = document.getElementById('tocProgress');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.innerHTML = 'прогрес: <b>' + pct + '%</b>';
+  }
+  updateOverall();
+
+  /* ---------- reset ---------- */
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn){
+    resetBtn.addEventListener('click', function(){
+      try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+      location.reload();
+    });
+  }
+
+  /* ---------- scrollspy ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic[id]'));
+  var tocLinks = {};
+  Array.prototype.slice.call(document.querySelectorAll('.toc-inner a[data-toc]')).forEach(function(a){
+    tocLinks[a.getAttribute('data-toc')] = a;
+  });
+  if ('IntersectionObserver' in window && sections.length){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = tocLinks[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting){
+          Object.keys(tocLinks).forEach(function(k){ tocLinks[k].classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- демонстрації екрана ---------- */
+  Array.prototype.slice.call(document.querySelectorAll('.ds')).forEach(function(ds){
+    var steps = JSON.parse(ds.querySelector('.ds-data').textContent);
+    var scene = ds.querySelector('.ds-scene'), hl = ds.querySelector('.ds-hl'), cur = ds.querySelector('.ds-cursor'),
+        rip = ds.querySelector('.ds-ripple'), keyG = ds.querySelector('.ds-key'), keyT = ds.querySelector('.ds-key text'), keyR = ds.querySelector('.ds-key rect'),
+        count = ds.querySelector('.ds-count'), title = ds.querySelector('.ds-title'), text = ds.querySelector('.ds-text'), res = ds.querySelector('.ds-res'),
+        dotsBox = ds.querySelector('.ds-dots'), timer = null, idx = 0;
+    steps.forEach(function(s, i){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+      b.setAttribute('aria-label', 'Крок ' + (i + 1)); b.addEventListener('click', function(){ stop(); go(i); });
+      dotsBox.appendChild(b);
+    });
+    function go(i){
+      idx = i; var s = steps[i];
+      scene.innerHTML = s.svg;
+      if (s.box){
+        hl.setAttribute('x', s.box[0] - 4); hl.setAttribute('y', s.box[1] - 4); hl.setAttribute('width', s.box[2] + 8); hl.setAttribute('height', s.box[3] + 8);
+        hl.style.display = '';
+        var cx = s.box[0] + s.box[2] / 2, cy = s.box[1] + s.box[3] / 2;
+        cur.style.display = ''; cur.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
+        rip.setAttribute('cx', cx); rip.setAttribute('cy', cy);
+        rip.classList.remove('go'); setTimeout(function(){ rip.classList.add('go'); }, reduce ? 0 : 760);
+      } else { hl.style.display = 'none'; cur.style.display = 'none'; }
+      if (s.keys){ keyG.style.display = ''; keyT.textContent = s.keys; var w = Math.max(70, s.keys.length * 9 + 34); keyR.setAttribute('width', w); keyR.setAttribute('x', 788 - w); keyT.setAttribute('x', 788 - w / 2); }
+      else keyG.style.display = 'none';
+      count.textContent = 'Крок ' + (i + 1) + ' з ' + steps.length;
+      title.textContent = (i + 1) + '. ' + s.title; text.textContent = s.text; res.textContent = s.result;
+      Array.prototype.forEach.call(dotsBox.children, function(b, k){ if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      ds.querySelector('.ds-svg').setAttribute('aria-label', 'Схема екрана, крок ' + (i + 1) + ': ' + s.title);
+    }
+    function stop(){ if (timer){ clearInterval(timer); timer = null; ds.querySelector('.ds-play').textContent = '▶ Автопоказ'; } }
+    ds.querySelector('.ds-prev').addEventListener('click', function(){ stop(); go((idx - 1 + steps.length) % steps.length); });
+    ds.querySelector('.ds-next').addEventListener('click', function(){ stop(); go((idx + 1) % steps.length); });
+    ds.querySelector('.ds-play').addEventListener('click', function(){
+      if (timer){ stop(); return; }
+      this.textContent = '❚❚ Пауза';
+      timer = setInterval(function(){ if (idx === steps.length - 1){ stop(); return; } go(idx + 1); }, 6500);
+    });
+    go(0);
+    var box = ds.closest('.box');
+    if (box){
+      Array.prototype.slice.call(box.querySelectorAll('ol > li')).forEach(function(li, i){
+        if (i >= steps.length) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'ds-jump'; b.textContent = '▶ на екрані';
+        b.setAttribute('aria-label', 'Показати крок ' + (i + 1) + ' на демонстрації екрана');
+        b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); stop(); go(i); ds.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); });
+        var host = li.querySelector('.step-text') || li; host.appendChild(b);
+      });
+    }
+  });
+  /* ---------- контрольні запитання ---------- */
+  var qa = document.getElementById('questions');
+  if (qa){
+    var KEY = qa.getAttribute('data-key'), saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ saved = {}; }
+    var areas = Array.prototype.slice.call(qa.querySelectorAll('.qa-a'));
+    areas.forEach(function(a, i){
+      if (saved[i]) a.value = saved[i];
+      a.addEventListener('input', function(){ saved[i] = a.value; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} });
+    });
+    var status = qa.querySelector('.qa-status');
+    qa.querySelector('.qa-copy').addEventListener('click', function(){
+      var lines = [document.title, ''];
+      Array.prototype.slice.call(qa.querySelectorAll('.qa-item')).forEach(function(it, i){
+        lines.push((i + 1) + '. ' + it.querySelector('.qa-q').textContent); lines.push((areas[i].value || '—').trim()); lines.push('');
+      });
+      var txt = lines.join('\n');
+      function done(){ status.textContent = 'Відповіді скопійовано — вставте їх у Classroom (Ctrl + V).'; }
+      if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
+      function fallback(){ var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch(e){ status.textContent = 'Не вдалося скопіювати: виділіть відповіді вручну.'; } t.remove(); }
+    });
+  }
+})();
+</script>
 </body>
 </html>
